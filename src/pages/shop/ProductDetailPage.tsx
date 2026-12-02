@@ -1,22 +1,19 @@
 import { useState } from 'react';
-import {
-    Link,
-    useParams,
-    useSearchParams,
-} from 'react-router-dom';
+import { Link, useParams, useSearchParams, } from 'react-router-dom';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
 import { Navigation, Pagination } from 'swiper/modules';
+
+import { WishlistButton } from '../../components/WishlistButton';
+
+import { CartAddButton } from '../../components/CartAddButton';
 
 import { Button } from '../../components/Button';
 import { Select } from '../../components/Select';
 import { ICONS } from '../../constants/icons';
 import { paths, categoryPath } from '../../router/paths';
 
-import type {
-    Product,
-    ProductVariant,
-} from '../../types/product';
+import type { Product, ProductVariant, } from '../../types/product';
 
 import productData from '../../data/products.json';
 import categories from '../../data/categories.json';
@@ -463,16 +460,23 @@ const ProductDetailContent = ({
                         </div>
                     </div>
 
+                    {/* 위시리스트 */}
+                    <WishlistButton
+                        productId={product.id}
+                        variantId={selectedVariant.id}
+                    />
+
                     {/* 주문 버튼 */}
                     {/* 장바구니 및 결제 기능 구현 시 연결 */}
                     <div className="detail-actions">
-                        <Button
-                            variant="outline"
-                            width="100%"
-                            disabled
-                        >
-                            장바구니
-                        </Button>
+                        <CartAddButton
+                            productId={product.id}
+                            variantId={selectedVariant.id}
+                            sizeOptionId={sizeId || null}
+                            shippingOptionId={shippingId || null}
+                            quantity={count}
+                            disabled={!isOptionSelected || isSoldOut}
+                        />
 
                         <Button
                             variant="outline"

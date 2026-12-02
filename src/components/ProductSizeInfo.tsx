@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Input } from './Input';
 import { Button } from './Button';
 import { SectionTitle } from './SectionTitle';
-import type {
-    Product,
-    ProductVariant,
-} from '../types/product';
+import type { Product, ProductVariant, } from '../types/product';
+import { usePetStore } from '../store/petStore';
+import type { PetInfo } from '../types/pet';
+import { getAverageStepHeight, } from '../utils/fitUtils';
 import './scss/ProductSizeInfo.scss';
 
 interface ProductSizeInfoProps {
@@ -14,18 +14,53 @@ interface ProductSizeInfoProps {
     sizeId: string;
 }
 
-export const ProductSizeInfo = ({
+// 등록된 반려견 정보 가져오기
+export const ProductSizeInfo = (
+    props: ProductSizeInfoProps
+) => {
+
+    // Zustand에 저장된 반려견 정보
+    const pet = usePetStore((state) => state.pet);
+    const uid = usePetStore((state) => state.uid);
+    const loading = usePetStore((state) => state.loading);
+    const error = usePetStore((state) => state.error);
+
+    return (
+        <ProductSizeContent
+            key={JSON.stringify([uid, pet])}
+            {...props}
+            pet={pet}
+            petLoading={loading}
+            petError={error}
+        />
+    );
+};
+
+// 사이즈 비교 컴포넌트 타입
+interface ProductSizeContentProps
+    extends ProductSizeInfoProps {
+
+    pet: PetInfo | null;
+    petLoading: boolean;
+    petError: string;
+}
+
+// 상품 실측표 및 반려견 치수 비교
+const ProductSizeContent = ({
     productType,
     selectedVariant,
     sizeId,
-}: ProductSizeInfoProps) => {
+    pet,
+    petLoading,
+    petError,
+}: ProductSizeContentProps) => {
 
-    // 반려견 치수 입력 상태
+    // 등록된 반려견 치수를 입력창 초기값으로 설정
     const [measurements, setMeasurements] = useState({
-        neck: '',
-        chest: '',
-        backLength: '',
-        legLength: '',
+        neck: pet?.neck || '',
+        chest: pet?.chest || '',
+        backLength: pet?.backLength || '',
+        legLength: pet?.legLength || '',
         furnitureHeight: '',
     });
 
@@ -158,6 +193,24 @@ export const ProductSizeInfo = ({
             )
             : null;
 
+    // 실제 단 높이가 없는 경우 평균 계산
+    const averageStepHeight =
+        maxStepHeight === null
+            ? getAverageStepHeight(
+                stairs?.totalHeightCm,
+                stairs?.stepCount
+            )
+            : null;
+
+    // 평균 단 높이 사용 여부
+    const isAverageStep =
+        maxStepHeight === null &&
+        averageStepHeight !== null;
+
+    // 비교할 단 높이
+    const displayStepHeight =
+        maxStepHeight ?? averageStepHeight;
+
     // 의류 상품 비교 항목
     const clothingRows = [
         {
@@ -180,9 +233,12 @@ export const ProductSizeInfo = ({
     // 계단 상품 비교 항목
     const stairsRows = [
         {
-            label: '앞다리 / 최대 단 높이',
+            label: isAverageStep
+                ? '앞다리 / 평균 단 높이'
+                : '앞다리 / 최대 단 높이',
+
             myValue: measurements.legLength,
-            productValue: maxStepHeight,
+            productValue: displayStepHeight,
         },
         {
             label: '소파·침대 / 전체 높이',
@@ -334,7 +390,11 @@ export const ProductSizeInfo = ({
                                         <th>가로 (W)</th>
                                         <th>깊이 (D)</th>
                                         <th>전체 높이 (H)</th>
-                                        <th>최대 단 높이</th>
+                                        <th>
+                                            {isAverageStep
+                                                ? '평균 단 높이 (참고)'
+                                                : '최대 단 높이'}
+                                        </th>
                                     </tr>
                                 </thead>
 
@@ -343,18 +403,21 @@ export const ProductSizeInfo = ({
                                         <td>{formatCm(stairs?.widthCm)}</td>
                                         <td>{formatCm(stairs?.depthCm)}</td>
                                         <td>{formatCm(stairs?.totalHeightCm)}</td>
-                                        <td>{formatCm(maxStepHeight)}</td>
+                                        <td>
+                                            {isAverageStep ? '약 ' : ''}
+                                            {formatCm(displayStepHeight)}
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
                     )}
 
-                    <p className="size-notice">
-                        상품 실측값이며, 측정 방법에 따라
-                        차이가 있을 수 있습니다.
-                        '-'는 확인되지 않은 치수입니다.
-                    </p>
+                    {isStairs && isAverageStep && (
+                        <p className="size-notice">
+                            평균 단 높이는 전체 높이를 단수로 나눈 참고값입니다.
+                        </p>
+                    )}
                 </div>
             </div>
 
@@ -369,6 +432,27 @@ export const ProductSizeInfo = ({
                 />
 
                 <div className="measurement-box">
+
+                    {/* 반려견 정보 불러오기 안내 */}
+                    {petLoading ? (
+                        <p className="pet-load-notice">
+                            반려견 정보를 불러오는 중입니다.
+                        </p>
+                    ) : petError ? (
+                        <p className="pet-load-notice">
+                            등록된 정보를 불러오지 못했습니다.
+                            치수를 직접 입력해 주세요.
+                        </p>
+                    ) : pet ? (
+                        <p className="pet-load-notice">
+                            등록된 {pet.name}의 정보를 불러왔어요.
+                            필요한 경우 치수를 수정해 주세요.
+                        </p>
+                    ) : (
+                        <p className="pet-load-notice">
+                            우리 강아지의 치수를 입력해 주세요.
+                        </p>
+                    )}
 
                     {/* 입력한 반려견 정보 */}
                     <div className="measurement-header">
@@ -415,6 +499,7 @@ export const ProductSizeInfo = ({
                                                 variant="measurement"
                                                 placeholder="치수 입력"
                                                 value={measurements[item.key]}
+                                                disabled={petLoading}
                                                 onChange={(e) =>
                                                     setMeasurements((prev) => ({
                                                         ...prev,
@@ -431,7 +516,7 @@ export const ProductSizeInfo = ({
 
                             <Button
                                 width={248}
-                                disabled={!isValid}
+                                disabled={petLoading || !isValid}
                                 onClick={() => setIsEditing(false)}
                             >
                                 비교하기
@@ -491,8 +576,10 @@ export const ProductSizeInfo = ({
                             </thead>
 
                             <tbody>
-                                {compareRows.map((item) => (
+                                {compareRows.map((item, index) => (
+
                                     <tr key={item.label}>
+
                                         <th>{item.label}</th>
 
                                         <td>
@@ -502,16 +589,31 @@ export const ProductSizeInfo = ({
                                         </td>
 
                                         <td>
+                                            {isStairs &&
+                                                isAverageStep &&
+                                                index === 0
+                                                ? '약 '
+                                                : ''}
+
                                             {formatCm(item.productValue)}
                                         </td>
 
                                         <td>
+                                            {isStairs &&
+                                                isAverageStep &&
+                                                index === 0 &&
+                                                toNumber(item.myValue) !== null
+                                                ? '약 '
+                                                : ''}
+
                                             {getDifference(
                                                 item.productValue,
                                                 item.myValue
                                             )}
                                         </td>
+
                                     </tr>
+
                                 ))}
                             </tbody>
                         </table>
@@ -521,8 +623,9 @@ export const ProductSizeInfo = ({
                     <p className="compare-notice">
                         {isClothing
                             ? '소재와 신축성에 따라 실제 착용감은 달라질 수 있습니다.'
-                            : '계단과 반려견·생활 공간의 높이 차이를 확인해 주세요.'
-                        }
+                            : isAverageStep
+                                ? '평균 단 높이는 계산된 참고값이며, 실제 단 높이와 다를 수 있습니다. 구매 전 정확한 치수를 확인해 주세요.'
+                                : '계단과 반려견·생활 공간의 높이 차이를 확인해 주세요.'}
                     </p>
                 </div>
             </section>

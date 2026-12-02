@@ -5,7 +5,7 @@ import './scss/ProductCard.scss';
 
 interface ProductCardProps {
     product: Product;
-    variant?: 'home' | 'list';
+    variant?: 'home' | 'list' | 'wishlist';
     variantId?: string;
     recommendedSize?: string;
 }
@@ -38,10 +38,12 @@ export const ProductCard = ({
     const image = selectedVariant.images.representative;
     const imageUrl = image?.localPath || image?.sourceUrl;
 
-    // 메인에서는 색상별 상품명 표시
-    const productName = variant === 'home' && variantId
-        ? selectedVariant.sourceName
-        : product.name;
+    // 메인 및 위시리스트에서는 색상별 상품명 표시
+    const productName =
+        (variant === 'home' || variant === 'wishlist') &&
+            variantId
+            ? selectedVariant.sourceName
+            : product.name;
 
     // 지정한 색상 또는 전체 상품 품절 여부
     const isSoldOut = variantId
@@ -111,6 +113,13 @@ export const ProductCard = ({
                             : '가격 확인 필요'}
                     </span>
                 </div>
+
+                {/* 할인 상품 라벨 */}
+                {variant === 'wishlist' && isDiscount && (
+                    <span className="product-sale-label">
+                        SALE
+                    </span>
+                )}
 
                 {/* 추천 사이즈 */}
                 {recommendedSize && (

@@ -1,0 +1,70 @@
+@use '../../styles' as ds;
+
+// 마이페이지 공통 회원 프로필
+.member-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-height: 96px;
+    padding: 24px;
+
+    background-color: ds.$color-surface;
+
+    .member-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+    }
+
+    // 프로필 사진
+    .member-avatar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 50px;
+        height: 50px;
+        flex-shrink: 0;
+
+        border-radius: 50%;
+        overflow: hidden;
+
+        background-color: ds.$color-disabled-surface;
+
+        @include ds.text-style(body);
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    // 회원 이름
+    .member-name {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        h2 {
+            @include ds.text-style(detail-title-semibold);
+        }
+
+        p {
+            @include ds.text-style(caption);
+            color: ds.$color-muted;
+        }
+    }
+
+    // 회원 등급
+    .member-grade {
+        text-align: right;
+
+        p {
+            @include ds.text-style(body);
+            color: ds.$color-muted;
+        }
+    }
+}

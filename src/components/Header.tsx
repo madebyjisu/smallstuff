@@ -7,6 +7,9 @@ import type { User } from 'firebase/auth';
 import { auth } from '../firebase/config';
 
 import { ICONS } from '../constants/icons';
+
+import { useCartStore } from '../store/cartStore';
+
 import categories from '../data/categories.json';
 import './scss/Header.scss';
 
@@ -82,6 +85,14 @@ export const Header = () => {
     // 대분류 카테고리 가져오기
     const mainCategories = categories.filter(
         (item) => item.parentId === null
+    );
+
+    // 장바구니 상품 총수량
+    const cartCount = useCartStore(
+        (state) => state.items.reduce(
+            (total, item) => total + item.quantity,
+            0
+        )
     );
 
     return (
@@ -229,7 +240,9 @@ export const Header = () => {
 
                         <Link to={paths.cart}>
                             Cart
-                            <span className="cart-count">0</span>
+                            <span className="cart-count">
+                                {cartCount}
+                            </span>
                         </Link>
 
                         <div className="menu-item">

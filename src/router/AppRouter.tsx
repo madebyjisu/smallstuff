@@ -9,6 +9,11 @@ import PageTitle from '../pages/system/PageTitle'
 import ProtectedRoute from './ProtectedRoute'
 import { paths } from './paths'
 import { HomePage } from '../pages/home/HomePage';
+import { FitPage } from '../pages/fit/FitPage';
+
+import { CartPage } from '../pages/cart/CartPage';
+
+import { WishlistPage } from '../pages/mypage/WishlistPage';
 
 import { LoginPage, SignupPage, FindAccountPage, } from '../pages/auth/AuthPages';
 
@@ -30,11 +35,11 @@ export default function AppRouter() {
           <Route path={paths.lookbook} element={<PageTitle title="Lookbook" />} />
           <Route path={paths.board} element={<PageTitle title="Board" />} />
           <Route path={paths.search} element={<PageTitle title="Search results" />} />
-          <Route path={paths.fit} element={<PageTitle title="Find the right fit" />} />
+          <Route path={paths.fit} element={<FitPage />} />
           <Route path={paths.login} element={<LoginPage />} />
           <Route path={paths.signup} element={<SignupPage />} />
           <Route path={paths.findAccount} element={<FindAccountPage />} />
-          <Route path={paths.cart} element={<PageTitle title="Cart" />} />
+          <Route path={paths.cart} element={<CartPage />} />
           <Route path={paths.wishlist} element={<Navigate to={paths.myWishlist} replace />} />
           <Route element={<ProtectedRoute />}>
             <Route path={paths.checkout} element={<PageTitle title="Checkout" />} />
@@ -42,7 +47,7 @@ export default function AppRouter() {
             <Route path={paths.my} element={<MyPageLayout />}>
               <Route index element={<MyPage />} />
               <Route path={paths.pets} element={<PageTitle title="Pet profiles" />} />
-              <Route path={paths.myWishlist} element={<PageTitle title="Wishlist" />} />
+              <Route path={paths.myWishlist} element={<WishlistPage />} />
               <Route path={paths.addresses} element={<PageTitle title="Saved addresses" />} />
               <Route path={paths.profile} element={<PageTitle title="Edit profile" />} />
               <Route path={paths.orders} element={<PageTitle title="Orders" />} />

@@ -1,0 +1,212 @@
+@use '../../styles' as ds;
+
+.wishlist-page {
+    display: flex;
+    flex-direction: column;
+    gap: 72px;
+
+    width: 100%;
+    padding-bottom: 80px;
+
+    // 위시리스트 본문
+    .wishlist-section {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    // 제목 및 상품 개수
+    .wishlist-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        h2 {
+            @include ds.text-style(detail-title-semibold);
+            color: ds.$color-text;
+        }
+
+        .wishlist-count {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            min-width: 20px;
+            height: 20px;
+            padding: 0 5px;
+
+            border-radius: 20px;
+
+            background-color: ds.$color-text;
+            color: ds.$color-surface;
+
+            @include ds.text-style(caption);
+        }
+    }
+
+    // 상품 진열 영역
+    .wishlist-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+
+        column-gap: 16px;
+        row-gap: 40px;
+    }
+
+    // 개별 상품 카드
+    .wishlist-item {
+        position: relative;
+        min-width: 0;
+
+        .product-card {
+            gap: 14px;
+
+            // 정사각형 상품 이미지
+            .product-image {
+                aspect-ratio: 1 / 1;
+            }
+
+            // 상품명 및 가격
+            .product-info {
+                padding: 0;
+                gap: 4px;
+            }
+        }
+
+        // 상품 이미지 위 오버레이
+        .wishlist-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            aspect-ratio: 1 / 1;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background-color: rgba(0, 0, 0, 0.35);
+
+            opacity: 0;
+            pointer-events: none;
+
+            z-index: 2;
+
+            transition: opacity 0.2s ease;
+        }
+
+        // 하트 아이콘 버튼
+        .wishlist-icon-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 44px;
+            height: 44px;
+
+            padding: 0;
+            border: none;
+            background: transparent;
+
+            cursor: pointer;
+            pointer-events: none;
+
+            img {
+                display: block;
+                width: 28px;
+                height: 28px;
+
+                filter: brightness(0) invert(1);
+            }
+
+            &:disabled {
+                opacity: 0.5;
+                cursor: default;
+            }
+
+            &:focus-visible {
+                outline: 2px solid white;
+                outline-offset: 2px;
+            }
+        }
+
+        // 호버 시 오버레이 및 하트 표시
+        &:hover,
+        &:focus-within {
+
+            .wishlist-overlay {
+                opacity: 1;
+            }
+
+            .wishlist-icon-button {
+                pointer-events: auto;
+            }
+        }
+    }
+
+    // 위시리스트가 비어 있는 경우
+    .wishlist-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+
+        min-height: 320px;
+        padding: 24px;
+
+        @include ds.text-style(body);
+        color: ds.$color-muted;
+        text-align: center;
+    }
+
+    // 태블릿
+    @media (max-width: 1279px) {
+        .wishlist-grid {
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    // 모바일
+    @media (max-width: 767px) {
+        gap: 40px;
+
+        .wishlist-grid {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 24px 12px;
+        }
+    }
+
+    // 터치 환경에서는 하트 상시 표시
+    @media (hover: none) {
+        .wishlist-item {
+
+            .wishlist-overlay {
+                opacity: 1;
+                background: transparent;
+
+                align-items: flex-start;
+                justify-content: flex-end;
+            }
+
+            .wishlist-icon-button {
+                pointer-events: auto;
+                margin: 8px;
+
+                img {
+                    filter: brightness(0);
+                }
+            }
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .wishlist-item .wishlist-overlay {
+            transition: none;
+        }
+    }
+}

@@ -194,4 +194,10 @@
             color: ds.$color-sale;
         }
     }
+
+    // 등록된 반려견 정보 안내
+    .pet-load-notice {
+        @include ds.text-style(body);
+        color: ds.$color-muted;
+    }
 }

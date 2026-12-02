@@ -3,27 +3,12 @@ import type { FormEvent } from 'react';
 import { auth } from '../../firebase/config';
 import { Input } from '../../components/Input';
 import { Button } from '../../components/Button';
+import { usePetStore } from '../../store/petStore';
+import { initialPet } from '../../types/pet';
+import type { PetInfo } from '../../types/pet';
+import { MemberProfile } from '../../components/MemberProfile';
 import '../scss/MyPage.scss';
 
-// 반려견 정보 타입
-interface PetInfo {
-    name: string;
-    chest: string;
-    backLength: string;
-    neck: string;
-    weight: string;
-    legLength: string;
-}
-
-// 반려견 정보 초기값
-const initialPet: PetInfo = {
-    name: '',
-    chest: '',
-    backLength: '',
-    neck: '',
-    weight: '',
-    legLength: '',
-};
 
 export const MyPage = () => {
 
@@ -35,8 +20,20 @@ export const MyPage = () => {
         user?.email?.split('@')[0] ||
         '회원';
 
-    // 등록된 반려견 정보
-    const [pet, setPet] = useState<PetInfo | null>(null);
+    // zustand에 저장된 반려견 정보
+    const pet = usePetStore((state) => state.pet);
+
+    // 반려견 정보 저장 함수
+    const savePet = usePetStore((state) => state.savePet);
+
+    // 데이터 불러오기 상태
+    const loading = usePetStore((state) => state.loading);
+
+    // 데이터 불러오기 오류
+    const loadError = usePetStore((state) => state.error);
+
+    // 저장 처리 상태
+    const [isSaving, setIsSaving] = useState(false);
 
     // 입력 중인 반려견 정보
     const [form, setForm] = useState<PetInfo>(initialPet);
@@ -69,9 +66,15 @@ export const MyPage = () => {
     const showForm = !pet || isEditing;
 
     // 반려견 정보 등록 및 저장
-    const handleSave = (e: FormEvent<HTMLFormElement>) => {
+    // 반려견 정보 등록 및 저장
+    const handleSave = async (
+        e: FormEvent<HTMLFormElement>
+    ) => {
 
         e.preventDefault();
+
+        if (isSaving || loading || loadError) return;
+
         setError('');
 
         // 이름 입력 확인
@@ -80,7 +83,7 @@ export const MyPage = () => {
             return;
         }
 
-        // 치수가 입력된 항목만 숫자 확인
+        // 입력한 치수가 올바른 숫자인지 확인
         const isValid = petFields.every((item) => {
 
             if (item.key === 'name') return true;
@@ -98,7 +101,7 @@ export const MyPage = () => {
             return;
         }
 
-        // 반려견 치수가 하나라도 입력됐는지 확인
+        // 치수가 하나라도 입력됐는지 확인
         const hasMeasurements = petFields.some(
             (item) =>
                 item.key !== 'name' &&
@@ -110,12 +113,32 @@ export const MyPage = () => {
             return;
         }
 
-        setPet({
-            ...form,
-            name: form.name.trim(),
-        });
+        setIsSaving(true);
 
-        setIsEditing(false);
+        try {
+
+            // Firestore에 반려견 정보 저장
+            await savePet({
+                ...form,
+                name: form.name.trim(),
+            });
+
+            // 저장 성공 후 수정 화면 종료
+            setIsEditing(false);
+
+        } catch (err) {
+
+            console.error(err);
+
+            setError(
+                '반려견 정보를 저장하지 못했습니다. 다시 시도해 주세요.'
+            );
+
+        } finally {
+
+            setIsSaving(false);
+
+        }
     };
 
     // 반려견 정보 수정
@@ -150,14 +173,27 @@ export const MyPage = () => {
             ? '반려견의 치수가 달라졌다면 최신 값으로 수정해 주세요.'
             : '등록한 치수는 맞춤 상품 추천과 사이즈 비교에 사용돼요.';
 
+    // 반려견 정보 불러오는 중
+    if (loading) {
+        return <p>회원 정보를 불러오는 중입니다.</p>;
+    }
+
+    // 반려견 정보 불러오기 실패
+    if (loadError) {
+        return <p role="alert">{loadError}</p>;
+    }
+
     return (
         <div className="mypage-main">
 
             {/* 상단 프로필 영역 */}
             <section className="mypage-profile">
 
-                {/* 회원 정보 */}
-                <div className="member-info">
+                {/* 공통 회원 프로필 */}
+                <MemberProfile />
+
+                {/* 반려견 정보 */}
+                <div className="pet-info">
 
                     <div className="member-left">
 
@@ -240,6 +276,7 @@ export const MyPage = () => {
                                                         : '숫자 입력'
                                                 }
                                                 value={form[item.key]}
+                                                disabled={isSaving}
                                                 onChange={(e) =>
                                                     setForm((prev) => ({
                                                         ...prev,
@@ -275,6 +312,7 @@ export const MyPage = () => {
                                     <Button
                                         variant="outline"
                                         width={170}
+                                        disabled={isSaving}
                                         onClick={handleCancel}
                                     >
                                         취소
@@ -284,8 +322,13 @@ export const MyPage = () => {
                                 <Button
                                     type="submit"
                                     width={170}
+                                    disabled={isSaving}
                                 >
-                                    {pet ? '저장' : '등록'}
+                                    {isSaving
+                                        ? '저장 중...'
+                                        : pet
+                                            ? '저장'
+                                            : '등록'}
                                 </Button>
 
                             </div>

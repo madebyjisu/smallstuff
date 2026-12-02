@@ -1,0 +1,483 @@
+@use '../../styles' as ds;
+
+.fit-page {
+    width: calc(100% - 40px);
+    max-width: ds.$inner-width;
+    margin: 0 auto;
+    padding-bottom: 53px;
+
+    // 현재 페이지 위치
+    .fit-breadcrumb {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        padding-top: 33px;
+        margin-bottom: 78px;
+
+        @include ds.text-style(detail-title);
+        color: ds.$color-muted;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    // 공통 섹션 제목
+    .fit-section-title {
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+
+        margin-bottom: 18px;
+
+        h2 {
+            @include ds.text-style(category);
+            color: ds.$color-action;
+        }
+
+        p {
+            @include ds.text-style(detail-title);
+            color: ds.$color-muted;
+        }
+    }
+
+    // 치수 입력 패널
+    .fit-panel {
+        display: flex;
+        flex-direction: column;
+
+        min-height: 598px;
+        padding: 40px 89px 79px;
+
+        border: 1px solid ds.$color-field-border;
+        gap: 51px;
+    }
+
+    // 제품 선택
+    .fit-category {
+        display: flex;
+        flex-direction: column;
+        gap: 39px;
+
+        label {
+            @include ds.text-style(detail-title);
+        }
+    }
+
+    // 반려견 치수 입력
+    .fit-measurements {
+        display: flex;
+        flex-direction: column;
+        gap: 35px;
+    }
+
+    .fit-measurement-header {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 24px 74px;
+
+        h3 {
+            @include ds.text-style(detail-title);
+        }
+    }
+
+    // 치수 재는 방법 보기
+    .guide-button {
+        padding: 0;
+        border: none;
+        background: none;
+
+        @include ds.text-style(detail-title);
+        color: ds.$color-muted;
+        cursor: pointer;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
+
+    // 치수 측정 안내 영역
+    .fit-guide {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        padding: 20px;
+        background-color: ds.$color-subtle-surface;
+
+        @include ds.text-style(body);
+        color: ds.$color-muted;
+    }
+
+    .fit-pet-notice {
+        @include ds.text-style(body);
+        color: ds.$color-muted;
+    }
+
+    // 반려견 치수 2열 배치
+    .fit-fields {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 48px;
+        row-gap: 65px;
+    }
+
+    .fit-field {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+
+        label {
+            width: 96px;
+            flex-shrink: 0;
+
+            @include ds.text-style(detail-title);
+        }
+    }
+
+    .fit-input {
+        position: relative;
+
+        flex: 1;
+        min-width: 0;
+
+        input {
+            width: 100%;
+            height: ds.$control-height;
+            padding-right: 45px;
+
+            appearance: textfield;
+
+            &::-webkit-inner-spin-button,
+            &::-webkit-outer-spin-button {
+                appearance: none;
+                margin: 0;
+            }
+        }
+
+        span {
+            position: absolute;
+            top: 50%;
+            right: 20px;
+
+            transform: translateY(-50%);
+            pointer-events: none;
+
+            @include ds.text-style(body);
+            color: ds.$color-muted;
+        }
+    }
+
+    // 맞는 제품 보기 버튼
+    .fit-submit {
+        display: flex;
+        justify-content: flex-end;
+
+        margin-top: auto;
+    }
+
+    // 추천 상품 결과 영역
+    .fit-results {
+        margin-top: 71px;
+    }
+
+    .fit-result-list {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    // 추천 상품 카드
+    .fit-result-card {
+        display: grid;
+
+        // 이미지 / 비교 정보 / 구매 버튼
+        grid-template-columns:
+            minmax(0, 380fr) minmax(0, 800fr) minmax(0, 372fr);
+
+        align-items: center;
+        gap: 40px;
+
+        min-height: 475px;
+        padding: 44px;
+
+        border: 1px solid ds.$color-field-border;
+    }
+
+    // 상품 대표 이미지
+    .fit-product-image {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 100%;
+        aspect-ratio: 380 / 385;
+
+        background-color: ds.$color-image-footer;
+
+        overflow: hidden;
+        text-decoration: none;
+        color: ds.$color-muted;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    // 상품명 및 추천 정보
+    .fit-product-info {
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+
+        min-width: 0;
+
+        h3 {
+            @include ds.text-style(category);
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .fit-recommendation {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        h4 {
+            @include ds.text-style(detail-title);
+        }
+
+        p {
+            @include ds.text-style(body);
+        }
+    }
+
+    // 치수 비교표
+    .fit-compare {
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+
+        overflow-x: auto;
+
+        table {
+            width: 100%;
+            min-width: 350px;
+
+            border-collapse: collapse;
+            table-layout: fixed;
+
+            th,
+            td {
+                padding: 7px 12px;
+                text-align: left;
+            }
+
+            thead th {
+                @include ds.text-style(body-semibold);
+                color: ds.$color-action;
+            }
+
+            tbody th,
+            tbody td {
+                @include ds.text-style(body);
+                color: ds.$color-muted;
+
+                border-bottom:
+                    1px solid ds.$color-field-border;
+            }
+        }
+
+        p {
+            @include ds.text-style(caption);
+            color: ds.$color-muted;
+        }
+    }
+
+    // 구매 관련 버튼
+    .fit-product-actions {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+
+        min-height: 369px;
+        padding-left: 31px;
+
+        border-left: 1px solid ds.$color-field-border;
+
+        h4 {
+            @include ds.text-style(detail-title);
+            margin-bottom: 4px;
+        }
+    }
+
+    // 추천 상품이 없는 경우
+    .fit-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+
+        min-height: 260px;
+        padding: 40px 20px;
+
+        border: 1px solid ds.$color-field-border;
+        text-align: center;
+
+        h3 {
+            @include ds.text-style(detail-title);
+        }
+
+        p {
+            @include ds.text-style(body);
+            color: ds.$color-muted;
+        }
+    }
+
+    // 추천 결과 안내
+    .fit-result-notice {
+        margin-top: 20px;
+
+        text-align: right;
+
+        @include ds.text-style(body);
+        color: ds.$color-muted;
+    }
+
+    // 계단 선택 상태
+    .fit-panel--stairs {
+        min-height: 452px;
+        padding: 42px 89px 55px;
+        gap: 45px;
+
+        .fit-category {
+            gap: 30px;
+        }
+
+        .fit-measurements {
+            gap: 33px;
+        }
+
+        .fit-field {
+            label {
+                width: 125px;
+            }
+        }
+    }
+
+    // 계단 추천 결과 안내
+    .fit-stair-notice {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        padding: 24px;
+        margin-bottom: 32px;
+
+        background-color: ds.$color-subtle-surface;
+
+        @include ds.text-style(body);
+        color: ds.$color-muted;
+    }
+
+    // 계단 치수 정보 출처 안내
+    .fit-measurement-source {
+        @include ds.text-style(caption);
+        color: ds.$color-muted;
+        margin-top: 4px;
+    }
+
+    @media (max-width: 1279px) {
+        .fit-panel--stairs {
+            padding: 40px;
+        }
+    }
+
+    @media (max-width: 767px) {
+        .fit-panel--stairs {
+            min-height: auto;
+            padding: 24px;
+            gap: 32px;
+        }
+    }
+
+    // 태블릿
+    @media (max-width: 1279px) {
+
+        .fit-panel {
+            padding: 40px;
+        }
+
+        .fit-field {
+            gap: 16px;
+        }
+
+        .fit-result-card {
+            grid-template-columns:
+                minmax(0, 1fr) minmax(0, 2fr);
+
+            padding: 24px;
+            gap: 24px;
+        }
+
+        .fit-product-actions {
+            grid-column: 1 / -1;
+
+            display: grid;
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+
+            min-height: auto;
+            padding: 24px 0 0;
+
+            border-left: none;
+            border-top: 1px solid ds.$color-field-border;
+
+            h4 {
+                grid-column: 1 / -1;
+            }
+        }
+    }
+
+    // 모바일
+    @media (max-width: 767px) {
+
+        .fit-panel {
+            min-height: auto;
+            padding: 24px;
+            gap: 32px;
+        }
+
+        .fit-fields {
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        .fit-result-card {
+            grid-template-columns: 1fr;
+        }
+
+        .fit-product-actions {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+        }
+
+        .fit-submit {
+            button {
+                max-width: 100%;
+            }
+        }
+    }
+}
