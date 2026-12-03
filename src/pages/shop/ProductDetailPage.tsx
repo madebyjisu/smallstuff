@@ -14,6 +14,8 @@ import { Select } from '../../components/Select';
 import { ICONS } from '../../constants/icons';
 import { paths, categoryPath } from '../../router/paths';
 
+import { ProductReviews } from '../../components/ProductReviews';
+
 import type { Product, ProductVariant, } from '../../types/product';
 
 import productData from '../../data/products.json';
@@ -579,15 +581,11 @@ const ProductDetailContent = ({
             >
                 <SectionTitle title="구매평" />
 
-                <div className="detail-board-content">
-                    <a
-                        href={selectedVariant.sourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                    >
-                        공식몰에서 구매평 확인하기
-                    </a>
-                </div>
+                <ProductReviews
+                    key={product.id}
+                    productId={product.id}
+                />
+
             </section>
 
             {/* 상품 문의 */}

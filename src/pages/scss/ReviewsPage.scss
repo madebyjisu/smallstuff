@@ -1,0 +1,639 @@
+@use '../../styles' as ds;
+
+
+// ========================================
+// 마이페이지 구매평
+// ========================================
+
+.reviews-page {
+
+    .reviews-content {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        min-width: 0;
+
+        > h1 {
+            @include ds.text-style(category);
+        }
+    }
+
+    // 구매평 탭
+    .review-tabs {
+        display: grid;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        button {
+            min-height: 54px;
+
+            padding: 12px;
+
+            border: 1px solid ds.$color-field-border;
+
+            background-color: ds.$color-surface;
+            color: ds.$color-muted;
+
+            @include ds.text-style(info);
+
+            cursor: pointer;
+
+            &.active {
+                background-color: ds.$color-action;
+                border-color: ds.$color-action;
+                color: ds.$color-surface;
+            }
+        }
+    }
+
+    // 구매평 목록
+    .review-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    // 구매평 카드
+    .review-card {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        padding: 32px;
+
+        background-color: ds.$color-surface;
+    }
+
+    // 주문 및 작성 날짜
+    .review-card-date {
+        padding-bottom: 16px;
+
+        border-bottom:
+            1px solid ds.$color-field-border;
+
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+    }
+
+    // 작성 및 수정 버튼
+    .review-card-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+    }
+
+    // 작성한 구매평 내용
+    .written-review {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        padding: 20px 0;
+
+        border-top:
+            1px solid ds.$color-field-border;
+
+        p {
+            @include ds.text-style(info);
+
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    }
+}
+
+
+// ========================================
+// 구매 상품 공통 정보
+// ========================================
+
+.review-product {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    min-width: 0;
+
+    color: ds.$color-text;
+    text-decoration: none;
+
+    .review-product-image {
+        width: 100px;
+        height: 100px;
+
+        flex-shrink: 0;
+
+        overflow: hidden;
+
+        background-color: ds.$color-image-footer;
+
+        img {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+    }
+
+    .review-product-info {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        min-width: 0;
+
+        h3 {
+            @include ds.text-style(detail-title);
+            overflow-wrap: anywhere;
+        }
+
+        p,
+        span {
+            @include ds.text-style(body);
+            color: ds.$color-muted;
+
+            overflow-wrap: anywhere;
+        }
+    }
+}
+
+
+// 공통 별점
+.review-stars {
+    color: ds.$color-action;
+
+    font-size: 22px;
+    line-height: 1.3;
+    letter-spacing: 2px;
+}
+
+
+// 구매평 없는 상태
+.review-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+
+    min-height: 240px;
+
+    padding: 24px;
+
+    background-color: ds.$color-surface;
+
+    @include ds.text-style(body);
+
+    color: ds.$color-muted;
+
+    text-align: center;
+}
+
+
+// 안내 및 오류
+.review-message {
+    @include ds.text-style(body);
+    color: ds.$color-muted;
+}
+
+.review-error {
+    @include ds.text-style(body);
+    color: ds.$color-error-accent;
+}
+
+
+// ========================================
+// 구매평 작성 및 삭제 모달
+// ========================================
+
+.modal:has(.review-editor),
+.modal:has(.review-delete-confirm) {
+
+    box-sizing: border-box;
+
+    padding: 0;
+
+    .modal-header {
+        display: grid;
+
+        grid-template-columns:
+            24px minmax(0, 1fr) 24px;
+
+        align-items: center;
+
+        gap: 12px;
+
+        margin: 0;
+        padding: 40px 32px 0;
+
+        h2 {
+            grid-column: 2;
+
+            margin: 0;
+
+            text-align: center;
+
+            @include ds.text-style(category);
+        }
+
+        .modal-close {
+            grid-column: 3;
+            justify-self: end;
+        }
+    }
+
+    .modal-content {
+        padding: 32px 32px 40px;
+    }
+}
+
+
+// 구매평 작성 폼
+.review-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+
+// 별점 입력
+.review-rating {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+
+    padding: 24px 0;
+
+    border-top: 1px solid ds.$color-field-border;
+    border-bottom: 1px solid ds.$color-field-border;
+
+    p {
+        @include ds.text-style(info-semibold);
+    }
+
+    > span {
+        @include ds.text-style(body);
+        color: ds.$color-muted;
+    }
+
+    .rating-buttons {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        button {
+            padding: 0;
+
+            border: 0;
+
+            background: none;
+
+            font-size: 36px;
+            line-height: 1.3;
+
+            color: ds.$color-field-border;
+
+            cursor: pointer;
+
+            &.active {
+                color: ds.$color-action;
+            }
+
+            &:focus-visible {
+                outline:
+                    1px solid ds.$color-action;
+            }
+
+            &:disabled {
+                cursor: default;
+            }
+        }
+    }
+}
+
+
+// 구매평 입력
+.review-text-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    label {
+        @include ds.text-style(body-semibold);
+    }
+
+    textarea {
+        box-sizing: border-box;
+
+        width: 100%;
+        min-height: 160px;
+
+        padding: 16px;
+
+        border: 1px solid ds.$color-field-border;
+
+        background-color: ds.$color-surface;
+        color: ds.$color-text;
+
+        font-family: inherit;
+
+        @include ds.text-style(body);
+
+        resize: vertical;
+
+        &:focus {
+            outline: 1px solid ds.$color-action;
+        }
+    }
+
+    > span {
+        @include ds.text-style(caption);
+
+        color: ds.$color-muted;
+        text-align: right;
+    }
+}
+
+
+// 모달 하단 버튼
+.review-modal-actions {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+
+// 구매평 삭제 안내
+.review-delete-confirm {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+
+    text-align: center;
+
+    @include ds.text-style(info);
+}
+
+
+// ========================================
+// 상품 상세 페이지 구매평
+// ========================================
+
+.product-reviews {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    margin-top: 32px;
+
+    // 구매평 상단 메뉴
+    .product-review-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+
+        p {
+            @include ds.text-style(body);
+
+            color: ds.$color-muted;
+        }
+    }
+
+    // 구매평 작성 버튼
+    .review-write-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 170px;
+        height: ds.$control-height;
+
+        border: 1px solid ds.$color-field-border;
+
+        color: ds.$color-action;
+        background-color: ds.$color-surface;
+
+        text-decoration: none;
+
+        @include ds.text-style(body);
+
+        &:hover {
+            background-color:
+                ds.$color-subtle-surface;
+        }
+    }
+
+    // 전체 별점 요약
+    .product-review-summary {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 2fr);
+
+        align-items: center;
+        gap: 48px;
+
+        padding: 48px;
+
+        background-color:
+            ds.$color-subtle-surface;
+    }
+
+    // 평균 별점
+    .review-average {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+
+        > span {
+            @include ds.text-style(info-semibold);
+        }
+
+        strong {
+            font-size: 48px;
+            font-weight: 600;
+
+            small {
+                font-size: 18px;
+                font-weight: 400;
+
+                color: ds.$color-muted;
+            }
+        }
+
+        p {
+            @include ds.text-style(body);
+            color: ds.$color-muted;
+        }
+    }
+
+    // 별점별 통계 그래프
+    .review-rating-chart {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+
+        min-width: 0;
+    }
+
+    .rating-chart-row {
+        display: grid;
+
+        grid-template-columns:
+            36px minmax(0, 1fr) 48px;
+
+        align-items: center;
+        gap: 12px;
+
+        span {
+            @include ds.text-style(body);
+
+            color: ds.$color-muted;
+
+            &:last-child {
+                text-align: right;
+            }
+        }
+    }
+
+    .rating-chart-track {
+        height: 8px;
+
+        overflow: hidden;
+
+        background-color:
+            ds.$color-image-footer;
+    }
+
+    .rating-chart-fill {
+        height: 100%;
+
+        background-color: ds.$color-action;
+    }
+
+    // 공개 구매평 목록
+    .public-review-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .public-review {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        padding: 32px 0;
+
+        border-bottom:
+            1px solid ds.$color-field-border;
+    }
+
+    .public-review-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 16px;
+
+        > div {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        p,
+        > span {
+            @include ds.text-style(body);
+
+            color: ds.$color-muted;
+        }
+    }
+
+    .public-review-option {
+        @include ds.text-style(body);
+        color: ds.$color-muted;
+    }
+
+    .public-review-content {
+        @include ds.text-style(info);
+
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+}
+
+
+// ========================================
+// 모바일 대응
+// ========================================
+
+@media (max-width: 767px) {
+
+    .reviews-page {
+
+        .review-card {
+            padding: 20px;
+        }
+
+        .review-tabs button {
+            @include ds.text-style(body);
+        }
+    }
+
+    .review-product {
+        gap: 12px;
+
+        .review-product-image {
+            width: 80px;
+            height: 80px;
+        }
+
+        .review-product-info h3 {
+            @include ds.text-style(info);
+        }
+    }
+
+    .product-reviews {
+
+        .product-review-summary {
+            grid-template-columns: 1fr;
+
+            padding: 24px;
+            gap: 28px;
+        }
+
+        .review-average strong {
+            font-size: 36px;
+        }
+    }
+
+    .modal:has(.review-editor),
+    .modal:has(.review-delete-confirm) {
+
+        .modal-header {
+            padding: 24px 20px 0;
+        }
+
+        .modal-content {
+            padding: 24px 20px;
+        }
+    }
+
+    .review-rating .rating-buttons {
+        gap: 4px;
+
+        button {
+            font-size: 30px;
+        }
+    }
+}

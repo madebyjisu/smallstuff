@@ -14,7 +14,8 @@ export default function MyPageLayout() {
         location.pathname === paths.myWishlist ||
         location.pathname === paths.requests ||
         location.pathname === paths.addresses ||
-        location.pathname === paths.profile;
+        location.pathname === paths.profile ||
+        location.pathname === paths.reviews;
 
     return (
         <div

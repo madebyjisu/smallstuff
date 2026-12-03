@@ -35,6 +35,12 @@ import { AddressesPage } from '../pages/mypage/AddressesPage';
 
 import { ProfilePage } from '../pages/mypage/ProfilePage';
 
+import { GiftReceivePage } from '../pages/checkout/GiftReceivePage';
+
+import { SearchPage } from '../pages/shop/SearchPage';
+
+import { ReviewsPage } from '../pages/mypage/ReviewsPage';
+
 const CategoryPage = lazy(() => import('../pages/shop/ShopPages').then(module => ({ default: module.CategoryPage })))
 const ProductPage = lazy(() => import('../pages/shop/ShopPages').then(module => ({ default: module.ProductPage })))
 
@@ -50,7 +56,7 @@ export default function AppRouter() {
           <Route path={paths.product} element={<Suspense fallback={<p role="status">Loading product...</p>}><ProductPage /></Suspense>} />
           <Route path={paths.lookbook} element={<PageTitle title="Lookbook" />} />
           <Route path={paths.board} element={<PageTitle title="Board" />} />
-          <Route path={paths.search} element={<PageTitle title="Search results" />} />
+          <Route path={paths.search} element={<SearchPage />} />
           <Route path={paths.fit} element={<FitPage />} />
           <Route path={paths.login} element={<LoginPage />} />
           <Route path={paths.signup} element={<SignupPage />} />
@@ -69,9 +75,11 @@ export default function AppRouter() {
               <Route path={paths.orders} element={<OrdersPage />} />
               <Route path={paths.requests} element={<RequestsPage />} />
               <Route path={paths.inquiries} element={<PageTitle title="Customer inquiries" />} />
+              <Route path={paths.reviews} element={<ReviewsPage />} />
             </Route>
             <Route path={paths.order} element={<OrderDetailPage />} />
-            <Route path={paths.order} element={<OrderDetailPage />} />
+
+            <Route path={paths.giftReceive} element={<GiftReceivePage />} />
 
             {/* 교환 및 반품 신청 */}
             <Route path={paths.requestApplication} element={<RequestApplicationPage />} />

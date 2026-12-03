@@ -27,6 +27,7 @@ export const paths = {
   requestApplication: '/my/orders/:orderId/:requestType/apply',
   requestComplete: '/my/requests/:requestId/complete',
   inquiries: '/my/inquiries',
+  reviews: '/my/reviews',
 } as const;
 
 // 상품 상세 페이지 이동 경로

@@ -1,0 +1,276 @@
+@use '../../styles' as ds;
+
+.search-page {
+    width: calc(100% - 40px);
+    max-width: ds.$inner-width;
+
+    margin: 0 auto;
+    padding: 33px 0 135px;
+
+    // 페이지 경로
+    .search-breadcrumb {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+    }
+
+    // 검색창 전체 영역
+    .search-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 36px;
+
+        margin-top: 60px;
+        margin-bottom: 76px;
+    }
+
+    .search-controls {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        width: 100%;
+        max-width: 600px;
+    }
+
+    // 검색 입력창
+    .search-form {
+        display: flex;
+        align-items: center;
+
+        position: relative;
+
+        width: 100%;
+
+        input {
+            width: 100%;
+            min-width: 0;
+
+            padding-right: 88px;
+            box-sizing: border-box;
+        }
+
+        // 검색어 삭제 및 검색 버튼
+        button {
+            position: absolute;
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 36px;
+            height: 36px;
+
+            padding: 0;
+            border: none;
+
+            background: transparent;
+
+            cursor: pointer;
+
+            img {
+                display: block;
+
+                width: 20px;
+                height: 20px;
+
+                object-fit: contain;
+            }
+
+            &:focus-visible {
+                outline: 1px solid ds.$color-action;
+            }
+        }
+
+        .search-clear {
+            right: 44px;
+
+            img {
+                width: 18px;
+                height: 18px;
+            }
+        }
+
+        .search-submit {
+            right: 8px;
+        }
+    }
+
+    // 추천 검색어
+    .suggested-keywords {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px 20px;
+
+        > span {
+            @include ds.text-style(body);
+
+            color: ds.$color-muted;
+        }
+    }
+
+    .keyword-list {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    // 검색 결과 영역
+    .search-content {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        min-width: 0;
+    }
+
+    // 검색 결과 개수 및 정렬
+    .search-toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+    }
+
+    .search-count {
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+
+        overflow-wrap: anywhere;
+
+        strong {
+            color: ds.$color-action;
+
+            font-weight: 600;
+        }
+    }
+
+    // 검색 상품 카드
+    .search-grid {
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+        column-gap: 24px;
+        row-gap: 60px;
+    }
+
+    // 검색 전 및 검색 결과 없는 상태
+    .search-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 16px;
+
+        min-height: 350px;
+
+        padding: 40px 20px;
+
+        text-align: center;
+
+        img {
+            width: 40px;
+            height: 40px;
+
+            opacity: 0.45;
+        }
+
+        h2 {
+            @include ds.text-style(
+                detail-title-semibold
+            );
+        }
+
+        p {
+            @include ds.text-style(body);
+
+            color: ds.$color-muted;
+        }
+    }
+
+    // 전체 상품 보기
+    .search-shop-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 170px;
+        height: ds.$control-height;
+
+        margin-top: 8px;
+
+        border: 1px solid ds.$color-field-border;
+
+        color: ds.$color-action;
+        text-decoration: none;
+
+        @include ds.text-style(body);
+
+        &:hover {
+            background-color:
+                ds.$color-subtle-surface;
+        }
+    }
+
+
+    // 태블릿
+    @media (max-width: 1279px) {
+
+        .search-grid {
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 40px 20px;
+        }
+    }
+
+
+    // 모바일
+    @media (max-width: 767px) {
+
+        padding: 24px 0 60px;
+
+        .search-heading {
+            gap: 24px;
+
+            margin-top: 40px;
+            margin-bottom: 40px;
+        }
+
+        .suggested-keywords {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .search-grid {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 32px 12px;
+        }
+
+        .search-empty {
+            min-height: 240px;
+        }
+    }
+}
