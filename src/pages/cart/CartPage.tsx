@@ -1,9 +1,6 @@
 import { useState } from 'react';
 
-import {
-    Link,
-    useNavigate,
-} from 'react-router-dom';
+import { Link, useNavigate, } from 'react-router-dom';
 
 import { Button } from '../../components/Button';
 import { Checkbox } from '../../components/Checkbox';
@@ -15,15 +12,19 @@ import { ICONS } from '../../constants/icons';
 import { useCartStore } from '../../store/cartStore';
 import { useWishlistStore } from '../../store/wishlistStore';
 
-import {
-    getCartDetails,
-    formatCartPrice,
-} from '../../utils/cartUtils';
+import { getCartDetails, formatCartPrice, getShippingFee, } from '../../utils/cartUtils';
 
 import { paths, productPath } from '../../router/paths';
 
 import type { CartItem } from '../../types/cart';
 import type { Product } from '../../types/product';
+
+import { CartOptionModal } from '../../components/CartOptionModal';
+import { getCartId } from '../../utils/cartUtils';
+import type { CartOption } from '../../types/cart';
+
+import { CheckoutButton } from '../../components/CheckoutButton';
+
 
 import productData from '../../data/products.json';
 
@@ -61,12 +62,52 @@ const CartContent = () => {
         (state) => state.removeSelected
     );
 
+    // 장바구니 옵션 변경 함수
+    const changeCartOption = useCartStore(
+        (state) => state.changeCartOption
+    );
+
+    // 옵션 변경 중인 상품 ID
+    const [editingId, setEditingId] =
+        useState<string | null>(null);
+
+    // 옵션 변경 중인 상품 정보
+    const editingItem = items.find(
+        (item) => item.id === editingId
+    );
+
     // 체크 해제한 상품 ID
     const [uncheckedIds, setUncheckedIds] =
         useState<string[]>([]);
 
     // 장바구니 변경 처리 상태
     const [isSaving, setIsSaving] = useState(false);
+
+    // 변경한 옵션 저장
+    const handleSaveOption = async (
+        option: CartOption
+    ) => {
+
+        if (!editingItem) return;
+
+        const oldId = editingItem.id;
+        const newId = getCartId(option);
+
+        // Firestore 옵션 변경
+        await changeCartOption(oldId, option);
+
+        // 변경된 상품은 선택 상태로 표시
+        if (oldId !== newId) {
+            setUncheckedIds((prev) =>
+                prev.filter(
+                    (id) => id !== oldId && id !== newId
+                )
+            );
+        }
+
+        // 팝업 닫기
+        setEditingId(null);
+    };
 
     // 구매 가능한 상품
     const availableItems = items.filter(
@@ -77,6 +118,18 @@ const CartContent = () => {
     const selectedItems = availableItems.filter(
         (item) => !uncheckedIds.includes(item.id)
     );
+
+    // 선택된 결제 상품 정보
+    const checkoutItems = selectedItems.map((item) => ({
+        productId: item.productId,
+        variantId: item.variantId,
+        sizeOptionId: item.sizeOptionId,
+        shippingOptionId: item.shippingOptionId,
+        quantity: item.quantity,
+
+        // 결제 완료 후 장바구니에서 삭제할 ID
+        cartId: item.id,
+    }));
 
     // 전체 선택 여부
     const isAllChecked =
@@ -198,6 +251,15 @@ const CartContent = () => {
     // 할인 적용 전 상품 금액
     const originalTotal =
         totalPrice + totalDiscount;
+
+    // 선택한 상품에 따른 배송비
+    const shippingFee = getShippingFee(
+        totalPrice,
+        selectedItems.length
+    );
+
+    // 배송비를 포함한 최종 주문금액
+    const finalTotal = totalPrice + shippingFee;
 
     return (
         <div className="cart-page inner">
@@ -346,6 +408,7 @@ const CartContent = () => {
                                                 removeCart(item.id)
                                             )
                                         }
+                                        onEdit={() => setEditingId(item.id)}
                                     />
 
                                 ))}
@@ -391,7 +454,14 @@ const CartContent = () => {
 
                         <div>
                             <span>배송비</span>
-                            <span>결제 시 확인</span>
+
+                            <span>
+                                {selectedItems.length === 0
+                                    ? '0원'
+                                    : shippingFee === 0
+                                        ? '무료'
+                                        : formatCartPrice(shippingFee)}
+                            </span>
                         </div>
 
                     </div>
@@ -401,31 +471,33 @@ const CartContent = () => {
                         <span>총 주문금액</span>
 
                         <strong>
-                            {formatCartPrice(totalPrice)}
+                            {formatCartPrice(finalTotal)}
                         </strong>
 
                     </div>
 
                     <div className="cart-summary-actions">
 
-                        {/* 결제 페이지 구현 후 연결 */}
-                        <Button
-                            width="100%"
-                            disabled
+                        {/* 선택 상품 주문 */}
+                        <CheckoutButton
+                            items={checkoutItems}
+                            disabled={isSaving || loading || !!error}
                         >
                             주문하기
-                        </Button>
+                        </CheckoutButton>
 
-                        <Button
+                        {/* 선택 상품 선물하기 */}
+                        <CheckoutButton
+                            items={checkoutItems}
+                            mode="gift"
                             variant="outline"
-                            width="100%"
-                            disabled
+                            disabled={isSaving || loading || !!error}
                         >
                             선물하기
-                        </Button>
+                        </CheckoutButton>
 
                         <p>
-                            배송비가 포함되지 않은 상품 기준 금액입니다.
+                            70,000원 이상 구매 시 무료 배송
                         </p>
 
                     </div>
@@ -436,6 +508,16 @@ const CartContent = () => {
 
             {/* 장바구니 하단 위시리스트 */}
             <CartWishlist />
+
+            {/* 상품 옵션 변경 팝업 */}
+            {editingItem && (
+                <CartOptionModal
+                    key={editingItem.id}
+                    item={editingItem}
+                    onClose={() => setEditingId(null)}
+                    onSave={handleSaveOption}
+                />
+            )}
 
         </div>
     );
@@ -449,6 +531,7 @@ interface CartRowProps {
     onCheck: () => void;
     onQuantity: (quantity: number) => void;
     onRemove: () => void;
+    onEdit: () => void;
 }
 
 // 장바구니 개별 상품
@@ -459,6 +542,7 @@ const CartRow = ({
     onCheck,
     onQuantity,
     onRemove,
+    onEdit,
 }: CartRowProps) => {
 
     const details = getCartDetails(item);
@@ -495,8 +579,7 @@ const CartRow = ({
     } = details;
 
     const detailPath =
-        `${productPath(product.id)}?variant=${
-            encodeURIComponent(variant.id)
+        `${productPath(product.id)}?variant=${encodeURIComponent(variant.id)
         }`;
 
     const totalPrice = unitPrice !== null
@@ -567,12 +650,10 @@ const CartRow = ({
                                 type="button"
                                 className="cart-icon"
                                 aria-label="옵션 변경"
-                                disabled
+                                disabled={disabled}
+                                onClick={onEdit}
                             >
-                                <img
-                                    src={ICONS.edit}
-                                    alt=""
-                                />
+                                <img src={ICONS.edit} alt="" />
                             </button>
 
                         </div>
@@ -661,13 +742,22 @@ const CartRow = ({
                     {formatCartPrice(totalPrice)}
                 </strong>
 
-                <Button
+                <CheckoutButton
+                    items={[
+                        {
+                            productId: item.productId,
+                            variantId: item.variantId,
+                            sizeOptionId: item.sizeOptionId,
+                            shippingOptionId: item.shippingOptionId,
+                            quantity: item.quantity,
+                            cartId: item.id,
+                        },
+                    ]}
                     variant="outline"
-                    width="100%"
-                    disabled
+                    disabled={disabled || !canPurchase}
                 >
                     바로 구매
-                </Button>
+                </CheckoutButton>
 
             </div>
 
@@ -676,9 +766,11 @@ const CartRow = ({
 
                 <strong>택배</strong>
 
-                <span>
-                    {shipping?.label || '배송비 결제 시 확인'}
-                </span>
+                {shipping?.label && (
+                    <span>{shipping.label}</span>
+                )}
+
+                <span>70,000원 이상 무료 배송</span>
 
             </div>
 
@@ -752,8 +844,7 @@ const CartWishlist = () => {
                                     width="100%"
                                     onClick={() =>
                                         navigate(
-                                            `${productPath(product.id)}?variant=${
-                                                encodeURIComponent(variant.id)
+                                            `${productPath(product.id)}?variant=${encodeURIComponent(variant.id)
                                             }`
                                         )
                                     }

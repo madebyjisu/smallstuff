@@ -1,0 +1,50 @@
+@use '../../styles' as ds;
+
+// 장바구니 담기 완료 모달
+.cart-add-result {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+
+    // 안내 메시지
+    .cart-add-message {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+
+        padding: 8px 0;
+
+        text-align: center;
+
+        img {
+            display: block;
+            width: 40px;
+            height: 40px;
+
+            margin-bottom: 8px;
+        }
+
+        h3 {
+            @include ds.text-style(
+                detail-title-semibold
+            );
+        }
+
+        p {
+            @include ds.text-style(body);
+
+            color: ds.$color-muted;
+        }
+    }
+
+    // 하단 버튼
+    .cart-add-actions {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+    }
+}

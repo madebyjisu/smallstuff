@@ -1,0 +1,156 @@
+@use '../../styles' as ds;
+
+.profile-page {
+
+    // 회원 정보 수정 전체 영역
+    .profile-content {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        width: 100%;
+        min-width: 0;
+
+        > h1 {
+            @include ds.text-style(category);
+        }
+    }
+
+    // 공통 정보 패널
+    .profile-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        padding: 32px;
+
+        background-color: ds.$color-surface;
+
+        h2 {
+            @include ds.text-style(detail-title-semibold);
+        }
+    }
+
+    // 패널 제목 및 안내
+    .profile-panel-heading {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    // 입력창 전체 영역
+    .profile-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        width: 100%;
+    }
+
+    // 개별 입력창
+    .profile-field {
+        display: grid;
+
+        grid-template-columns:
+            160px minmax(0, 1fr);
+
+        align-items: center;
+        gap: 8px 24px;
+
+        min-width: 0;
+
+        label,
+        .profile-label {
+            @include ds.text-style(info-semibold);
+        }
+
+        input {
+            width: 100%;
+            min-width: 0;
+            height: ds.$control-height;
+        }
+
+        > p {
+            @include ds.text-style(body);
+
+            overflow-wrap: anywhere;
+        }
+
+        // 입력창 하단 안내
+        > .profile-notice {
+            grid-column: 2;
+        }
+    }
+
+    // 안내 문구
+    .profile-notice {
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+    }
+
+    // 저장 및 변경 버튼
+    .profile-actions {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 10px;
+
+        padding-top: 8px;
+
+        .button {
+            max-width: 100%;
+        }
+    }
+
+    // 저장 완료 메시지
+    .profile-message {
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+        text-align: right;
+    }
+
+    // 오류 메시지
+    .profile-error {
+        @include ds.text-style(body);
+
+        color: ds.$color-error-accent;
+    }
+
+
+    // 모바일
+    @media (max-width: 767px) {
+
+        .profile-content {
+            gap: 16px;
+
+            > h1 {
+                @include ds.text-style(detail-title-semibold);
+            }
+        }
+
+        .profile-panel {
+            padding: 20px;
+            gap: 20px;
+        }
+
+        .profile-fields {
+            gap: 20px;
+        }
+
+        .profile-field {
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 8px;
+        }
+
+        .profile-actions {
+
+            .button {
+                width: 100% !important;
+            }
+        }
+    }
+}

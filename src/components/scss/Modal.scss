@@ -82,3 +82,61 @@
         }
     }
 }
+// 장바구니 및 교환·반품 확인 모달
+.modal:has(.cart-add-result),
+.modal:has(.request-confirm) {
+    box-sizing: border-box;
+
+    padding: 0;
+
+    // 타이틀 영역
+    .modal-header {
+        display: grid;
+
+        grid-template-columns:
+            24px minmax(0, 1fr) 24px;
+
+        align-items: center;
+        gap: 12px;
+
+        margin: 0;
+        padding: 40px 32px 0;
+
+        h2 {
+            grid-column: 2;
+            margin: 0;
+
+            text-align: center;
+
+            @include ds.text-style(category);
+        }
+
+        .modal-close {
+            grid-column: 3;
+            justify-self: end;
+        }
+    }
+
+    // 본문 영역
+    .modal-content {
+        padding: 32px 32px 40px;
+    }
+
+    // 모바일
+    @media (max-width: 767px) {
+
+        .modal-header {
+            padding: 24px 20px 0;
+
+            h2 {
+                @include ds.text-style(
+                    detail-title-semibold
+                );
+            }
+        }
+
+        .modal-content {
+            padding: 24px 20px;
+        }
+    }
+}

@@ -1,0 +1,264 @@
+@use '../../styles' as ds;
+
+// 공통 주문내역
+.order-history {
+
+    // 주문 카드 목록
+    .order-history-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    // 개별 주문 카드
+    .order-history-card {
+        display: flex;
+        flex-direction: column;
+
+        min-width: 0;
+
+        padding: 24px;
+
+        background-color: ds.$color-surface;
+    }
+
+    // 주문번호 및 주문일
+    .history-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+
+        padding-bottom: 20px;
+
+        border-bottom:
+            1px solid ds.$color-field-border;
+    }
+
+    .history-order-number {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+
+        min-width: 0;
+
+        strong {
+            @include ds.text-style(info-semibold);
+        }
+
+        span {
+            @include ds.text-style(caption);
+
+            color: ds.$color-muted;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    // 일반 주문 / 선물 주문
+    .history-order-type {
+        flex-shrink: 0;
+
+        padding: 4px 10px;
+
+        border:
+            1px solid ds.$color-field-border;
+
+        @include ds.text-style(caption);
+
+        color: ds.$color-muted;
+    }
+
+    // 주문 상품 목록
+    .history-product-list {
+        display: flex;
+        flex-direction: column;
+    }
+
+    // 개별 주문 상품
+    .history-product {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+
+        padding: 24px 0;
+
+        &+.history-product {
+            border-top:
+                1px solid ds.$color-field-border;
+        }
+    }
+
+    // 상품 이미지
+    .history-product-image {
+        display: block;
+
+        width: 100px;
+        height: 100px;
+
+        flex-shrink: 0;
+        overflow: hidden;
+
+        background-color: ds.$color-image-footer;
+
+        img {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+    }
+
+    // 상품 정보
+    .history-product-info {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        min-width: 0;
+
+        h3 {
+            @include ds.text-style(detail-title);
+
+            overflow-wrap: anywhere;
+        }
+
+        .history-option {
+            @include ds.text-style(body);
+
+            color: ds.$color-muted;
+        }
+
+        strong {
+            @include ds.text-style(detail-title-semibold);
+        }
+
+        a {
+            color: ds.$color-text;
+            text-decoration: none;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    // 주문 카드 하단
+    .history-card-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+
+        padding-top: 20px;
+
+        border-top:
+            1px solid ds.$color-field-border;
+    }
+
+    // 결제 정보
+    .history-payment {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    // 결제 상태
+    .history-status {
+        @include ds.text-style(info-semibold);
+
+        color: ds.$color-action;
+    }
+
+    // 최종 결제금액
+    .history-price {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+
+        span {
+            @include ds.text-style(body);
+
+            color: ds.$color-muted;
+        }
+
+        strong {
+            @include ds.text-style(detail-title-semibold);
+        }
+    }
+
+    .history-payment-method {
+        @include ds.text-style(caption);
+
+        color: ds.$color-muted;
+    }
+
+    // 전체 주문내역 보기
+    .order-history-more {
+        display: flex;
+        justify-content: center;
+
+        padding-top: 8px;
+    }
+
+    // 상품별 교환 및 반품 신청 상태
+    .history-item-status {
+        align-self: flex-start;
+
+        padding: 4px 10px;
+
+        border: 1px solid ds.$color-field-border;
+
+        background-color: ds.$color-subtle-surface;
+        color: ds.$color-action;
+
+        @include ds.text-style(caption);
+    }
+
+    // 모바일
+    @media (max-width: 767px) {
+
+        .order-history-card {
+            padding: 16px;
+        }
+
+        .history-card-header {
+            align-items: flex-start;
+        }
+
+        .history-order-number {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .history-product {
+            gap: 16px;
+        }
+
+        .history-product-image {
+            width: 80px;
+            height: 80px;
+        }
+
+        .history-product-info h3 {
+            @include ds.text-style(info);
+        }
+
+        .history-card-footer {
+            flex-direction: column;
+            align-items: stretch;
+
+            >.button {
+                width: 100% !important;
+            }
+        }
+
+        .order-history-more>.button {
+            max-width: 100%;
+        }
+    }
+}

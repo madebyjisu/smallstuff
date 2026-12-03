@@ -8,7 +8,8 @@ import { WishlistButton } from '../../components/WishlistButton';
 
 import { CartAddButton } from '../../components/CartAddButton';
 
-import { Button } from '../../components/Button';
+import { CheckoutButton } from '../../components/CheckoutButton';
+
 import { Select } from '../../components/Select';
 import { ICONS } from '../../constants/icons';
 import { paths, categoryPath } from '../../router/paths';
@@ -149,6 +150,17 @@ const ProductDetailContent = ({
     const isOptionSelected =
         (sizeOptions.length === 0 || !!selectedSize) &&
         (shippingOptions.length === 0 || !!selectedShipping);
+
+    // 결제할 상품 및 선택한 옵션
+    const checkoutItems = [
+        {
+            productId: product.id,
+            variantId: selectedVariant.id,
+            sizeOptionId: sizeId || null,
+            shippingOptionId: shippingId || null,
+            quantity: count,
+        },
+    ];
 
     // 상품 이미지 배열
     const images = [
@@ -467,8 +479,9 @@ const ProductDetailContent = ({
                     />
 
                     {/* 주문 버튼 */}
-                    {/* 장바구니 및 결제 기능 구현 시 연결 */}
                     <div className="detail-actions">
+
+                        {/* 장바구니 담기 */}
                         <CartAddButton
                             productId={product.id}
                             variantId={selectedVariant.id}
@@ -478,20 +491,24 @@ const ProductDetailContent = ({
                             disabled={!isOptionSelected || isSoldOut}
                         />
 
-                        <Button
+                        {/* 선물하기 */}
+                        <CheckoutButton
+                            items={checkoutItems}
+                            mode="gift"
                             variant="outline"
-                            width="100%"
-                            disabled
+                            disabled={!isOptionSelected || isSoldOut}
                         >
                             선물하기
-                        </Button>
+                        </CheckoutButton>
 
-                        <Button
-                            width="100%"
-                            disabled
+                        {/* 구매하기 */}
+                        <CheckoutButton
+                            items={checkoutItems}
+                            disabled={!isOptionSelected || isSoldOut}
                         >
                             {isSoldOut ? '품절' : '구매하기'}
-                        </Button>
+                        </CheckoutButton>
+
                     </div>
                 </div>
             </section>

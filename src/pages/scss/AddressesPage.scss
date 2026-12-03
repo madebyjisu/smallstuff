@@ -1,0 +1,288 @@
+@use '../../styles' as ds;
+
+// 마이페이지 배송지 관리
+.addresses-page {
+
+    .addresses-content {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        width: 100%;
+        min-width: 0;
+    }
+
+    // 페이지 제목 영역
+    .addresses-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+    }
+
+    .addresses-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+
+        h1 {
+            @include ds.text-style(category);
+        }
+
+        span {
+            @include ds.text-style(body);
+            color: ds.$color-muted;
+        }
+    }
+
+    // 배송지 목록
+    .addresses-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    // 개별 배송지 카드
+    .saved-address-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+
+        padding: 32px;
+
+        background-color: ds.$color-surface;
+    }
+
+    // 배송지 정보
+    .saved-address-info {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        min-width: 0;
+
+        h2 {
+            @include ds.text-style(
+                detail-title-semibold
+            );
+
+            margin-bottom: 4px;
+        }
+
+        p {
+            @include ds.text-style(info);
+
+            color: ds.$color-muted;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    // 배송지 수정 및 삭제 버튼
+    .saved-address-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+
+        flex-shrink: 0;
+    }
+
+    // 배송지가 없는 경우
+    .addresses-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+
+        min-height: 240px;
+
+        padding: 24px;
+
+        background-color: ds.$color-surface;
+
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+        text-align: center;
+    }
+
+    // 저장 완료 안내
+    .addresses-message {
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+    }
+
+    // 모바일
+    @media (max-width: 767px) {
+
+        .addresses-heading {
+            flex-wrap: wrap;
+        }
+
+        .addresses-title h1 {
+            @include ds.text-style(
+                detail-title-semibold
+            );
+        }
+
+        .saved-address-card {
+            flex-direction: column;
+            align-items: stretch;
+
+            padding: 20px;
+        }
+
+        .saved-address-actions {
+            justify-content: flex-end;
+
+            padding-top: 16px;
+
+            border-top:
+                1px solid ds.$color-field-border;
+        }
+    }
+}
+
+
+// ========================================
+// 배송지 등록 및 수정 모달
+// ========================================
+
+.modal:has(.address-edit-form),
+.modal:has(.address-delete-confirm) {
+
+    box-sizing: border-box;
+
+    padding: 0;
+
+    // 중앙 타이틀 및 닫기 버튼
+    .modal-header {
+        display: grid;
+
+        grid-template-columns:
+            24px minmax(0, 1fr) 24px;
+
+        align-items: center;
+        gap: 12px;
+
+        margin: 0;
+        padding: 40px 32px 0;
+
+        h2 {
+            grid-column: 2;
+
+            margin: 0;
+
+            text-align: center;
+
+            @include ds.text-style(category);
+        }
+
+        .modal-close {
+            grid-column: 3;
+
+            justify-self: end;
+        }
+    }
+
+    .modal-content {
+        padding: 32px 32px 40px;
+    }
+
+    // 모바일
+    @media (max-width: 767px) {
+
+        .modal-header {
+            padding: 24px 20px 0;
+
+            h2 {
+                @include ds.text-style(
+                    detail-title-semibold
+                );
+            }
+        }
+
+        .modal-content {
+            padding: 24px 20px;
+        }
+    }
+}
+
+
+// 배송지 입력 폼
+.address-edit-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+
+// 개별 입력 영역
+.address-edit-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+
+    label {
+        @include ds.text-style(body-semibold);
+    }
+
+    input {
+        width: 100%;
+        min-width: 0;
+    }
+}
+
+
+// 우편번호 및 주소찾기
+.address-search-row {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr) 120px;
+
+    gap: 8px;
+}
+
+
+// 모달 하단 버튼
+.address-modal-actions {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 10px;
+
+    margin-top: 8px;
+}
+
+
+// 배송지 삭제 모달
+.address-delete-confirm {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    text-align: center;
+
+    @include ds.text-style(info);
+
+    .address-delete-notice {
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+    }
+}
+
+
+// 오류 안내
+.address-edit-error {
+    @include ds.text-style(body);
+
+    color: ds.$color-error-accent;
+}

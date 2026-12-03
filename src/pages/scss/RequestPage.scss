@@ -1,0 +1,703 @@
+@use '../../styles' as ds;
+
+// 교환 및 반품 공통 페이지
+.request-page {
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+
+    width: calc(100% - 40px);
+    max-width: ds.$inner-width;
+
+    margin: 0 auto;
+    padding: 33px 0 89px;
+
+    .request-breadcrumb {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        font-size: 15px;
+        color: ds.$color-muted;
+
+        a {
+            color: inherit;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    // 전체 신청 폼
+    .request-form {
+        display: flex;
+        flex-direction: column;
+        gap: 65px;
+    }
+
+    // 공통 섹션
+    .request-section {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        min-width: 0;
+
+        >h2 {
+            @include ds.text-style(category);
+        }
+
+        >h1 {
+            @include ds.text-style(category-semibold);
+        }
+
+        .select-field {
+            width: 100%;
+            min-width: 0;
+        }
+    }
+
+    // 신청 상품 카드
+    .request-product {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+
+        min-height: 250px;
+        padding: 35px 37px;
+
+        border: 1px solid ds.$color-field-border;
+    }
+
+    .request-product-image {
+        width: 175px;
+        height: 175px;
+
+        flex-shrink: 0;
+        overflow: hidden;
+
+        background-color: ds.$color-image-footer;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+    .request-product-info {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        min-width: 0;
+
+        h3 {
+            @include ds.text-style(category);
+
+            overflow-wrap: anywhere;
+        }
+
+        p {
+            @include ds.text-style(detail-title);
+
+            color: ds.$color-muted;
+        }
+
+        span {
+            margin-top: 22px;
+
+            font-size: 17px;
+            color: ds.$color-muted;
+
+            overflow-wrap: anywhere;
+        }
+    }
+
+    // 신청 상세 내용
+    .request-description {
+        width: 100%;
+        min-height: 175px;
+
+        padding: 25px 21px;
+
+        border: 1px solid ds.$color-field-border;
+        border-radius: 0;
+
+        box-sizing: border-box;
+
+        font-family: inherit;
+
+        resize: vertical;
+
+        @include ds.text-style(info);
+
+        color: ds.$color-text;
+
+        &:focus-visible {
+            outline: 1px solid ds.$color-action;
+        }
+    }
+
+    .request-text-count {
+        margin-top: -12px;
+
+        text-align: right;
+
+        @include ds.text-style(caption);
+        color: ds.$color-muted;
+    }
+
+    // 사진 첨부 섹션
+    .request-photo-section {
+        gap: 16px;
+
+        >h2 {
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+
+            >span {
+                @include ds.text-style(info);
+
+                color: ds.$color-original-price;
+            }
+        }
+    }
+
+    // 사진 목록
+    .request-photo-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    // 사진 추가 및 미리보기 공통 크기
+    .request-photo-add,
+    .request-photo-preview {
+        position: relative;
+
+        width: 140px;
+        height: 140px;
+
+        flex-shrink: 0;
+        box-sizing: border-box;
+
+        border: 1px solid ds.$color-field-border;
+
+        background-color: ds.$color-surface;
+    }
+
+    // 사진 추가 버튼
+    .request-photo-add {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+
+        cursor: pointer;
+
+        transition:
+            background-color 0.2s,
+            border-color 0.2s;
+
+        &:hover:not(:disabled) {
+            background-color: ds.$color-subtle-surface;
+            border-color: ds.$color-muted;
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+        }
+
+        &:focus-visible {
+            outline: 2px solid ds.$color-action;
+            outline-offset: 2px;
+        }
+
+        // 더하기 아이콘
+        .request-photo-plus {
+            font-size: 32px;
+            font-weight: 300;
+            line-height: 1;
+
+            color: ds.$color-muted;
+        }
+
+        // 첨부 개수
+        .request-photo-count {
+            @include ds.text-style(caption);
+
+            color: ds.$color-original-price;
+        }
+    }
+
+    // 첨부 사진 미리보기
+    .request-photo-preview {
+        overflow: hidden;
+
+        background-color: ds.$color-image-footer;
+
+        img {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: contain;
+        }
+    }
+
+    // 사진 삭제 버튼
+    .request-photo-remove {
+        position: absolute;
+
+        top: 0;
+        right: 0;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        width: 28px;
+        height: 28px;
+
+        padding: 0;
+        border: none;
+
+        background-color: ds.$color-action;
+        color: ds.$color-surface;
+
+        font-size: 22px;
+        font-weight: 300;
+        line-height: 1;
+
+        cursor: pointer;
+
+        &:focus-visible {
+            outline: 2px solid ds.$color-surface;
+            outline-offset: -3px;
+        }
+    }
+
+    // 사진 첨부 안내 문구
+    .request-photo-guide {
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+
+        p {
+            @include ds.text-style(body);
+
+            color: ds.$color-muted;
+        }
+
+        span {
+            @include ds.text-style(caption);
+
+            color: ds.$color-original-price;
+        }
+    }
+
+    // 공통 정보 카드
+    .request-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        padding: 35px 45px;
+
+        border: 1px solid ds.$color-field-border;
+    }
+
+    // 입력창 그룹
+    .request-fields {
+        gap: 42px;
+    }
+
+    .request-field-row {
+        display: grid;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 80px;
+    }
+
+    .request-field {
+        display: flex;
+        flex-direction: column;
+        gap: 13px;
+
+        min-width: 0;
+
+        label {
+            @include ds.text-style(info-semibold);
+        }
+
+        input,
+        select {
+            width: 100%;
+            min-width: 0;
+        }
+    }
+
+    // 환불 안내
+    .request-refund {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 56px;
+
+        span {
+            @include ds.text-style(info);
+        }
+
+        strong {
+            @include ds.text-style(info-semibold);
+        }
+    }
+
+    .request-notice {
+        @include ds.text-style(body);
+        color: ds.$color-muted;
+    }
+
+    // 신청 동의 및 버튼
+    .request-submit {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 42px;
+
+        .button {
+            max-width: 100%;
+        }
+    }
+
+    .request-error {
+        @include ds.text-style(body);
+        color: ds.$color-error-accent;
+    }
+
+    // 접수 완료 정보 카드
+    .request-complete-summary {
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+
+        padding: 45px 89px;
+
+        min-height: 264px;
+
+        background-color: ds.$color-disabled-surface;
+
+        border: 1px solid ds.$color-field-border;
+
+        dl {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+
+            >div {
+                display: grid;
+
+                grid-template-columns:
+                    120px minmax(0, 1fr);
+
+                gap: 24px;
+            }
+
+            dt {
+                @include ds.text-style(detail-title);
+            }
+
+            dd {
+                margin: 0;
+
+                @include ds.text-style(detail-title-semibold);
+
+                overflow-wrap: anywhere;
+            }
+        }
+    }
+
+    .request-complete-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 16px;
+
+        h2,
+        strong {
+            @include ds.text-style(category-semibold);
+
+            overflow-wrap: anywhere;
+        }
+    }
+
+    // 신청 진행 단계
+    .request-stages {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+
+        padding: 24px 0;
+
+        border: 1px solid ds.$color-field-border;
+    }
+
+    .request-stage {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+
+        min-height: 110px;
+
+        padding: 12px;
+
+        &:not(:last-child) {
+            border-right:
+                1px solid ds.$color-field-border;
+        }
+
+        span {
+            @include ds.text-style(body);
+        }
+
+        strong {
+            @include ds.text-style(category-semibold);
+        }
+    }
+
+    // 접수 완료 하단 버튼
+    .request-complete-actions {
+        display: flex;
+        justify-content: center;
+        gap: 45px;
+
+        padding-top: 20px;
+
+        .button {
+            max-width: 100%;
+        }
+    }
+
+    // 태블릿
+    @media (max-width: 1279px) {
+
+        .request-form {
+            gap: 40px;
+        }
+
+        .request-field-row {
+            gap: 24px;
+        }
+
+        .request-complete-summary {
+            padding: 32px;
+        }
+    }
+
+    // 모바일
+    @media (max-width: 767px) {
+
+        gap: 24px;
+        padding: 24px 0 40px;
+
+        .request-form {
+            gap: 32px;
+        }
+
+        .request-section {
+            gap: 16px;
+
+            >h2 {
+                @include ds.text-style(detail-title-semibold);
+            }
+        }
+
+        .request-product {
+            gap: 16px;
+
+            min-height: auto;
+            padding: 16px;
+        }
+
+        .request-product-image {
+            width: 100px;
+            height: 100px;
+        }
+
+        .request-product-info {
+
+            h3 {
+                @include ds.text-style(info);
+            }
+
+            p,
+            span {
+                @include ds.text-style(body);
+            }
+
+            span {
+                margin-top: 4px;
+            }
+        }
+
+        .request-panel,
+        .request-complete-summary {
+            padding: 20px;
+        }
+
+        .request-field-row {
+            grid-template-columns: 1fr;
+            gap: 20px;
+        }
+
+        .request-fields {
+            gap: 20px;
+        }
+
+        .request-complete-header {
+
+            h2,
+            strong {
+                @include ds.text-style(detail-title-semibold);
+            }
+        }
+
+        .request-complete-summary dl {
+
+            >div {
+                grid-template-columns:
+                    90px minmax(0, 1fr);
+
+                gap: 12px;
+            }
+
+            dt,
+            dd {
+                @include ds.text-style(body);
+            }
+        }
+
+        .request-stage {
+            min-height: 70px;
+            padding: 8px;
+        }
+
+        .request-complete-actions {
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+    }
+
+    // 교환·반품 동의 체크박스
+    .request-submit {
+        .checkbox-wrap {
+            gap: 8px;
+
+            .checkbox {
+                appearance: none;
+
+                width: ds.$radio-size;
+                height: ds.$radio-size;
+
+                border: 1px solid ds.$color-field-border;
+                border-radius: 50%;
+
+                background-color: ds.$color-surface;
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                // 내부 원
+                &::after {
+                    content: '';
+
+                    width: ds.$radio-indicator-size;
+                    height: ds.$radio-indicator-size;
+
+                    border-radius: 50%;
+
+                    background-color: ds.$color-action;
+
+                    display: none;
+                }
+
+                &:checked::after {
+                    display: block;
+                }
+
+                &:disabled {
+                    background-color:
+                        ds.$color-disabled-surface;
+
+                    cursor: not-allowed;
+                }
+
+                &:disabled::after {
+                    background-color:
+                        ds.$color-original-price;
+                }
+
+                &:focus-visible {
+                    outline: 2px solid ds.$color-action;
+                    outline-offset: 2px;
+                }
+            }
+        }
+    }
+}
+
+// 교환 및 반품 신청 확인 팝업
+.request-confirm {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    padding: 0;
+
+    text-align: center;
+
+    @include ds.text-style(info);
+
+    // 상품명
+    >p:first-child {
+        @include ds.text-style(detail-title-semibold);
+    }
+
+    // 안내 문구
+    .request-notice {
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+
+        word-break: keep-all;
+        overflow-wrap: anywhere;
+    }
+
+    // 하단 버튼
+    .request-confirm-actions {
+        display: grid;
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+
+        margin-top: 8px;
+    }
+}

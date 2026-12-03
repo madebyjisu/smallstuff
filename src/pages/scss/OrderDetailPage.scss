@@ -1,0 +1,574 @@
+@use '../../styles' as ds;
+
+// 주문 상세 페이지
+.order-detail-page {
+    width: calc(100% - 40px);
+    max-width: ds.$inner-width;
+
+    margin: 0 auto;
+    padding-top: 33px;
+    padding-bottom: 81px;
+
+    // 페이지 경로
+    .order-detail-breadcrumb {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        margin-bottom: 33px;
+
+        font-size: 15px;
+        color: ds.$color-muted;
+
+        a {
+            color: inherit;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+
+    // 페이지 제목
+    .order-detail-title {
+        margin-bottom: 28px;
+
+        @include ds.text-style(category);
+        color: ds.$color-action;
+    }
+
+    // 전체 주문 상세 내용
+    .order-detail-content {
+        display: flex;
+        flex-direction: column;
+        gap: 67px;
+    }
+
+    // 주문번호 및 주문 상태
+    .detail-order-header {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 8px;
+
+        min-height: 135px;
+
+        padding: 39px 45px;
+
+        background-color: ds.$color-disabled-surface;
+
+        border: 1px solid ds.$color-field-border;
+
+        p {
+            font-size: 17px;
+            color: ds.$color-muted;
+        }
+    }
+
+    .detail-order-header-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+
+        >strong {
+            flex-shrink: 0;
+
+            @include ds.text-style(category);
+        }
+    }
+
+    .detail-order-number {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        min-width: 0;
+
+        h2 {
+            @include ds.text-style(category-semibold);
+
+            overflow-wrap: anywhere;
+        }
+    }
+
+    // 선물 주문 표시
+    .detail-gift-label {
+        padding: 4px 10px;
+
+        border: 1px solid ds.$color-field-border;
+
+        @include ds.text-style(caption);
+
+        background-color: ds.$color-surface;
+        color: ds.$color-muted;
+    }
+
+    // 주문 상품 목록
+    .detail-order-products {
+        border: 1px solid ds.$color-field-border;
+    }
+
+    // 개별 주문 상품
+    .detail-order-product {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 277px) minmax(0, 1fr) minmax(0, 340px);
+
+        gap: 36px;
+        align-items: start;
+
+        min-height: 341px;
+
+        padding: 32px 58px 32px 66px;
+
+        &+.detail-order-product {
+            border-top:
+                1px solid ds.$color-field-border;
+        }
+    }
+
+    // 상품 이미지
+    .detail-order-image {
+        display: block;
+
+        width: 100%;
+        aspect-ratio: 1 / 1;
+
+        overflow: hidden;
+
+        background-color: ds.$color-image-footer;
+
+        img {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+    }
+
+    // 상품 정보
+    .detail-order-product-info {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+
+        min-width: 0;
+
+        padding-top: 28px;
+
+        h3 {
+            @include ds.text-style(category);
+
+            overflow-wrap: anywhere;
+        }
+
+        p {
+            @include ds.text-style(detail-title);
+
+            color: ds.$color-muted;
+        }
+
+        strong {
+            margin-top: 9px;
+
+            font-size: 22px;
+            font-weight: 700;
+
+            color: ds.$color-action;
+        }
+
+        .detail-unit-price {
+            @include ds.text-style(body);
+
+            color: ds.$color-muted;
+        }
+    }
+
+    // 교환 및 반품 버튼
+    .detail-request-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        align-self: center;
+
+        width: 100%;
+        max-width: 340px;
+    }
+
+    // 공통 정보 영역
+    .detail-order-section {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        min-width: 0;
+
+        >h2 {
+            @include ds.text-style(category);
+
+            color: ds.$color-action;
+        }
+    }
+
+    // 정보 패널
+    .detail-order-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        padding: 48px 55px;
+
+        border: 1px solid ds.$color-field-border;
+
+        background-color: ds.$color-surface;
+    }
+
+    // 주문자, 배송 정보 공통
+    .detail-info-list {
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+
+        >div {
+            display: grid;
+
+            grid-template-columns:
+                160px minmax(0, 1fr);
+
+            align-items: start;
+            gap: 24px;
+        }
+
+        dt {
+            @include ds.text-style(detail-title);
+
+            color: ds.$color-muted;
+        }
+
+        dd {
+            margin: 0;
+
+            @include ds.text-style(detail-title);
+
+            overflow-wrap: anywhere;
+        }
+    }
+
+    // 결제 정보
+    .detail-payment-panel {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1fr) minmax(0, 1fr);
+
+        gap: 48px;
+    }
+
+    // 결제 금액 영역
+    .detail-payment-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        padding-left: 48px;
+
+        border-left:
+            1px solid ds.$color-field-border;
+
+        >div {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+        }
+
+        dt {
+            @include ds.text-style(detail-title);
+
+            color: ds.$color-muted;
+        }
+
+        dd {
+            margin: 0;
+
+            @include ds.text-style(detail-title-semibold);
+        }
+    }
+
+    // 최종 결제금액
+    .detail-final-price {
+        padding-top: 24px;
+
+        border-top:
+            1px solid ds.$color-field-border;
+
+        dt {
+            @include ds.text-style(detail-title-semibold);
+
+            color: ds.$color-action;
+        }
+
+        dd {
+            @include ds.text-style(category-semibold);
+
+            color: ds.$color-action;
+        }
+    }
+
+    // 선물 메시지 줄바꿈 유지
+    .detail-gift-message {
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    // 신청 내역이 없는 경우
+    .detail-request-empty {
+        justify-content: center;
+
+        min-height: 212px;
+
+        p {
+            @include ds.text-style(detail-title);
+
+            color: ds.$color-muted;
+        }
+    }
+
+    // 주문내역 목록 버튼
+    .detail-order-bottom {
+        display: flex;
+        justify-content: center;
+
+        .button {
+            max-width: 100%;
+        }
+    }
+
+    // 주문 정보를 불러오지 못한 경우
+    .order-detail-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+
+        min-height: 300px;
+
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+    }
+
+    // 태블릿
+    @media (max-width: 1279px) {
+
+        .detail-order-content {
+            gap: 40px;
+        }
+
+        .detail-order-product {
+            grid-template-columns:
+                minmax(0, 180px) minmax(0, 1fr) minmax(0, 200px);
+
+            min-height: auto;
+
+            padding: 24px;
+            gap: 24px;
+        }
+
+        .detail-order-product-info {
+            padding-top: 12px;
+        }
+
+        .detail-order-panel {
+            padding: 32px;
+        }
+
+        .detail-payment-panel {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        .detail-payment-list {
+            padding-left: 0;
+            padding-top: 32px;
+
+            border-left: none;
+            border-top:
+                1px solid ds.$color-field-border;
+        }
+    }
+
+    // 모바일
+    @media (max-width: 767px) {
+
+        padding-top: 24px;
+        padding-bottom: 40px;
+
+        .order-detail-content {
+            gap: 32px;
+        }
+
+        .detail-order-header {
+            padding: 20px;
+
+            p {
+                @include ds.text-style(body);
+            }
+        }
+
+        .detail-order-header-top {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+
+            >strong {
+                @include ds.text-style(info-semibold);
+            }
+        }
+
+        .detail-order-number h2 {
+            @include ds.text-style(detail-title-semibold);
+        }
+
+        .detail-order-product {
+            grid-template-columns:
+                100px minmax(0, 1fr);
+
+            padding: 16px;
+            gap: 16px;
+        }
+
+        .detail-order-product-info {
+            padding-top: 0;
+            gap: 8px;
+
+            h3 {
+                @include ds.text-style(info);
+            }
+
+            p {
+                @include ds.text-style(body);
+            }
+
+            strong {
+                font-size: 18px;
+            }
+        }
+
+        .detail-request-actions {
+            grid-column: 1 / -1;
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+
+            max-width: none;
+        }
+
+        .detail-order-section {
+            gap: 16px;
+
+            >h2 {
+                @include ds.text-style(detail-title-semibold);
+            }
+        }
+
+        .detail-order-panel {
+            padding: 20px;
+        }
+
+        .detail-info-list>div {
+            grid-template-columns:
+                90px minmax(0, 1fr);
+
+            gap: 12px;
+        }
+
+        .detail-info-list {
+
+            dt,
+            dd {
+                @include ds.text-style(body);
+            }
+        }
+
+        .detail-payment-list {
+
+            dt,
+            dd {
+                @include ds.text-style(body);
+            }
+        }
+
+        .detail-final-price dd {
+            @include ds.text-style(detail-title-semibold);
+        }
+    }
+
+    // 교환 및 반품 신청 상태
+    .detail-request-status {
+        text-align: center;
+
+        @include ds.text-style(info-semibold);
+    }
+
+    // 개별 신청 내역
+    .detail-request-record {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+
+        gap: 24px;
+
+        padding: 24px 0;
+
+        &+.detail-request-record {
+            border-top:
+                1px solid ds.$color-field-border;
+        }
+    }
+
+    .detail-request-info {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        min-width: 0;
+
+        strong {
+            @include ds.text-style(detail-title-semibold);
+        }
+
+        p {
+            @include ds.text-style(body);
+
+            color: ds.$color-muted;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .detail-request-description {
+        white-space: pre-wrap;
+    }
+
+    .detail-request-photo {
+        display: block;
+
+        width: 120px;
+        height: 120px;
+
+        object-fit: contain;
+
+        margin-top: 8px;
+
+        background-color: ds.$color-image-footer;
+    }
+}

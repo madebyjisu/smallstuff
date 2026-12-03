@@ -11,13 +11,15 @@ export default function MyPageLayout() {
     // 회색 배경을 사용하는 마이페이지 메뉴
     const isGrayPage =
         location.pathname === paths.my ||
-        location.pathname === paths.myWishlist;
+        location.pathname === paths.myWishlist ||
+        location.pathname === paths.requests ||
+        location.pathname === paths.addresses ||
+        location.pathname === paths.profile;
 
     return (
         <div
-            className={`mypage-shell ${
-                isGrayPage ? 'mypage-shell--main' : ''
-            }`}
+            className={`mypage-shell ${isGrayPage ? 'mypage-shell--main' : ''
+                }`}
         >
             <div className="inner--account mypage-layout">
 

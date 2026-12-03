@@ -40,6 +40,11 @@ interface CartStore {
         quantity: number
     ) => Promise<void>;
 
+    changeCartOption: (
+        id: string,
+        option: CartOption
+    ) => Promise<void>;
+
     removeCart: (id: string) => Promise<void>;
 
     removeSelected: (
@@ -157,6 +162,102 @@ export const useCartStore =
 
             await updateDoc(itemRef, {
                 quantity,
+            });
+
+        },
+
+        // 장바구니 상품 옵션 변경
+        changeCartOption: async (id, option) => {
+
+            const { uid, loading, error } = get();
+
+            const userId = checkUser(uid);
+
+            if (loading || error) {
+                throw new Error('장바구니 정보를 확인해 주세요.');
+            }
+
+            // 변경할 상품의 구매 가능 여부
+            const details = getCartDetails(option);
+
+            if (!details?.canPurchase) {
+                throw new Error(
+                    '구매 가능한 옵션을 선택해 주세요.'
+                );
+            }
+
+            // 변경된 옵션의 고유 ID
+            const newId = getCartId(option);
+
+            // 기존 옵션과 동일하면 변경하지 않음
+            if (id === newId) return;
+
+            const oldRef = doc(
+                db, 'users', userId, 'cart', id
+            );
+
+            const newRef = doc(
+                db, 'users', userId, 'cart', newId
+            );
+
+            // 기존 옵션 삭제 및 새 옵션 저장
+            await runTransaction(db, async (transaction) => {
+
+                const oldSnapshot =
+                    await transaction.get(oldRef);
+
+                const newSnapshot =
+                    await transaction.get(newRef);
+
+                if (!oldSnapshot.exists()) {
+                    throw new Error(
+                        '기존 장바구니 상품을 찾을 수 없습니다.'
+                    );
+                }
+
+                const oldItem =
+                    oldSnapshot.data() as CartItem;
+
+                // 같은 상품 내에서 옵션만 변경 가능
+                if (oldItem.productId !== option.productId) {
+                    throw new Error(
+                        '다른 상품으로 변경할 수 없습니다.'
+                    );
+                }
+
+                // 기존 상품의 수량
+                const oldQuantity = oldItem.quantity;
+
+                // 변경하려는 옵션이 이미 담겨 있는 경우
+                const newQuantity = newSnapshot.exists()
+                    ? Number(newSnapshot.data().quantity)
+                    : 0;
+
+                const totalQuantity =
+                    oldQuantity + newQuantity;
+
+                if (
+                    !Number.isInteger(totalQuantity) ||
+                    totalQuantity < 1 ||
+                    totalQuantity > 99
+                ) {
+                    throw new Error(
+                        '상품은 최대 99개까지 담을 수 있습니다.'
+                    );
+                }
+
+                // 변경된 옵션 저장
+                transaction.set(newRef, {
+                    productId: option.productId,
+                    variantId: option.variantId,
+                    sizeOptionId: option.sizeOptionId,
+                    shippingOptionId: option.shippingOptionId,
+                    quantity: totalQuantity,
+                });
+
+                // 기존 옵션 삭제
+                transaction.delete(oldRef);
+
             });
 
         },

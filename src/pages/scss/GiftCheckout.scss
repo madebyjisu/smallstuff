@@ -1,0 +1,63 @@
+@use '../../styles' as ds;
+
+.checkout-page {
+    .gift-delivery-choice { display: flex; flex-wrap: wrap; gap: 24px; }
+    .gift-message-panel {
+        gap: 12px;
+        min-height: 240px;
+        box-sizing: border-box;
+        h2 { margin-bottom: 7px; }
+        textarea {
+            display: block;
+            width: 100%;
+            min-height: 107px;
+            padding: 13px;
+            box-sizing: border-box;
+            border: 1px solid ds.$color-field-border;
+            border-radius: 0;
+            color: ds.$color-text;
+            background: ds.$color-surface;
+            font-family: inherit;
+            resize: vertical;
+            @include ds.text-style(detail-title);
+            &::placeholder { color: ds.$color-muted; }
+            &:focus-visible { outline: 1px solid ds.$color-action; }
+        }
+        .gift-message-count { text-align: right; color: ds.$color-original-price; @include ds.text-style(info); }
+    }
+}
+.gift-delivery-note { color: ds.$color-muted; @include ds.text-style(body); }
+.gift-receive-page {
+    background: ds.$color-disabled-surface;
+    padding: 80px 20px;
+    .gift-receive-panel {
+        max-width: 600px;
+        margin: 0 auto;
+        background: ds.$color-surface;
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+        h1 { @include ds.text-style(payment-title); text-align: center; }
+        form { display: flex; flex-direction: column; gap: 12px; @include ds.text-style(body); }
+        .gift-address-row { display: grid; grid-template-columns: minmax(0, 1fr) 141px; gap: 12px; }
+        .gift-error { color: ds.$color-error-accent; }
+    }
+    @media (max-width: 767px) {
+        padding: 40px 20px;
+        .gift-receive-panel { padding: 20px; }
+    }
+}
+.order-complete-page {
+    .gift-share-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+        margin-top: 24px;
+        padding: 24px;
+        border: 1px solid ds.$color-field-border;
+        h2 { @include ds.text-style(detail-title-semibold); }
+        p { @include ds.text-style(body); overflow-wrap: anywhere; white-space: pre-wrap; }
+        input { width: 100%; min-width: 0; }
+    }
+}

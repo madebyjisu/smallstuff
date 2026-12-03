@@ -4,10 +4,11 @@ import './scss/MyPageSidebar.scss';
 
 export const MyPageSidebar = () => {
 
-    // 마이페이지 사이드 메뉴
     const menus = [
         { name: '주문 조회', path: paths.my },
+        { name: '교환·반품 내역', path: paths.requests },
         { name: '위시 리스트', path: paths.myWishlist },
+        { name: '배송지 관리', path: paths.addresses },
         { name: 'White (기본등급)', path: null },
         { name: '재입고/오픈 알림', path: null },
         { name: '구매평', path: null },

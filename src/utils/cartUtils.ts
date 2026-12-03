@@ -134,3 +134,22 @@ export const formatCartPrice = (
         ? `${price.toLocaleString()}원`
         : '가격 확인 필요';
 };
+
+// 배송비 정책
+export const FREE_SHIPPING_AMOUNT = 70000;
+export const DEFAULT_SHIPPING_FEE = 4000;
+
+// 주문 상품 금액에 따른 배송비 계산
+export const getShippingFee = (
+    totalPrice: number,
+    itemCount: number
+) => {
+
+    // 선택한 상품이 없는 경우
+    if (itemCount === 0) return 0;
+
+    // 7만원 이상 구매 시 무료 배송
+    return totalPrice >= FREE_SHIPPING_AMOUNT
+        ? 0
+        : DEFAULT_SHIPPING_FEE;
+};

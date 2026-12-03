@@ -7,6 +7,7 @@ import { usePetStore } from '../../store/petStore';
 import { initialPet } from '../../types/pet';
 import type { PetInfo } from '../../types/pet';
 import { MemberProfile } from '../../components/MemberProfile';
+import { OrderHistory } from '../../components/OrderHistory';
 import '../scss/MyPage.scss';
 
 
@@ -54,13 +55,7 @@ export const MyPage = () => {
         { key: 'legLength', label: '앞다리 길이', unit: 'cm' },
     ] as const;
 
-    // 주문 상태
-    const orderStatus = [
-        { label: '입금대기', count: 0 },
-        { label: '배송준비', count: 0 },
-        { label: '배송중', count: 0 },
-        { label: '배송완료', count: 0 },
-    ];
+
 
     // 등록 또는 수정 화면 표시 여부
     const showForm = !pet || isEditing;
@@ -366,36 +361,7 @@ export const MyPage = () => {
             </section>
 
             {/* 주문 조회 영역 */}
-            <section className="mypage-orders">
-
-                <div className="order-header">
-                    <h2>주문 조회</h2>
-                    <span>최근 3개월</span>
-                </div>
-
-                {/* 주문 상태별 개수 */}
-                <div className="order-status">
-
-                    {orderStatus.map((item) => (
-
-                        <div
-                            className="status-item"
-                            key={item.label}
-                        >
-                            <span>{item.label}</span>
-                            <strong>{item.count}</strong>
-                        </div>
-
-                    ))}
-
-                </div>
-
-                {/* 주문 내역 */}
-                <div className="empty-orders">
-                    주문 내역이 없습니다.
-                </div>
-
-            </section>
+            <OrderHistory />
 
         </div>
     );

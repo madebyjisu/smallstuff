@@ -6,6 +6,13 @@ import type { Product, ProductVariant, } from '../types/product';
 import { usePetStore } from '../store/petStore';
 import type { PetInfo } from '../types/pet';
 import { getAverageStepHeight, } from '../utils/fitUtils';
+import { Select } from './Select';
+import { auth } from '../firebase/config';
+import { useOrderHistoryStore, } from '../store/orderHistoryStore';
+import { useRequestStore, } from '../store/requestStore';
+import { getReferenceSizes, } from '../utils/referenceSizeUtils';
+import type { ClothingMeasurementsCm, } from '../types/product';
+
 import './scss/ProductSizeInfo.scss';
 
 interface ProductSizeInfoProps {
@@ -67,9 +74,61 @@ const ProductSizeContent = ({
     // 입력창 수정 상태
     const [isEditing, setIsEditing] = useState(true);
 
+    // 이전 구매 상품 정보
+    const orderState = useOrderHistoryStore();
+
+    // 교환 및 반품 신청 정보
+    const requestState = useRequestStore();
+
+    // 선택한 참고 사이즈
+    const [referenceId, setReferenceId] =
+        useState('');
+
     // 상품 종류 확인
     const isClothing = productType === 'clothing';
     const isStairs = productType === 'stairs';
+
+    // 현재 로그인한 회원
+    const currentUid = auth.currentUser?.uid;
+
+    // 현재 회원의 주문 및 신청 정보인지 확인
+    const referenceOwner =
+        !!currentUid &&
+        orderState.uid === currentUid &&
+        requestState.uid === currentUid;
+
+    // 참고 사이즈 불러오는 상태
+    const referenceLoading =
+        !!currentUid &&
+        (
+            !referenceOwner ||
+            orderState.loading ||
+            requestState.loading
+        );
+
+    // 주문 및 신청 정보 조회 오류
+    const referenceError = referenceOwner
+        ? orderState.error || requestState.error
+        : '';
+
+    // 참고 사이즈로 사용할 수 있는 상품 목록
+    const referenceSizes =
+        isClothing &&
+            referenceOwner &&
+            !referenceLoading &&
+            !referenceError
+
+            ? getReferenceSizes(
+                orderState.orders,
+                requestState.requests
+            )
+
+            : [];
+
+    // 현재 선택한 참고 상품
+    const referenceSize = referenceSizes.find(
+        (item) => item.id === referenceId
+    );
 
     // 의류와 계단이 아닌 상품은 출력하지 않음
     if (!isClothing && !isStairs) return null;
@@ -88,6 +147,73 @@ const ProductSizeContent = ({
     // 치수 출력
     const formatCm = (value: number | null | undefined) => {
         return value == null ? '-' : `${value}cm`;
+    };
+
+    // 참고 사이즈와 가장 가까운 치수의 차이 계산
+    const getReferenceDifference = (
+        key: keyof ClothingMeasurementsCm,
+        value: number | null | undefined
+    ): number | null => {
+
+        const referenceValue =
+            referenceSize?.measurements[key];
+
+        if (referenceValue == null || value == null) {
+            return null;
+        }
+
+        // 현재 상품의 유효한 실측값 가져오기
+        const values = sizes
+            .map((size) => size.measurementsCm?.[key])
+            .filter(
+                (value): value is number =>
+                    typeof value === 'number' &&
+                    Number.isFinite(value) &&
+                    value > 0
+            );
+
+        if (values.length === 0) return null;
+
+        // 참고 치수와 가장 작은 차이 찾기
+        const minDifference = Math.min(
+            ...values.map(
+                (value) =>
+                    Math.abs(value - referenceValue)
+            )
+        );
+
+        const difference = value - referenceValue;
+
+        // 가장 가까운 치수가 아닌 경우 제외
+        if (
+            Math.abs(
+                Math.abs(difference) - minDifference
+            ) > 0.000001
+        ) {
+            return null;
+        }
+
+        return Number(difference.toFixed(2));
+    };
+
+    // 상품 사이즈 선택 및 추천 상태 표시
+    const getSizeLabel = (id: string) => {
+
+        const isSelected =
+            selectedSize?.id === id;
+
+        const isRecommended =
+            recommendedSize?.id === id;
+
+        if (isSelected && isRecommended) {
+            return '선택 · 추천';
+        }
+
+        if (isRecommended) return '추천';
+
+        if (isSelected) return '선택';
+
+        return '';
     };
 
     // 입력된 문자열을 숫자로 변환
@@ -299,84 +425,297 @@ const ProductSizeContent = ({
                 <div className="size-table-area">
                     <h3>상품 실측표</h3>
 
+                    {/* 이전 구매 상품 참고 사이즈 */}
+                    {isClothing && (
+                        <div className="reference-size">
+
+                            <div className="reference-size-heading">
+
+                                <h4>참고 사이즈</h4>
+
+                                {referenceSize && (
+
+                                    <Button
+                                        variant="outline"
+                                        size="small"
+                                        width={67}
+                                        onClick={() =>
+                                            setReferenceId('')
+                                        }
+                                    >
+                                        해제
+                                    </Button>
+
+                                )}
+
+                            </div>
+
+                            {!currentUid ? (
+
+                                <p className="reference-size-notice">
+                                    로그인하면 이전에 구매한 상품의
+                                    사이즈와 비교할 수 있습니다.
+                                </p>
+
+                            ) : referenceLoading ? (
+
+                                <p className="reference-size-notice">
+                                    구매 상품을 불러오는 중입니다.
+                                </p>
+
+                            ) : referenceError ? (
+
+                                <p
+                                    className="reference-size-notice"
+                                    role="alert"
+                                >
+                                    참고 사이즈 정보를 불러오지 못했습니다.
+                                </p>
+
+                            ) : referenceSizes.length === 0 ? (
+
+                                <p className="reference-size-notice">
+                                    비교할 수 있는 이전 구매 상품이 없습니다.
+                                </p>
+
+                            ) : (
+
+                                <>
+
+                                    {/* 구매했던 상품 선택 */}
+                                    <Select
+                                        id="reference-size-select"
+                                        value={referenceSize?.id || ''}
+                                        width="100%"
+                                        placeholder="구매했던 상품을 선택해 주세요."
+                                        options={referenceSizes.map(
+                                            (item) => ({
+
+                                                value: item.id,
+
+                                                label:
+                                                    `${item.productName} / ${item.optionLabel}`,
+
+                                            })
+                                        )}
+                                        onChange={(e) =>
+                                            setReferenceId(
+                                                e.target.value
+                                            )
+                                        }
+                                    />
+
+                                    {/* 선택한 참고 상품 */}
+                                    {referenceSize && (
+
+                                        <div className="reference-product">
+
+                                            <div className="reference-product-image">
+
+                                                {referenceSize.imageUrl && (
+                                                    <img
+                                                        src={referenceSize.imageUrl}
+                                                        alt={referenceSize.productName}
+                                                    />
+                                                )}
+
+                                            </div>
+
+                                            <div className="reference-product-info">
+
+                                                <h5>
+                                                    {referenceSize.productName}
+                                                </h5>
+
+                                                <p>
+                                                    {referenceSize.optionLabel}
+                                                </p>
+
+                                                <div className="reference-measurements">
+
+                                                    <span>
+                                                        목둘레{' '}
+                                                        {formatCm(
+                                                            referenceSize.measurements.neck
+                                                        )}
+                                                    </span>
+
+                                                    <span>
+                                                        가슴둘레{' '}
+                                                        {formatCm(
+                                                            referenceSize.measurements.chest
+                                                        )}
+                                                    </span>
+
+                                                    <span>
+                                                        등길이{' '}
+                                                        {formatCm(
+                                                            referenceSize.measurements.backLength
+                                                        )}
+                                                    </span>
+
+                                                </div>
+
+                                            </div>
+
+                                        </div>
+
+                                    )}
+
+                                </>
+
+                            )}
+
+                        </div>
+                    )}
+
                     {isClothing ? (
                         sizes.length > 0 ? (
                             <div className="table-scroll">
                                 <table className="size-table">
+
                                     <thead>
+
                                         <tr>
+
                                             <th>사이즈</th>
 
-                                            {sizes.map((item) => (
-                                                <th
-                                                    key={item.id}
-                                                    className={
-                                                        item.id === comparisonSize?.id
-                                                            ? 'selected-size'
-                                                            : ''
-                                                    }
-                                                >
-                                                    {item.label}
+                                            {/* 참고 사이즈 */}
+                                            {referenceSize && (
+
+                                                <th className="reference-column">
+
+                                                    <span>참고 사이즈</span>
+
+                                                    <small>
+                                                        {referenceSize.sizeLabel}
+                                                    </small>
+
                                                 </th>
-                                            ))}
+
+                                            )}
+
+                                            {/* 현재 상품 사이즈 */}
+                                            {sizes.map((item) => {
+
+                                                const label = getSizeLabel(item.id);
+
+                                                return (
+                                                    <th
+                                                        key={item.id}
+                                                        className={
+                                                            label
+                                                                ? 'active-size'
+                                                                : ''
+                                                        }
+                                                    >
+
+                                                        <span>{item.label}</span>
+
+                                                        {label && (
+                                                            <small className="size-state-label">
+                                                                {label}
+                                                            </small>
+                                                        )}
+
+                                                    </th>
+                                                );
+
+                                            })}
+
                                         </tr>
+
                                     </thead>
 
+
                                     <tbody>
-                                        <tr>
-                                            <th>목둘레</th>
-                                            {sizes.map((item) => (
-                                                <td
-                                                    key={item.id}
-                                                    className={
-                                                        item.id === comparisonSize?.id
-                                                            ? 'selected-size'
-                                                            : ''
-                                                    }
-                                                >
-                                                    {formatCm(
-                                                        item.measurementsCm?.neck
-                                                    )}
-                                                </td>
-                                            ))}
-                                        </tr>
 
-                                        <tr>
-                                            <th>가슴둘레</th>
-                                            {sizes.map((item) => (
-                                                <td
-                                                    key={item.id}
-                                                    className={
-                                                        item.id === comparisonSize?.id
-                                                            ? 'selected-size'
-                                                            : ''
-                                                    }
-                                                >
-                                                    {formatCm(
-                                                        item.measurementsCm?.chest
-                                                    )}
-                                                </td>
-                                            ))}
-                                        </tr>
+                                        {([
+                                            { key: 'neck', label: '목둘레' },
+                                            { key: 'chest', label: '가슴둘레' },
+                                            { key: 'backLength', label: '등길이' },
+                                        ] as const).map((row) => (
 
-                                        <tr>
-                                            <th>등길이</th>
-                                            {sizes.map((item) => (
-                                                <td
-                                                    key={item.id}
-                                                    className={
-                                                        item.id === comparisonSize?.id
-                                                            ? 'selected-size'
-                                                            : ''
-                                                    }
-                                                >
-                                                    {formatCm(
-                                                        item.measurementsCm?.backLength
-                                                    )}
-                                                </td>
-                                            ))}
-                                        </tr>
+                                            <tr key={row.key}>
+
+                                                <th>{row.label}</th>
+
+                                                {/* 이전 구매 상품의 실측값 */}
+                                                {referenceSize && (
+
+                                                    <td className="reference-column">
+
+                                                        {formatCm(
+                                                            referenceSize.measurements[
+                                                            row.key
+                                                            ]
+                                                        )}
+
+                                                    </td>
+
+                                                )}
+
+                                                {/* 현재 상품의 실측값 */}
+                                                {sizes.map((item) => {
+
+                                                    const value =
+                                                        item.measurementsCm?.[row.key];
+
+                                                    const difference =
+                                                        getReferenceDifference(
+                                                            row.key,
+                                                            value
+                                                        );
+
+                                                    const isClosest =
+                                                        difference !== null;
+
+                                                    return (
+                                                        <td
+                                                            key={item.id}
+                                                            className={
+                                                                isClosest
+                                                                    ? 'reference-closest'
+                                                                    : ''
+                                                            }
+                                                        >
+
+                                                            <span className="measurement-value">
+
+                                                                {formatCm(value)}
+
+                                                            </span>
+
+                                                            {/* 가장 가까운 치수의 차이 */}
+                                                            {difference !== null && (
+
+                                                                <small className="reference-difference">
+
+                                                                    {difference === 0
+
+                                                                        ? '일치'
+
+                                                                        : `${difference > 0
+                                                                            ? '+'
+                                                                            : ''
+                                                                        }${difference}cm`
+                                                                    }
+
+                                                                </small>
+
+                                                            )}
+
+                                                        </td>
+                                                    );
+
+                                                })}
+
+                                            </tr>
+
+                                        ))}
+
                                     </tbody>
+
                                 </table>
                             </div>
                         ) : (
@@ -412,6 +751,48 @@ const ProductSizeContent = ({
                             </table>
                         </div>
                     )}
+
+                    {/* 사이즈 비교 안내 */}
+                    {isClothing && (
+                        referenceSize ||
+                        selectedSize ||
+                        recommendedSize
+                    ) && (
+
+                            <div className="reference-legend">
+
+                                <div className="reference-legend-items">
+
+                                    {referenceSize && (
+                                        <span>
+                                            <i className="legend-reference" />
+                                            참고 사이즈와 가장 가까운 치수
+                                        </span>
+                                    )}
+
+                                    {(selectedSize || recommendedSize) && (
+                                        <span>
+                                            <i className="legend-selected" />
+                                            선택 또는 추천 사이즈
+                                        </span>
+                                    )}
+
+                                </div>
+
+                                {referenceSize && (
+
+                                    <p>
+                                        치수 차이는 참고 상품을 기준으로
+                                        표시됩니다.
+                                        소재와 신축성에 따라 실제 착용감은
+                                        달라질 수 있습니다.
+                                    </p>
+
+                                )}
+
+                            </div>
+
+                        )}
 
                     {isStairs && isAverageStep && (
                         <p className="size-notice">

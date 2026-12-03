@@ -19,6 +19,22 @@ import { LoginPage, SignupPage, FindAccountPage, } from '../pages/auth/AuthPages
 
 import { MyPage } from '../pages/mypage/MyPage';
 
+import { CheckoutPage } from '../pages/checkout/CheckoutPage';
+
+import { OrderCompletePage } from '../pages/checkout/OrderCompletePage';
+
+import { OrdersPage } from '../pages/orders/OrdersPage';
+
+import { OrderDetailPage } from '../pages/orders/OrderDetailPage';
+
+import { RequestCompletePage } from '../pages/orders/RequestCompletePage';
+
+import { RequestsPage } from '../pages/orders/RequestsPage';
+
+import { AddressesPage } from '../pages/mypage/AddressesPage';
+
+import { ProfilePage } from '../pages/mypage/ProfilePage';
+
 const CategoryPage = lazy(() => import('../pages/shop/ShopPages').then(module => ({ default: module.CategoryPage })))
 const ProductPage = lazy(() => import('../pages/shop/ShopPages').then(module => ({ default: module.ProductPage })))
 
@@ -42,21 +58,26 @@ export default function AppRouter() {
           <Route path={paths.cart} element={<CartPage />} />
           <Route path={paths.wishlist} element={<Navigate to={paths.myWishlist} replace />} />
           <Route element={<ProtectedRoute />}>
-            <Route path={paths.checkout} element={<PageTitle title="Checkout" />} />
-            <Route path={paths.orderComplete} element={<PageTitle title="Order complete" />} />
+            <Route path={paths.checkout} element={<CheckoutPage />} />
+            <Route path={paths.orderComplete} element={<OrderCompletePage />} />
             <Route path={paths.my} element={<MyPageLayout />}>
               <Route index element={<MyPage />} />
               <Route path={paths.pets} element={<PageTitle title="Pet profiles" />} />
               <Route path={paths.myWishlist} element={<WishlistPage />} />
-              <Route path={paths.addresses} element={<PageTitle title="Saved addresses" />} />
-              <Route path={paths.profile} element={<PageTitle title="Edit profile" />} />
-              <Route path={paths.orders} element={<PageTitle title="Orders" />} />
-              <Route path={paths.order} element={<PageTitle title="Order details" />} />
-              <Route path={paths.requestApplication} element={<RequestApplicationPage />} />
-              <Route path={paths.requests} element={<PageTitle title="Exchanges and returns" />} />
-              <Route path={paths.requestComplete} element={<PageTitle title="Request received" />} />
+              <Route path={paths.addresses} element={<AddressesPage />} />
+              <Route path={paths.profile} element={<ProfilePage />} />
+              <Route path={paths.orders} element={<OrdersPage />} />
+              <Route path={paths.requests} element={<RequestsPage />} />
               <Route path={paths.inquiries} element={<PageTitle title="Customer inquiries" />} />
             </Route>
+            <Route path={paths.order} element={<OrderDetailPage />} />
+            <Route path={paths.order} element={<OrderDetailPage />} />
+
+            {/* 교환 및 반품 신청 */}
+            <Route path={paths.requestApplication} element={<RequestApplicationPage />} />
+
+            {/* 교환 및 반품 접수 완료 */}
+            <Route path={paths.requestComplete} element={<RequestCompletePage />} />
           </Route>
           <Route path="*" element={<NotFoundPage />} />
         </Route>

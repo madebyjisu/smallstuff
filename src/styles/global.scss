@@ -1,3 +1,8 @@
 @use 'resets';
 @use 'typography';
 @use 'common';
+
+// 스크롤바 유무에 따른 레이아웃 밀림 방지
+html {
+    scrollbar-gutter: stable;
+}
