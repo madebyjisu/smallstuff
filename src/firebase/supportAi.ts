@@ -260,7 +260,7 @@ const findRelatedProducts = (
             const available = product.variants.some(
                 (variant) =>
                     variant.saleStatus === 'listed' &&
-                    variant.soldOut === false
+                    variant.soldOut !== true
             );
 
             if (!available) return false;
