@@ -3,8 +3,12 @@
 // 결제 확인 팝업에만 적용
 .modal:has(.payment-confirm) {
     padding: 32px;
-    .modal-header { margin-bottom: 24px; }
+
+    .modal-header {
+        margin-bottom: 24px;
+    }
 }
+
 .payment-confirm {
     display: flex;
     flex-direction: column;
@@ -17,21 +21,33 @@
         margin: 0;
         @include ds.text-style(info);
 
-        > div {
+        >div {
             display: flex;
             justify-content: space-between;
             gap: 12px;
         }
-        dt { color: ds.$color-muted; }
-        dd { margin: 0; text-align: right; }
+
+        dt {
+            color: ds.$color-muted;
+        }
+
+        dd {
+            margin: 0;
+            text-align: right;
+        }
+
         .payment-confirm-total {
             margin-top: 8px;
             padding-top: 16px;
             border-top: 1px solid ds.$color-field-border;
             @include ds.text-style(detail-title-semibold);
-            dt { color: ds.$color-text; }
+
+            dt {
+                color: ds.$color-text;
+            }
         }
     }
+
     .payment-confirm-notice {
         background-color: ds.$color-disabled-surface;
         padding: 16px;
@@ -39,12 +55,16 @@
         @include ds.text-style(body);
         color: ds.$color-muted;
     }
+
     .payment-confirm-actions {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
-    .checkout-error { color: ds.$color-error-accent; }
+
+    .checkout-error {
+        color: ds.$color-error-accent;
+    }
 }
 
 // 결제수단별 입력 영역
@@ -55,40 +75,26 @@
         gap: 10px;
         @include ds.text-style(body);
     }
-    .payment-test-card, .payment-method-note {
+
+    .payment-test-card,
+    .payment-method-note {
         display: flex;
         flex-direction: column;
         gap: 10px;
         padding: 16px;
         border: 1px solid ds.$color-field-border;
         @include ds.text-style(body);
-        p { color: ds.$color-muted; @include ds.text-style(caption); }
+
+        p {
+            color: ds.$color-muted;
+            @include ds.text-style(caption);
+        }
     }
+
     .payment-confirm-notice {
         background-color: transparent;
         padding: 0;
         @include ds.text-style(caption);
-    }
-    .checkbox-wrap .checkbox {
-        appearance: none;
-        width: ds.$radio-size;
-        height: ds.$radio-size;
-        border: 1px solid ds.$color-field-border;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        background: ds.$color-surface;
-        &::after {
-            content: '';
-            width: ds.$radio-indicator-size;
-            height: ds.$radio-indicator-size;
-            border-radius: 50%;
-            background: ds.$color-action;
-            display: none;
-        }
-        &:checked::after { display: block; }
-        &:disabled { background: ds.$color-disabled-surface; }
-        &:focus-visible { outline: 2px solid ds.$color-action; outline-offset: 2px; }
     }
 }
 
@@ -96,49 +102,87 @@
 .order-complete-page {
     background: ds.$color-surface;
     padding-bottom: 129px;
+
     .order-complete-inner {
         width: calc(100% - 40px);
         max-width: ds.$inner-width;
         margin: 0 auto;
-        padding-top: 33px;
-        > h1 {
+        @include ds.breadcrumb-spacing;
+
+        >h1 {
             margin-top: 95px;
             margin-bottom: 68px;
             text-align: center;
             @include ds.text-style(payment-title);
         }
-        > p { margin-top: 95px; text-align: center; color: ds.$color-muted; }
+
+        >p {
+            margin-top: 95px;
+            text-align: center;
+            color: ds.$color-muted;
+        }
     }
+
     .order-complete-breadcrumb {
         display: flex;
         align-items: center;
         gap: 10px;
         @include ds.text-style(body);
         color: ds.$color-muted;
-        a { color: inherit; text-decoration: none; }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
     }
+
     .order-complete-panel {
         padding: 60px 58px 75px 55px;
         min-height: 437px;
         box-sizing: border-box;
         border: 1px solid ds.$color-field-border;
-        dl { display: flex; flex-direction: column; gap: 53px; margin: 0; }
-        dl > div {
+
+        dl {
+            display: flex;
+            flex-direction: column;
+            gap: 53px;
+            margin: 0;
+        }
+
+        dl>div {
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
             gap: 24px;
             @include ds.text-style(detail-title);
         }
-        dt { color: ds.$color-muted; flex-shrink: 0; }
-        dd { margin: 0; text-align: right; overflow-wrap: anywhere; min-width: 0; }
+
+        dt {
+            color: ds.$color-muted;
+            flex-shrink: 0;
+        }
+
+        dd {
+            margin: 0;
+            text-align: right;
+            overflow-wrap: anywhere;
+            min-width: 0;
+        }
+
         .order-complete-number {
             padding-bottom: 31px;
             border-bottom: 1px solid ds.$color-field-border;
-            dd { @include ds.text-style(detail-title-semibold); }
+
+            dd {
+                @include ds.text-style(detail-title-semibold);
+            }
         }
-        .order-complete-total dd { @include ds.text-style(detail-title-semibold); }
+
+        .order-complete-total dd {
+            @include ds.text-style(detail-title-semibold);
+        }
     }
+
     .order-complete-actions {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 354px));
@@ -146,24 +190,177 @@
         gap: 45px;
         margin-top: 54px;
     }
+
     .order-complete-empty {
         margin: 95px auto 0;
         display: flex;
         flex-direction: column;
         align-items: center;
         gap: 24px;
-        h1 { @include ds.text-style(payment-title); }
-    }
-    @media (max-width: 767px) {
-        padding-bottom: 60px;
-        .order-complete-inner > h1 { margin-top: 48px; margin-bottom: 32px; }
-        .order-complete-panel {
-            min-height: auto;
-            padding: 24px 20px;
-            dl { gap: 24px; }
-            dl > div { gap: 12px; @include ds.text-style(body); }
-            .order-complete-number { padding-bottom: 20px; }
+
+        h1 {
+            @include ds.text-style(payment-title);
         }
-        .order-complete-actions { gap: 10px; margin-top: 32px; }
+    }
+
+    // ========================================
+    // 태블릿 반응형
+    // ========================================
+
+    @media (max-width: 1279px) {
+
+        .order-complete-page {
+            padding-bottom: 80px;
+
+            .order-complete-inner {
+                width: calc(100% - 48px);
+
+                >h1 {
+                    margin-top: 64px;
+                    margin-bottom: 48px;
+                }
+
+                >p {
+                    margin-top: 64px;
+                }
+            }
+
+            .order-complete-panel {
+                min-height: auto;
+                padding: 40px;
+
+                dl {
+                    gap: 36px;
+                }
+            }
+
+            .order-complete-actions {
+                gap: 24px;
+                margin-top: 40px;
+            }
+
+            .order-complete-empty {
+                margin-top: 64px;
+            }
+        }
+    }
+
+
+    // ========================================
+    // 모바일 반응형
+    // ========================================
+
+    @media (max-width: 767px) {
+
+        // 결제 확인 팝업
+        .modal:has(.payment-confirm) {
+            padding: 24px 16px;
+
+            .modal-header {
+                margin-bottom: 20px;
+
+                h2 {
+                    @include ds.text-style(detail-title-semibold);
+                }
+            }
+        }
+
+        .payment-confirm {
+            gap: 20px;
+
+            .payment-confirm-prices {
+                @include ds.text-style(body);
+
+                .payment-confirm-total {
+                    @include ds.text-style(info-semibold);
+                }
+            }
+
+            .payment-test-card,
+            .payment-method-note {
+                padding: 12px;
+
+                overflow-wrap: anywhere;
+            }
+
+            .payment-confirm-actions {
+                gap: 8px;
+            }
+        }
+
+        // 주문 완료 페이지
+        .order-complete-page {
+            padding-bottom: 60px;
+
+            .order-complete-inner {
+                width: calc(100% - 32px);
+
+                >h1 {
+                    margin-top: 40px;
+                    margin-bottom: 28px;
+
+                    font-size: 24px;
+                    line-height: 1.4;
+                }
+
+                >p {
+                    margin-top: 40px;
+                }
+            }
+
+            .order-complete-breadcrumb {
+                flex-wrap: wrap;
+                gap: 8px;
+
+                @include ds.text-style(caption);
+            }
+
+            .order-complete-panel {
+                padding: 24px 16px;
+
+                dl {
+                    gap: 24px;
+                }
+
+                dl>div {
+                    gap: 12px;
+
+                    @include ds.text-style(body);
+                }
+
+                .order-complete-number {
+                    padding-bottom: 20px;
+
+                    dd {
+                        @include ds.text-style(body-semibold);
+                    }
+                }
+
+                .order-complete-total dd {
+                    @include ds.text-style(info-semibold);
+                }
+            }
+
+            .order-complete-actions {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+                gap: 8px;
+                margin-top: 28px;
+
+                .button {
+                    font-size: 13px;
+                    padding: 0 6px;
+                }
+            }
+
+            .order-complete-empty {
+                margin-top: 40px;
+
+                h1 {
+                    font-size: 24px;
+                }
+            }
+        }
     }
 }

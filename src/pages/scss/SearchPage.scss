@@ -236,6 +236,15 @@
     // 태블릿
     @media (max-width: 1279px) {
 
+        width: calc(100% - 48px);
+
+        padding-bottom: 80px;
+
+        .search-heading {
+            margin-top: 48px;
+            margin-bottom: 56px;
+        }
+
         .search-grid {
             grid-template-columns:
                 repeat(3, minmax(0, 1fr));
@@ -248,18 +257,48 @@
     // 모바일
     @media (max-width: 767px) {
 
-        padding: 24px 0 60px;
+        width: calc(100% - 32px);
+
+        // 상단 여백은 공통 믹스인 유지
+        padding-bottom: 60px;
+
+        .search-breadcrumb {
+            gap: 8px;
+
+            @include ds.text-style(caption);
+        }
 
         .search-heading {
             gap: 24px;
 
-            margin-top: 40px;
-            margin-bottom: 40px;
+            margin-top: 32px;
+            margin-bottom: 32px;
+        }
+
+        .search-controls {
+            gap: 16px;
         }
 
         .suggested-keywords {
             flex-direction: column;
             align-items: flex-start;
+
+            gap: 12px;
+        }
+
+        .search-toolbar {
+            gap: 12px;
+
+            .select-field {
+                width: 120px !important;
+                flex-shrink: 0;
+
+                font-size: 13px;
+            }
+        }
+
+        .search-content {
+            gap: 16px;
         }
 
         .search-grid {
@@ -271,6 +310,8 @@
 
         .search-empty {
             min-height: 240px;
+
+            padding: 32px 12px;
         }
     }
 }

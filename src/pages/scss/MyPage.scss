@@ -1,23 +1,31 @@
 @use '../../styles' as ds;
 
+// ========================================
+// 마이페이지 기본 스타일
+// ========================================
+
 .mypage-main {
     display: flex;
     flex-direction: column;
     gap: 32px;
 
     width: 100%;
+    min-width: 0;
 
     // 상단 프로필 영역
     .mypage-profile {
         background-color: ds.$color-surface;
 
-        >.member-info {
+        > .member-info {
             border-bottom: 1px solid ds.$color-field-border;
         }
     }
 
 
+    // ========================================
     // 반려견 정보 영역
+    // ========================================
+
     .pet-info {
         display: flex;
         flex-direction: column;
@@ -58,7 +66,9 @@
     // 반려견 정보 6열 배치
     .pet-fields {
         display: grid;
-        grid-template-columns: repeat(6, minmax(0, 1fr));
+        grid-template-columns:
+            repeat(6, minmax(0, 1fr));
+
         gap: 16px;
     }
 
@@ -77,6 +87,7 @@
     // 입력창 및 단위
     .pet-input {
         position: relative;
+        min-width: 0;
 
         input {
             width: 100%;
@@ -97,6 +108,7 @@
 
         .input-unit {
             position: absolute;
+
             top: 50%;
             right: 16px;
 
@@ -114,6 +126,8 @@
         flex-direction: column;
         gap: 4px;
 
+        min-width: 0;
+
         span {
             @include ds.text-style(body);
             color: ds.$color-muted;
@@ -121,6 +135,7 @@
 
         strong {
             @include ds.text-style(info-semibold);
+
             color: ds.$color-action;
             overflow-wrap: anywhere;
         }
@@ -143,7 +158,11 @@
         color: ds.$color-error-accent;
     }
 
-    // 주문 조회
+
+    // ========================================
+    // 주문 조회 영역
+    // ========================================
+
     .mypage-orders {
         display: flex;
         flex-direction: column;
@@ -168,10 +187,12 @@
     // 주문 상태
     .order-status {
         display: grid;
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+        padding: 16px 0;
 
         background-color: ds.$color-surface;
-        padding: 16px 0;
     }
 
     .status-item {
@@ -196,6 +217,7 @@
             content: '';
 
             position: absolute;
+
             top: 50%;
             right: 0;
 
@@ -203,6 +225,7 @@
             height: 24px;
 
             transform: translateY(-50%);
+
             background-color: ds.$color-field-border;
         }
     }
@@ -218,28 +241,175 @@
         @include ds.text-style(body);
         color: ds.$color-muted;
     }
-
-    // 작은 해상도에서 입력창 줄바꿈
-    @media (max-width: 1279px) {
-        .pet-fields {
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-        }
-    }
-
-    @media (max-width: 767px) {
-        .pet-fields {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-
-        .pet-info-header {
-            flex-wrap: wrap;
-        }
-    }
 }
 
+
+// 전체 주문내역에서 돌아가기 버튼
 .order-history-back {
     display: flex;
     justify-content: center;
 
     padding-top: 16px;
+}
+
+
+// ========================================
+// 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .mypage-main {
+        gap: 24px;
+
+        // 반려견 정보
+        .pet-info-header {
+            flex-wrap: wrap;
+        }
+
+        // 반려견 정보 3열 배치
+        .pet-fields {
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 20px 16px;
+        }
+
+        .pet-actions {
+            flex-wrap: wrap;
+        }
+
+        // 주문 조회
+        .order-header {
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+    }
+}
+
+
+// ========================================
+// 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .mypage-main {
+        gap: 20px;
+
+        // 반려견 정보
+        .pet-info {
+            padding: 20px 16px;
+        }
+
+        .pet-info-header {
+            flex-direction: column;
+            align-items: stretch;
+
+            gap: 12px;
+
+            > .button {
+                width: 100% !important;
+            }
+        }
+
+        .pet-info-title {
+
+            h2 {
+                @include ds.text-style(info-semibold);
+            }
+
+            p {
+                @include ds.text-style(caption);
+            }
+        }
+
+        // 반려견 정보 2열 배치
+        .pet-fields {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 16px 12px;
+        }
+
+        .pet-field {
+            gap: 6px;
+
+            label {
+                font-size: 13px;
+            }
+        }
+
+        // 입력창 및 단위
+        .pet-input {
+
+            input[type='number'] {
+                padding-right: 36px;
+            }
+
+            .input-unit {
+                right: 10px;
+
+                @include ds.text-style(caption);
+            }
+        }
+
+        // 등록된 반려견 정보
+        .pet-value {
+
+            strong,
+            &:first-child strong {
+                @include ds.text-style(info-semibold);
+            }
+        }
+
+        // 등록·수정·취소 버튼
+        .pet-actions {
+            gap: 8px;
+
+            > .button {
+                flex: 1;
+                min-width: 0;
+
+                width: auto !important;
+            }
+        }
+
+        // 주문 조회
+        .mypage-orders {
+            gap: 12px;
+        }
+
+        .order-header {
+
+            h2 {
+                @include ds.text-style(info-semibold);
+            }
+        }
+
+        // 주문 진행 상태
+        .status-item {
+            gap: 6px;
+
+            text-align: center;
+
+            span {
+                font-size: 11px;
+                line-height: 16px;
+            }
+
+            strong {
+                @include ds.text-style(info-semibold);
+            }
+        }
+
+        // 주문 내역이 없는 경우
+        .empty-orders {
+            min-height: 120px;
+
+            padding: 20px 16px;
+
+            text-align: center;
+        }
+    }
 }

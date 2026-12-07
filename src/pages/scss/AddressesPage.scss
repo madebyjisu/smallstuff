@@ -63,9 +63,7 @@
         min-width: 0;
 
         h2 {
-            @include ds.text-style(
-                detail-title-semibold
-            );
+            @include ds.text-style(detail-title-semibold);
 
             margin-bottom: 4px;
         }
@@ -122,9 +120,7 @@
         }
 
         .addresses-title h1 {
-            @include ds.text-style(
-                detail-title-semibold
-            );
+            @include ds.text-style(detail-title-semibold);
         }
 
         .saved-address-card {
@@ -198,9 +194,7 @@
             padding: 24px 20px 0;
 
             h2 {
-                @include ds.text-style(
-                    detail-title-semibold
-                );
+                @include ds.text-style(detail-title-semibold);
             }
         }
 
@@ -285,4 +279,62 @@
     @include ds.text-style(body);
 
     color: ds.$color-error-accent;
+}
+
+// 배송지 관리 모바일 보완
+@media (max-width: 767px) {
+
+    .addresses-page {
+
+        .addresses-heading {
+
+            >.button {
+                width: 100% !important;
+            }
+        }
+
+        .saved-address-card {
+            padding: 20px 16px;
+            gap: 16px;
+        }
+
+        .saved-address-actions {
+            gap: 8px;
+
+            .button {
+                flex: 1;
+                min-width: 0;
+
+                width: auto !important;
+            }
+        }
+
+        .saved-address-info {
+
+            p {
+                @include ds.text-style(body);
+            }
+        }
+    }
+
+    .address-edit-form {
+        gap: 20px;
+    }
+
+    .address-search-row {
+        grid-template-columns:
+            minmax(0, 1fr) 100px;
+
+        .button {
+            width: 100% !important;
+        }
+
+        input {
+            min-width: 0;
+        }
+    }
+
+    .address-modal-actions {
+        gap: 8px;
+    }
 }

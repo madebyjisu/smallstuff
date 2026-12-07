@@ -90,7 +90,7 @@ export const PaymentConfirmModal = ({
                 )}
 
                 <p className="payment-confirm-notice">포트폴리오용 테스트 결제입니다. 실제 금액은 청구되지 않습니다.</p>
-                <Checkbox checked={agreed} disabled={busy} label="결제 정보를 확인했습니다."
+                <Checkbox  shape="circle" checked={agreed} disabled={busy} label="결제 정보를 확인했습니다."
                     onChange={e => setAgreed(e.target.checked)} />
                 {error && <p className="checkout-error" role="alert">{error}</p>}
                 <div className="payment-confirm-actions">

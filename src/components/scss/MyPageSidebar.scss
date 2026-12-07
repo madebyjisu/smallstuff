@@ -1,5 +1,6 @@
 @use '../../styles' as ds;
 
+// 마이페이지 공통 사이드바
 .mypage-sidebar {
     width: ds.$account-sidebar-width;
     flex-shrink: 0;
@@ -11,6 +12,7 @@
 
         padding: 0;
         margin: 0;
+
         list-style: none;
 
         li {
@@ -30,6 +32,98 @@
                 &.active {
                     @include ds.text-style(body-semibold);
                     color: ds.$color-action;
+                }
+
+                &:focus-visible {
+                    outline: 2px solid ds.$color-action;
+                    outline-offset: -2px;
+                }
+            }
+        }
+    }
+}
+
+
+// ========================================
+// 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .mypage-sidebar {
+        width: 100%;
+
+        ul {
+            display: grid;
+            grid-template-columns:
+                repeat(5, minmax(0, 1fr));
+
+            gap: 1px;
+
+            border: 1px solid ds.$color-field-border;
+            background-color: ds.$color-field-border;
+
+            li {
+                min-width: 0;
+
+                background-color: ds.$color-surface;
+
+                a,
+                span {
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+
+                    width: 100%;
+                    min-height: ds.$control-height;
+
+                    padding: 10px 8px;
+
+                    text-align: center;
+                    word-break: keep-all;
+                }
+
+                a {
+                    &:hover {
+                        background-color:
+                            ds.$color-subtle-surface;
+
+                        text-decoration: none;
+                    }
+
+                    &.active {
+                        background-color: ds.$color-action;
+                        color: ds.$color-surface;
+                    }
+                }
+
+                span {
+                    color: ds.$color-muted;
+                }
+            }
+        }
+    }
+}
+
+
+// ========================================
+// 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .mypage-sidebar {
+
+        ul {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            li {
+
+                a,
+                span {
+                    font-size: 13px;
+                    line-height: 20px;
                 }
             }
         }

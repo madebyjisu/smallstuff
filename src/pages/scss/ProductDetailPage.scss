@@ -375,3 +375,267 @@
         }
     }
 }
+
+// 재입고 알림 버튼은 전체 영역 사용
+.product-detail-page {
+
+    .detail-actions {
+
+        > .restock-action {
+            grid-column: 1 / -1;
+            min-width: 0;
+        }
+    }
+}
+
+
+// ========================================
+// 상품 상세 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .product-detail-page {
+        width: calc(100% - 48px);
+
+        padding-bottom: 80px;
+
+        .breadcrumb {
+            margin-bottom: 32px;
+        }
+
+        .detail-top {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 32px;
+        }
+
+        .detail-information {
+            gap: 28px;
+            padding-top: 12px;
+        }
+
+        .detail-summary {
+            gap: 20px;
+        }
+
+        .detail-options {
+            gap: 24px;
+        }
+
+        .shipping-info {
+            flex-wrap: wrap;
+            gap: 8px 16px;
+        }
+
+        .detail-actions {
+            gap: 6px;
+
+            > .button {
+                width: 100% !important;
+
+                padding: 0 6px;
+
+                font-size: 13px;
+            }
+        }
+
+        .detail-index {
+            margin-top: 60px;
+
+            button {
+                height: 52px;
+            }
+        }
+
+        .detail-body {
+            margin-top: 80px;
+        }
+
+        .detail-review,
+        .detail-qna {
+            margin-top: 64px;
+        }
+    }
+}
+
+
+// ========================================
+// 상품 상세 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .product-detail-page {
+        width: calc(100% - 32px);
+
+        padding-bottom: 60px;
+
+        .breadcrumb {
+            gap: 8px;
+
+            margin-bottom: 20px;
+
+            @include ds.text-style(caption);
+
+            overflow-wrap: anywhere;
+        }
+
+        // 상품 이미지 및 정보 세로 배치
+        .detail-top {
+            grid-template-columns: 1fr;
+
+            gap: 24px;
+        }
+
+        .detail-gallery {
+
+            .swiper {
+                --swiper-navigation-size: 18px;
+            }
+        }
+
+        .detail-information {
+            padding-top: 0;
+            gap: 24px;
+        }
+
+        .detail-summary {
+            gap: 16px;
+
+            h1 {
+                font-size: 20px;
+                line-height: 1.4;
+            }
+        }
+
+        .detail-description {
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+        }
+
+        .detail-options {
+            gap: 20px;
+
+            .option-field {
+                min-width: 0;
+            }
+        }
+
+        // 선택한 상품
+        .selected-product {
+
+            .selected-name {
+                padding: 12px;
+
+                overflow-wrap: anywhere;
+            }
+
+            .selected-bottom {
+                padding: 12px;
+
+                gap: 8px;
+            }
+        }
+
+        // 수량 조절 버튼
+        .quantity-control {
+            height: 36px;
+
+            button {
+                width: 32px;
+            }
+
+            span {
+                min-width: 36px;
+            }
+        }
+
+        .total-price {
+            gap: 12px;
+        }
+
+        // 장바구니, 선물하기, 구매하기
+        .detail-actions {
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 8px;
+        }
+
+        // 상세정보 인덱스
+        .detail-index {
+            margin-top: 48px;
+
+            button {
+                min-width: 0;
+                height: 48px;
+
+                padding: 0 4px;
+
+                font-size: 13px;
+                line-height: 1.4;
+            }
+        }
+
+        .detail-body {
+            margin-top: 48px;
+        }
+
+        #detail-description-section,
+        #detail-size-section,
+        #detail-review-section,
+        #detail-qna-section {
+            scroll-margin-top: 20px;
+        }
+
+        .detail-review,
+        .detail-qna {
+            margin-top: 48px;
+
+            .detail-board-content {
+                min-height: 140px;
+            }
+        }
+    }
+}
+
+
+// 가로 폭이 좁은 태블릿
+@media (min-width: 768px) and (max-width: 899px) {
+
+    .product-detail-page {
+
+        .detail-top {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        .detail-gallery {
+            max-width: 640px;
+            margin-inline: auto;
+        }
+
+        .detail-information {
+            padding-top: 0;
+        }
+    }
+}
+
+
+// 작은 모바일
+@media (max-width: 359px) {
+
+    .product-detail-page {
+
+        .detail-actions {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            > .button:last-of-type {
+                grid-column: 1 / -1;
+            }
+        }
+    }
+}

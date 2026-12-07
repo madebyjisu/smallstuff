@@ -390,84 +390,12 @@
             color: ds.$color-muted;
         }
     }
-
-    // 결제 페이지 체크박스를 라디오 버튼과 동일한 디자인으로 통일
-    .checkbox-wrap {
-        gap: 8px;
-    }
-
-    // 태블릿
-    @media (max-width: 1279px) {
-
-        .checkout-layout {
-            grid-template-columns: 1fr;
-            gap: 32px;
-        }
-
-        .checkout-summary {
-            gap: 24px;
-        }
-    }
-
-    // 모바일
-    @media (max-width: 767px) {
-
-        .checkout-inner {
-            padding-top: 40px;
-            padding-bottom: 40px;
-        }
-
-        .checkout-title {
-            margin-bottom: 32px;
-        }
-
-        .checkout-panel,
-        .checkout-form>.checkout-panel {
-            padding: 20px;
-        }
-
-        .checkout-form {
-            gap: 20px;
-        }
-
-        .checkout-product {
-            min-height: auto;
-            padding: 16px;
-            gap: 16px;
-        }
-
-        .checkout-product-image {
-            width: 80px;
-            height: 80px;
-        }
-
-        .checkout-field-row {
-            grid-template-columns: 1fr;
-            gap: 8px;
-        }
-
-        .checkout-address-row {
-            grid-template-columns:
-                minmax(0, 1fr) 100px;
-
-            gap: 8px;
-
-            .button {
-                max-width: 100%;
-            }
-        }
-
-        .checkout-panel h2 {
-            @include ds.text-style(detail-title-semibold);
-        }
-
-        .checkout-summary>.button {
-            margin-top: 0;
-        }
-    }
 }
 
+// ========================================
 // 배송지 목록 팝업
+// ========================================
+
 .modal:has(.saved-addresses) {
     padding: 32px;
 
@@ -517,6 +445,7 @@
         p {
             @include ds.text-style(body);
             color: ds.$color-muted;
+
             overflow-wrap: anywhere;
         }
     }
@@ -544,5 +473,271 @@
 
         @include ds.text-style(body);
         color: ds.$color-muted;
+    }
+}
+
+// ========================================
+// 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .checkout-page {
+
+        .checkout-inner {
+            width: calc(100% - 48px);
+
+            padding-top: 56px;
+            padding-bottom: 64px;
+        }
+
+        .checkout-title {
+            margin-bottom: 48px;
+        }
+
+        .checkout-layout {
+            grid-template-columns: 1fr;
+            gap: 32px;
+        }
+
+        .checkout-form,
+        .checkout-summary {
+            gap: 24px;
+        }
+
+        .checkout-panel,
+        .checkout-form>.checkout-panel {
+            padding: 28px;
+        }
+
+        .checkout-panel h2 {
+            font-size: 22px;
+            line-height: 1.4;
+        }
+
+        .checkout-product {
+            min-height: auto;
+
+            padding: 20px 24px;
+            gap: 24px;
+        }
+
+        .checkout-buyer-summary {
+            overflow-wrap: anywhere;
+        }
+
+        .checkout-summary>.button {
+            margin-top: 0;
+        }
+    }
+}
+
+
+// ========================================
+// 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .checkout-page {
+
+        .checkout-inner {
+            width: calc(100% - 32px);
+
+            padding-top: 32px;
+            padding-bottom: 40px;
+        }
+
+        .checkout-title {
+            margin-bottom: 28px;
+
+            font-size: 24px;
+            line-height: 1.4;
+        }
+
+        .checkout-layout {
+            gap: 20px;
+        }
+
+        .checkout-form,
+        .checkout-summary {
+            gap: 16px;
+        }
+
+        // 공통 정보 패널
+        .checkout-panel,
+        .checkout-form>.checkout-panel {
+            padding: 20px 16px;
+            gap: 16px;
+        }
+
+        .checkout-panel h2 {
+            @include ds.text-style(detail-title-semibold);
+        }
+
+        // 주문 상품
+        .checkout-product {
+            padding: 12px;
+            gap: 12px;
+        }
+
+        .checkout-product-image {
+            width: 72px;
+            height: 72px;
+        }
+
+        .checkout-product-info {
+            gap: 6px;
+
+            h3 {
+                @include ds.text-style(body-semibold);
+            }
+
+            strong {
+                @include ds.text-style(info-semibold);
+            }
+        }
+
+        .checkout-product-option {
+            gap: 4px 8px;
+
+            @include ds.text-style(caption);
+        }
+
+        .checkout-shipping-price {
+            min-height: 44px;
+        }
+
+        // 주문자 정보 및 배송 정보
+        .checkout-info-heading {
+            flex-wrap: wrap;
+            gap: 10px;
+
+            @include ds.text-style(body);
+
+            >.button {
+                flex-shrink: 0;
+            }
+        }
+
+        .checkout-buyer-summary {
+            @include ds.text-style(body);
+        }
+
+        .checkout-shipping-choice {
+            gap: 12px 16px;
+        }
+
+        .checkout-field-row {
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+
+        // 주소 찾기 및 입력창 + 버튼
+        .checkout-address-row {
+            grid-template-columns:
+                minmax(0, 1fr) 100px;
+
+            gap: 8px;
+
+            .button {
+                width: 100% !important;
+                padding: 0 4px;
+            }
+
+            input {
+                min-width: 0;
+            }
+        }
+
+        .checkout-memo {
+
+            label {
+                @include ds.text-style(body);
+            }
+        }
+
+        // 주문 요약
+        .checkout-price-list {
+            padding-top: 0;
+
+            >div {
+                @include ds.text-style(body);
+            }
+        }
+
+        .checkout-total {
+
+            strong {
+                @include ds.text-style(info-semibold);
+            }
+        }
+
+        // 결제수단
+        .checkout-payment-methods {
+            gap: 16px;
+        }
+
+        .checkout-payment-option {
+            @include ds.text-style(body);
+        }
+
+        .checkout-agreement {
+
+            p {
+                @include ds.text-style(body);
+            }
+        }
+
+        // 최종 결제 버튼
+        .checkout-summary>.button {
+            margin-top: 0;
+
+            @include ds.text-style(info-semibold);
+        }
+
+        .checkout-empty {
+            min-height: 360px;
+            text-align: center;
+
+            h1 {
+                font-size: 24px;
+            }
+        }
+    }
+
+
+    // 배송지 목록 팝업
+    .modal:has(.saved-addresses) {
+        padding: 20px 16px;
+
+        .modal-header {
+            margin-bottom: 20px;
+
+            h2 {
+                @include ds.text-style(detail-title-semibold);
+            }
+        }
+    }
+
+    .saved-addresses {
+        gap: 16px;
+
+        .address-list {
+            max-height: min(320px, 45dvh);
+        }
+
+        .address-item {
+            padding: 16px;
+            gap: 16px;
+        }
+
+        .address-actions {
+
+            >.button {
+                flex: 1;
+                width: auto !important;
+            }
+        }
     }
 }

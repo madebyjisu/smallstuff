@@ -514,7 +514,7 @@
     @media (max-width: 767px) {
 
         gap: 24px;
-        padding: 24px 0 40px;
+        padding-bottom: 40px;
 
         .request-form {
             gap: 32px;
@@ -651,5 +651,90 @@
         gap: 10px;
 
         margin-top: 8px;
+    }
+}
+
+// ========================================
+// 교환·반품 반응형 보완
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .request-page {
+        width: calc(100% - 48px);
+    }
+}
+
+
+@media (max-width: 767px) {
+
+    .request-page {
+        width: calc(100% - 32px);
+
+        .request-breadcrumb {
+            @include ds.text-style(caption);
+        }
+
+        .request-product {
+            gap: 12px;
+        }
+
+        .request-product-image {
+            width: 80px;
+        }
+
+        .request-description {
+            padding: 16px;
+        }
+
+        .request-panel,
+        .request-complete-summary {
+            padding: 20px 16px;
+        }
+
+        .request-refund {
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .request-submit {
+            gap: 24px;
+
+            .button {
+                width: 100% !important;
+            }
+        }
+
+        .request-stages {
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+        }
+
+        .request-stage {
+            gap: 8px;
+            padding: 6px;
+
+            text-align: center;
+
+            span {
+                font-size: 11px;
+                line-height: 16px;
+            }
+
+            strong {
+                @include ds.text-style(body-semibold);
+            }
+        }
+
+        .request-complete-actions {
+
+            .button {
+                width: 100% !important;
+            }
+        }
+    }
+
+    .request-confirm {
+        gap: 20px;
     }
 }

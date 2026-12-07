@@ -572,3 +572,66 @@
         background-color: ds.$color-image-footer;
     }
 }
+
+// ========================================
+// 주문 상세 반응형 보완
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .order-detail-page {
+        width: calc(100% - 48px);
+    }
+}
+
+
+@media (max-width: 767px) {
+
+    .order-detail-page {
+        width: calc(100% - 32px);
+
+        padding-bottom: 40px;
+
+        .order-detail-breadcrumb {
+            @include ds.text-style(caption);
+        }
+
+        .order-detail-title {
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        .detail-order-product {
+            grid-template-columns:
+                80px minmax(0, 1fr);
+
+            gap: 12px;
+        }
+
+        .detail-request-actions {
+            grid-column: 1 / -1;
+
+            .button {
+                min-width: 0;
+
+                font-size: 13px;
+                padding: 0 6px;
+            }
+        }
+
+        .detail-order-panel {
+            padding: 20px 16px;
+        }
+
+        .detail-request-record {
+            gap: 12px;
+        }
+
+        .detail-order-bottom {
+
+            .button {
+                width: 100% !important;
+            }
+        }
+    }
+}

@@ -26,10 +26,7 @@
         .inner {
             display: grid;
             grid-template-columns:
-                minmax(0, 480fr)
-                minmax(0, 380fr)
-                minmax(0, 360fr)
-                minmax(0, 380fr);
+                minmax(0, 480fr) minmax(0, 380fr) minmax(0, 360fr) minmax(0, 380fr);
             gap: 40px;
         }
 
@@ -120,6 +117,154 @@
         .copyright {
             @include ds.text-style(caption);
             color: ds.$color-muted;
+        }
+    }
+}
+
+// ========================================
+// 풋터 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .footer {
+
+        .inner {
+            width: calc(100% - 48px);
+        }
+
+        .footer-top {
+            padding: 40px 0;
+
+            .inner {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+                column-gap: 32px;
+                row-gap: 40px;
+            }
+        }
+
+        .footer-bottom {
+            padding: 24px 0;
+
+            .footer-menu {
+                align-items: flex-start;
+
+                flex-direction: column;
+
+                gap: 16px;
+            }
+        }
+    }
+}
+
+
+// ========================================
+// 풋터 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .footer {
+
+        .inner {
+            width: calc(100% - 32px);
+        }
+
+        .footer-top {
+            padding: 32px 0;
+
+            .inner {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+                column-gap: 20px;
+                row-gap: 32px;
+            }
+
+            .footer-section {
+                min-width: 0;
+
+                gap: 10px;
+
+                h3 {
+                    @include ds.text-style(body-semibold);
+                }
+
+                .footer-description {
+                    @include ds.text-style(caption);
+
+                    word-break: keep-all;
+                }
+
+                .footer-links {
+                    gap: 8px;
+
+                    a {
+                        @include ds.text-style(caption);
+
+                        overflow-wrap: anywhere;
+                    }
+                }
+
+                .kakao-button {
+                    width: 100%;
+                    max-width: 170px;
+                }
+            }
+        }
+
+        .footer-bottom {
+            padding: 24px 0 32px;
+
+            .inner {
+                gap: 16px;
+            }
+
+            .footer-menu {
+
+                .footer-nav,
+                .footer-policy {
+                    gap: 16px;
+
+                    @include ds.text-style(caption);
+                }
+            }
+
+            .company-info {
+                gap: 8px;
+
+                line-height: 1.7;
+
+                overflow-wrap: anywhere;
+            }
+
+            .copyright {
+                font-size: 11px;
+
+                line-height: 16px;
+            }
+        }
+    }
+}
+
+
+// ========================================
+// 작은 모바일 화면
+// ========================================
+
+@media (max-width: 400px) {
+
+    .footer {
+
+        .footer-top {
+
+            .inner {
+                grid-template-columns: 1fr;
+
+                gap: 28px;
+            }
         }
     }
 }

@@ -116,3 +116,89 @@
         }
     }
 }
+
+// 상품 카드 태블릿 반응형
+@media (max-width: 1279px) {
+
+    .product-card {
+
+        .product-info {
+            padding: 0 4px;
+
+            .product-name {
+                overflow-wrap: anywhere;
+            }
+        }
+
+        &--home {
+
+            .product-info {
+
+                .product-name {
+                    @include ds.text-style(info);
+                }
+            }
+        }
+    }
+}
+
+
+// 상품 카드 모바일 반응형
+@media (max-width: 767px) {
+
+    .product-card {
+        gap: 8px;
+
+        .product-image {
+
+            .sold-out {
+                top: 8px;
+                left: 8px;
+
+                padding: 3px 6px;
+
+                font-size: 10px;
+                line-height: 14px;
+            }
+
+            .image-placeholder {
+                @include ds.text-style(caption);
+            }
+        }
+
+        .product-info {
+            gap: 4px;
+            padding: 0;
+
+            .product-name {
+                font-size: 13px;
+                line-height: 1.5;
+            }
+
+            .product-price {
+                gap: 4px 8px;
+
+                .price,
+                .discount {
+                    font-size: 13px;
+                    line-height: 18px;
+                }
+            }
+
+            .recommended-size {
+                @include ds.text-style(caption);
+            }
+        }
+
+        &--home {
+
+            .product-info {
+
+                .product-name {
+                    font-size: 14px;
+                    line-height: 1.5;
+                }
+            }
+        }
+    }
+}

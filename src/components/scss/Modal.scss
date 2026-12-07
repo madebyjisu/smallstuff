@@ -82,6 +82,7 @@
         }
     }
 }
+
 // 장바구니 및 교환·반품 확인 모달
 .modal:has(.cart-add-result),
 .modal:has(.request-confirm) {
@@ -122,21 +123,72 @@
         padding: 32px 32px 40px;
     }
 
-    // 모바일
+    // ========================================
+    // 태블릿 반응형
+    // ========================================
+
+    @media (max-width: 1279px) {
+
+        .modal {
+            max-width: calc(100% - 48px);
+            max-height: calc(100dvh - 48px);
+
+            overscroll-behavior: contain;
+        }
+    }
+
+
+    // ========================================
+    // 모바일 반응형
+    // ========================================
+
     @media (max-width: 767px) {
 
-        .modal-header {
-            padding: 24px 20px 0;
+        .modal {
+            max-width: calc(100% - 32px);
+            max-height: calc(100dvh - 32px);
 
-            h2 {
-                @include ds.text-style(
-                    detail-title-semibold
-                );
+            .modal-inner {
+                padding: 20px 16px;
+                gap: 20px;
+            }
+
+            .modal-header {
+                gap: 12px;
+
+                h2 {
+                    @include ds.text-style(detail-title-semibold);
+                }
+            }
+
+            .modal-content {
+                gap: 16px;
+            }
+
+            .modal-actions {
+                gap: 8px;
+
+                >.button {
+                    min-width: 0;
+                }
             }
         }
 
-        .modal-content {
-            padding: 24px 20px;
+        // 장바구니 및 교환·반품 확인 팝업
+        .modal:has(.cart-add-result),
+        .modal:has(.request-confirm) {
+
+            .modal-header {
+                padding: 24px 16px 0;
+
+                h2 {
+                    @include ds.text-style(detail-title-semibold);
+                }
+            }
+
+            .modal-content {
+                padding: 24px 16px;
+            }
         }
     }
 }

@@ -160,3 +160,204 @@
         }
     }
 }
+
+// ========================================
+// 메인 페이지 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .home-page {
+
+        .inner {
+            width: calc(100% - 48px);
+        }
+
+        // 메인 비주얼
+        .home-visual {
+            height: clamp(440px, 60vw, 680px);
+
+            .visual-content {
+                top: 50%;
+                left: 24px;
+
+                transform: translateY(-50%);
+
+                gap: 24px;
+                max-width: 65%;
+
+                h1 {
+                    font-size: 28px;
+                    line-height: 1.4;
+
+                    word-break: keep-all;
+                }
+            }
+        }
+
+        .home-content {
+            padding-top: 48px;
+            padding-bottom: 80px;
+        }
+
+        // 카테고리
+        .home-category {
+            margin-bottom: 64px;
+
+            .category-list {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+                gap: 20px;
+            }
+        }
+
+        // 상품 목록
+        .home-products {
+
+            .product-list {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+
+                gap: 32px 20px;
+            }
+        }
+
+        .home-new,
+        .home-hot {
+            margin-bottom: 64px;
+        }
+
+        // 룩북
+        .home-lookbook {
+            grid-template-columns:
+                minmax(0, 2fr)
+                minmax(0, 1fr);
+
+            gap: 28px;
+
+            .lookbook-image {
+                height: auto;
+                aspect-ratio: 4 / 3;
+            }
+
+            .lookbook-content {
+                gap: 24px;
+                min-width: 0;
+            }
+        }
+
+        .section-title h2 {
+            font-size: 22px;
+            line-height: 1.4;
+        }
+    }
+}
+
+
+// ========================================
+// 메인 페이지 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .home-page {
+
+        .inner {
+            width: calc(100% - 32px);
+        }
+
+        // 메인 비주얼
+        .home-visual {
+            height: clamp(420px, 125vw, 600px);
+
+            background-position: center;
+
+            .visual-content {
+                top: auto;
+                bottom: 32px;
+                left: 0;
+                right: 0;
+
+                transform: none;
+
+                max-width: none;
+
+                align-items: flex-start;
+
+                gap: 20px;
+
+                h1 {
+                    max-width: 260px;
+
+                    font-size: 24px;
+                    line-height: 1.4;
+                }
+
+                > .button {
+                    width: 100% !important;
+                    max-width: 280px;
+                }
+            }
+        }
+
+        .home-content {
+            padding-top: 32px;
+            padding-bottom: 60px;
+        }
+
+        .home-category {
+            margin-bottom: 48px;
+
+            .category-list {
+                gap: 12px;
+            }
+
+            .category-card {
+
+                .category-name {
+                    bottom: 10px;
+                    left: 12px;
+
+                    @include ds.text-style(body);
+                }
+            }
+        }
+
+        .home-products {
+
+            .product-list {
+                gap: 28px 12px;
+            }
+        }
+
+        .home-new,
+        .home-hot {
+            margin-bottom: 48px;
+        }
+
+        // 룩북 이미지와 텍스트 세로 배치
+        .home-lookbook {
+            grid-template-columns: 1fr;
+
+            gap: 24px;
+
+            .lookbook-image {
+                aspect-ratio: 4 / 3;
+            }
+
+            .lookbook-content {
+                gap: 20px;
+
+                > .button {
+                    width: 100% !important;
+                }
+            }
+        }
+
+        .section-title h2 {
+            font-size: 20px;
+            line-height: 1.4;
+        }
+    }
+}

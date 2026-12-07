@@ -1,7 +1,11 @@
 @use '../../styles' as ds;
 
 .header {
+    position: relative;
+    z-index: 100;
+
     width: 100%;
+
     background-color: ds.$color-surface;
     color: ds.$color-text;
 
@@ -19,46 +23,73 @@
         gap: 8px;
 
         padding: 0;
+
         border: none;
         background: none;
+
         cursor: pointer;
         white-space: nowrap;
     }
 
-    // 헤더 공통 이너 영역
-    .inner {
-        width: calc(100% - 40px);
-        max-width: ds.$inner-width;
-        height: 100%;
-        margin: 0 auto;
+    a,
+    button {
+        &:focus-visible {
+            outline: 2px solid ds.$color-action;
+            outline-offset: 2px;
+        }
+    }
 
+    // 공통 이너 영역
+    .inner {
         display: flex;
         align-items: center;
         justify-content: space-between;
+
+        width: calc(100% - 40px);
+        max-width: ds.$inner-width;
+
+        height: 100%;
+        margin: 0 auto;
     }
 
-    // 상단 공지
+    // ========================================
+    // 메인 상단 공지
+    // ========================================
+
     .header-notice {
         height: ds.$home-notice-height;
+
         background-color: ds.$color-subtle-surface;
 
         @include ds.text-style(caption);
 
+        .inner {
+            gap: 16px;
+        }
+
         button {
             gap: 12px;
+
+            flex-shrink: 0;
+
             color: ds.$color-muted;
 
             img {
                 width: 16px;
                 height: 16px;
+
                 object-fit: contain;
             }
         }
     }
 
-    // 공통 헤더 영역
+    // ========================================
+    // PC 헤더
+    // ========================================
+
     .header-main {
         height: ds.$header-height;
+
         border-bottom: 1px solid ds.$color-field-border;
     }
 
@@ -74,8 +105,10 @@
 
             img {
                 display: block;
+
                 width: 178px;
                 height: 30px;
+
                 object-fit: contain;
             }
         }
@@ -91,7 +124,7 @@
         }
     }
 
-    // 우측 유틸리티 메뉴
+    // 오른쪽 유틸리티 메뉴
     .header-right {
         display: flex;
         align-items: center;
@@ -99,11 +132,16 @@
 
         .cart-count {
             @include ds.text-style(caption);
+
             color: ds.$color-muted;
+        }
+
+        .logout-button {
+            height: ds.$control-height;
         }
     }
 
-    // 공통 메뉴 스타일
+    // 상위 메뉴
     .gnb,
     .header-right {
 
@@ -112,56 +150,585 @@
             display: flex;
             align-items: center;
             gap: 8px;
+
             height: ds.$control-height;
 
             img {
                 width: 16px;
                 height: 16px;
+
                 object-fit: contain;
             }
         }
     }
 
-    // 드롭다운 메뉴
+    // ========================================
+    // PC 드롭다운 메뉴
+    // ========================================
+
     .menu-item {
         position: relative;
 
-        .dropdown-menu {
+        // 하위 메뉴
+        >.dropdown-menu {
             position: absolute;
-            top: 100%;
+
+            top: calc(100% + 1px);
             left: 0;
-            z-index: 100;
+
+            z-index: 110;
 
             display: flex;
             flex-direction: column;
 
+            width: max-content;
             min-width: 160px;
-            padding: 12px 0;
+
+            padding: 8px 0;
+
+            border: 1px solid ds.$color-field-border;
 
             background-color: ds.$color-surface;
-            border: 1px solid ds.$color-field-border;
+
+            // 메뉴 간격 1px, 호버 연결 영역
+            &::before {
+                content: '';
+                position: absolute;
+                top: -2px;
+                left: 0;
+                width: 100%;
+                height: 2px;
+            }
+
+            a,
+            button,
+            .language-current {
+                display: flex;
+                align-items: center;
+
+                padding: 10px 16px;
+
+                min-height: 40px;
+
+                text-align: left;
+            }
 
             a,
             button {
-                padding: 8px 16px;
-                text-align: left;
-
                 &:hover {
                     background-color: ds.$color-subtle-surface;
                 }
             }
         }
+
+        // 메뉴 열린 상태
+        &.is-open>button {
+            color: ds.$color-muted;
+        }
     }
 
+    // Shop의 세부 카테고리 메뉴
+    .menu-item--nested {
+
+        >button {
+            justify-content: space-between;
+
+            width: 100%;
+
+            .menu-chevron {
+                width: 14px;
+                height: 14px;
+
+                flex-shrink: 0;
+            }
+        }
+
+        // 오른쪽에 세부 메뉴 출력
+        >.dropdown-menu {
+            top: 0;
+            left: calc(100% + 1px);
+
+            min-width: 180px;
+
+            // 세부 메뉴로 이동할 때 호버 유지
+            &::before {
+                top: 0;
+                left: -2px;
+                width: 2px;
+                height: 100%;
+            }
+        }
+    }
+
+    // 언어 메뉴
     .header-right {
+
         .dropdown-menu {
             left: auto;
             right: 0;
+
             min-width: 70px;
         }
+    }
 
-        .logout-button {
-            height: ds.$control-height;
+    // PC에서는 모바일 전용 요소 숨김
+    .header-menu-toggle,
+    .header-mobile-actions,
+    .header-mobile-menu {
+        display: none;
+    }
+}
+
+// ========================================
+// 태블릿 및 모바일 공통 (1279px 이하)
+// ========================================
+
+@media (max-width: 1279px) {
+    .header {
+        .inner {
+            width: calc(100% - 48px);
+        }
+
+        .header-main {
+            height: ds.$header-height-tablet;
+
+            >.inner {
+                display: grid;
+
+                grid-template-columns:
+                    minmax(0, 1fr) auto minmax(0, 1fr);
+
+                align-items: center;
+            }
+        }
+
+        // 햄버거, 로고, 우측 메뉴 배치
+        .header-left {
+            display: contents;
+
+            >.gnb {
+                display: none;
+            }
+
+            .logo {
+                grid-column: 2;
+                grid-row: 1;
+
+                justify-self: center;
+
+                img {
+                    width: 160px;
+                    height: auto;
+                }
+            }
+        }
+
+        // 기존 PC 메뉴 숨김
+        .header-right {
+            display: none;
+        }
+
+        // 햄버거 메뉴 버튼
+        .header-menu-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            grid-column: 1;
+            grid-row: 1;
+
+            justify-self: start;
+
+            width: 44px;
+            height: 44px;
+
+            img {
+                display: block;
+
+                width: 24px;
+                height: 24px;
+
+                object-fit: contain;
+            }
+        }
+
+        // 모바일 우측 메뉴
+        .header-mobile-actions {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+
+            grid-column: 3;
+            grid-row: 1;
+
+            a {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                width: 44px;
+                height: 44px;
+
+                flex-shrink: 0;
+
+                img {
+                    display: block;
+
+                    width: 22px;
+                    height: 22px;
+
+                    object-fit: contain;
+                }
+            }
+
+            .mobile-cart {
+                position: relative;
+            }
+
+            .mobile-cart-count {
+                position: absolute;
+
+                top: 2px;
+                right: 0;
+
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                min-width: 16px;
+                height: 16px;
+
+                padding: 0 3px;
+
+                border-radius: 50%;
+
+                background-color: ds.$color-action;
+                color: ds.$color-surface;
+
+                font-size: 10px;
+                line-height: 1;
+            }
+        }
+
+        // 사이드 드로어 (dialog)
+        .header-mobile-menu {
+            position: fixed;
+            inset: 0 auto 0 0;
+
+            width: min(85vw, 360px);
+            height: 100dvh;
+            max-width: none;
+            max-height: none;
+
+            margin: 0;
+            padding: 24px;
+            border: none;
+            border-radius: 0;
+
+            background-color: ds.$color-surface;
+            overflow-x: hidden;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+
+            // 열기 및 닫기: 왼쪽 슬라이드
+            transform: translateX(-100%);
+            transition:
+                transform 0.3s ease,
+                display 0.3s allow-discrete,
+                overlay 0.3s allow-discrete;
+
+            &[open] {
+                display: block;
+                transform: translateX(0);
+            }
+
+            // 배경 페이드 인·아웃
+            &::backdrop {
+                background-color: rgba(0, 0, 0, 0);
+                transition:
+                    background-color 0.3s ease,
+                    display 0.3s allow-discrete,
+                    overlay 0.3s allow-discrete;
+            }
+
+            &[open]::backdrop {
+                background-color: rgba(0, 0, 0, 0.4);
+            }
+
+            // 주메뉴 세로 배치
+            .gnb {
+                display: flex;
+                flex-direction: column;
+
+                width: 100%;
+
+                >a,
+                >.menu-item {
+                    border-bottom: 1px solid ds.$color-field-border;
+                }
+
+                >a,
+                >.menu-item>button {
+                    display: flex;
+                    align-items: center;
+                    justify-content: space-between;
+
+                    width: 100%;
+                    min-height: 52px;
+
+                    @include ds.text-style(info);
+                }
+
+                .fit-link {
+                    font-weight: 600;
+                }
+            }
+
+            // 모바일 드롭다운 세로 배치
+            .menu-item {
+
+                >button {
+                    width: 100%;
+                }
+
+                >.dropdown-menu {
+                    position: static;
+                    top: auto;
+                    left: auto;
+
+                    // 모바일에서는 PC 호버 연결 영역 제거
+                    &::before {
+                        content: none;
+                    }
+
+                    width: 100%;
+                    min-width: 0;
+
+                    margin: 0 0 12px;
+                    padding: 8px 12px;
+
+                    border: none;
+
+                    background-color: ds.$color-subtle-surface;
+
+                    a,
+                    button {
+                        min-height: 44px;
+
+                        padding: 10px 12px;
+
+                        white-space: normal;
+                    }
+                }
+
+                >button>.menu-chevron {
+                    transition: transform 0.2s ease;
+                }
+
+                &.is-open>button>.menu-chevron {
+                    transform: rotate(180deg);
+                }
+            }
+
+            // 모바일 세부 카테고리
+            .menu-item--nested {
+
+                >.dropdown-menu {
+                    margin: 0 0 8px;
+
+                    padding: 0 0 0 16px;
+
+                    border-left: 1px solid ds.$color-field-border;
+                }
+            }
+
+            // 모바일 회원 메뉴
+            .mobile-account-menu {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+
+                gap: 24px;
+
+                padding-top: 24px;
+
+                a,
+                button,
+                span {
+                    display: flex;
+                    align-items: center;
+
+                    min-height: 44px;
+                }
+            }
+        }
+
+        // 사이드 메뉴 상단 로고 및 닫기 버튼
+        .mobile-drawer-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 16px;
+
+            padding-bottom: 24px;
+            margin-bottom: 8px;
+
+            border-bottom: 1px solid ds.$color-field-border;
+
+            .mobile-drawer-logo {
+
+                img {
+                    display: block;
+
+                    width: 140px;
+                    height: auto;
+                }
+            }
+
+            .mobile-drawer-close {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                width: 32px;
+                height: 44px;
+
+                flex-shrink: 0;
+
+                img {
+                    width: 22px;
+                    height: 22px;
+                }
+            }
+        }
+    }
+
+    // 메뉴가 열리기 시작하는 위치
+    @starting-style {
+
+        .header .header-mobile-menu[open] {
+            transform: translateX(-100%);
+        }
+
+        .header .header-mobile-menu[open]::backdrop {
+            background-color: rgba(0, 0, 0, 0);
+        }
+    }
+}
+
+// ========================================
+// 모바일 (767px 이하)
+// ========================================
+
+@media (max-width: 767px) {
+    .header {
+        .inner {
+            width: calc(100% - 32px);
+        }
+
+        .header-main {
+            height: ds.$header-height-mobile;
+        }
+
+        // 모바일 로고 크기
+        .header-left {
+
+            .logo img {
+                width: clamp(100px, 32vw, 132px);
+
+                height: auto;
+            }
+        }
+
+        // 상단 공지
+        .header-notice {
+            height: auto;
+            min-height: 40px;
+
+            .inner {
+                gap: 8px;
+
+                padding: 8px 0;
+            }
+
+            a {
+                white-space: normal;
+
+                word-break: keep-all;
+
+                font-size: 11px;
+                line-height: 16px;
+            }
+
+            button {
+                justify-content: center;
+
+                width: 24px;
+                height: 24px;
+
+                span {
+                    display: none;
+                }
+            }
+        }
+
+        .header-menu-toggle img {
+            width: 22px;
+            height: 22px;
+        }
+
+        .header-mobile-actions {
+
+            a img {
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        .header-mobile-menu {
+            padding: 16px;
+
+            .gnb {
+
+                >a,
+                >.menu-item>button {
+                    min-height: 48px;
+
+                    @include ds.text-style(body);
+                }
+            }
+
+            .mobile-account-menu {
+                gap: 20px;
+
+                padding-top: 16px;
+            }
+        }
+
+        .mobile-drawer-header {
+            padding-bottom: 16px;
+
+            .mobile-drawer-logo img {
+                width: 125px;
+            }
+        }
+    }
+}
+
+// ========================================
+// 모션 감소 설정 대응
+// ========================================
+
+@media (prefers-reduced-motion: reduce) {
+    .header {
+        .header-mobile-menu,
+        .header-mobile-menu::backdrop {
+            transition: none;
+        }
+
+        .menu-chevron {
+            transition: none !important;
         }
     }
 }

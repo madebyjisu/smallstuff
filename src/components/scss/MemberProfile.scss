@@ -68,3 +68,64 @@
         }
     }
 }
+
+// ========================================
+// 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .member-info {
+        gap: 16px;
+
+        .member-left,
+        .member-name {
+            min-width: 0;
+        }
+
+        .member-name h2 {
+            overflow-wrap: anywhere;
+        }
+    }
+}
+
+
+// ========================================
+// 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .member-info {
+        min-height: auto;
+
+        padding: 20px 16px;
+
+        gap: 12px;
+        flex-wrap: wrap;
+
+        .member-left {
+            flex: 1;
+            gap: 12px;
+        }
+
+        .member-avatar {
+            width: 44px;
+            height: 44px;
+        }
+
+        .member-name {
+
+            h2 {
+                @include ds.text-style(info-semibold);
+            }
+        }
+
+        .member-grade {
+
+            p {
+                @include ds.text-style(caption);
+            }
+        }
+    }
+}

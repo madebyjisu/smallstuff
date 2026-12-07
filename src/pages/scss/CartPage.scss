@@ -12,7 +12,7 @@
         align-items: center;
         gap: 12px;
 
-        padding-top: 32px;
+        @include ds.breadcrumb-spacing;
         margin-bottom: 50px;
 
         @include ds.text-style(body);
@@ -39,8 +39,7 @@
     .cart-layout {
         display: grid;
         grid-template-columns:
-            minmax(0, 1214fr)
-            minmax(0, 437fr);
+            minmax(0, 1214fr) minmax(0, 437fr);
 
         gap: 69px;
         align-items: start;
@@ -74,9 +73,7 @@
     .cart-row {
         display: grid;
         grid-template-columns:
-            minmax(0, 775fr)
-            minmax(0, 220fr)
-            minmax(0, 219fr);
+            minmax(0, 775fr) minmax(0, 220fr) minmax(0, 219fr);
     }
 
     .cart-list-header {
@@ -99,7 +96,7 @@
 
         border: 1px solid ds.$color-field-border;
 
-        & + .cart-row {
+        &+.cart-row {
             border-top: none;
         }
     }
@@ -108,9 +105,7 @@
     .cart-product {
         display: grid;
         grid-template-columns:
-            auto
-            minmax(80px, 149px)
-            minmax(0, 1fr);
+            auto minmax(80px, 149px) minmax(0, 1fr);
 
         align-items: start;
         gap: 25px;
@@ -362,7 +357,7 @@
         flex-direction: column;
         gap: 12px;
 
-        > div {
+        >div {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -370,7 +365,7 @@
 
             @include ds.text-style(detail-title);
 
-            > span:first-child {
+            >span:first-child {
                 color: ds.$color-muted;
             }
         }
@@ -477,23 +472,192 @@
         margin-top: auto;
     }
 
-    // 태블릿
-    @media (max-width: 1279px) {
+}
+
+
+// ========================================
+// 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .cart-page {
+        width: calc(100% - 48px);
+        padding-bottom: 64px;
+
+        .cart-breadcrumb {
+            flex-wrap: wrap;
+            margin-bottom: 36px;
+        }
+
+        .cart-title {
+            margin-bottom: 32px;
+        }
 
         .cart-layout {
             grid-template-columns: 1fr;
             gap: 32px;
         }
 
+        .cart-product {
+            grid-template-columns:
+                auto minmax(0, 120px) minmax(0, 1fr);
+
+            gap: 16px;
+            padding: 24px 20px;
+        }
+
+        .cart-product-content {
+            gap: 16px;
+        }
+
+        .cart-row {
+            min-height: auto;
+        }
+
+        .cart-row-price,
+        .cart-shipping {
+            padding: 20px 12px;
+            min-width: 0;
+        }
+
+        .cart-option-top,
+        .cart-option-bottom {
+            flex-wrap: wrap;
+            padding: 12px;
+        }
+
+        .cart-option-top {
+            overflow-wrap: anywhere;
+        }
+
+        // 주문 예상 금액
+        .cart-summary {
+            min-height: auto;
+            padding: 32px;
+            gap: 28px;
+        }
+
+        .cart-summary-total {
+            padding-top: 24px;
+        }
+
+        // 하단 위시리스트
+        .cart-wishlist {
+            margin-top: 64px;
+        }
+
+        .cart-wishlist-heading {
+            margin-bottom: 24px;
+
+            h2 {
+                font-size: 22px;
+                line-height: 1.4;
+            }
+        }
+
         .cart-wishlist-grid {
+            grid-template-columns:
+                repeat(3, minmax(0, 1fr));
+
+            gap: 20px;
+        }
+
+        .cart-wishlist-item {
+            min-width: 0;
+            padding: 16px;
+        }
+
+        .cart-wishlist-actions {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+
+// ========================================
+// 좁은 태블릿
+// ========================================
+
+@media (min-width: 768px) and (max-width: 999px) {
+
+    .cart-page {
+
+        .cart-list-header {
+            display: none;
+        }
+
+        .cart-row {
             grid-template-columns:
                 repeat(2, minmax(0, 1fr));
         }
+
+        .cart-product {
+            grid-column: 1 / -1;
+        }
+
+        .cart-row-price,
+        .cart-shipping {
+            border-top:
+                1px solid ds.$color-field-border;
+        }
+
+        .cart-row-price {
+            border-left: none;
+        }
     }
+}
 
-    // 모바일
-    @media (max-width: 767px) {
 
+// ========================================
+// 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .cart-page {
+        width: calc(100% - 32px);
+        padding-bottom: 60px;
+
+        .cart-breadcrumb {
+            gap: 8px;
+            margin-bottom: 24px;
+
+            @include ds.text-style(caption);
+        }
+
+        .cart-title {
+            padding-bottom: 16px;
+            margin-bottom: 24px;
+
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        .cart-layout {
+            gap: 24px;
+        }
+
+        // 선택 및 삭제 버튼
+        .cart-toolbar {
+            gap: 12px;
+            padding-bottom: 16px;
+        }
+
+        .cart-toolbar-actions {
+            width: 100%;
+            gap: 8px;
+
+            .button {
+                flex: 1;
+                min-width: 0;
+                width: auto !important;
+
+                font-size: 13px;
+            }
+        }
+
+        // 상품 목록
         .cart-list-header {
             display: none;
         }
@@ -504,55 +668,181 @@
 
         .cart-product {
             grid-template-columns:
-                auto
-                minmax(0, 80px)
-                minmax(0, 1fr);
+                auto minmax(0, 72px) minmax(0, 1fr);
 
             gap: 12px;
-            padding: 16px;
+            padding: 16px 12px;
         }
 
-        .cart-row-price,
-        .cart-shipping {
-            border-left: none;
-
-            border-top:
-                1px solid ds.$color-field-border;
-
-            padding: 16px;
+        .cart-product-content {
+            gap: 12px;
         }
 
-        .cart-toolbar-actions {
-            width: 100%;
+        .cart-product-heading {
+            align-items: flex-start;
+            gap: 8px;
 
-            .button {
-                flex: 1;
-                min-width: 0;
+            a {
+                @include ds.text-style(body-semibold);
+            }
+        }
+
+        .cart-icon {
+            width: 20px;
+            height: 20px;
+
+            img {
+                width: 20px;
+                height: 20px;
             }
         }
 
         .cart-option-top,
         .cart-option-bottom {
             padding: 10px;
+            gap: 8px;
+
+            font-size: 12px;
+        }
+
+        // 수량 조절
+        .cart-quantity {
+            height: 32px;
+
+            button {
+                width: 28px;
+            }
+
+            span {
+                min-width: 32px;
+            }
+        }
+
+        .cart-option-price {
+            margin-left: auto;
+        }
+
+        // 주문 금액 및 배송 정보
+        .cart-row-price,
+        .cart-shipping {
+            border-left: none;
+            border-top:
+                1px solid ds.$color-field-border;
+
+            padding: 16px;
+        }
+
+        .cart-row-price {
+
+            strong {
+                @include ds.text-style(info-semibold);
+            }
+
+            .button {
+                width: 100% !important;
+            }
+        }
+
+        .cart-shipping {
+
+            strong {
+                @include ds.text-style(body-semibold);
+            }
+        }
+
+        .cart-invalid {
             flex-wrap: wrap;
+            gap: 12px;
+            padding: 16px;
+        }
+
+        // 주문 예상 금액
+        .cart-summary {
+            padding: 24px 16px;
+            gap: 24px;
+
+            h2 {
+                font-size: 20px;
+            }
+        }
+
+        .cart-summary-prices {
+
+            >div {
+                @include ds.text-style(body);
+            }
+        }
+
+        .cart-summary-total {
+            padding-top: 20px;
+
+            font-size: 20px;
+        }
+
+        .cart-empty {
+            min-height: 240px;
+            padding: 24px 16px;
+            text-align: center;
+        }
+
+        // 하단 위시리스트
+        .cart-wishlist {
+            margin-top: 48px;
+        }
+
+        .cart-wishlist-heading {
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 20px;
+
+            h2 {
+                font-size: 20px;
+            }
         }
 
         .cart-wishlist-grid {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
             gap: 12px;
         }
 
         .cart-wishlist-item {
-            padding: 12px;
+            padding: 10px;
+            gap: 12px;
         }
 
         .cart-wishlist-actions {
-            grid-template-columns: 1fr;
+            gap: 8px;
+
+            .button {
+                font-size: 12px;
+                padding: 0 4px;
+            }
+        }
+    }
+}
+
+
+// ========================================
+// 작은 모바일
+// ========================================
+
+@media (max-width: 400px) {
+
+    .cart-page {
+
+        .cart-product {
+            grid-template-columns:
+                auto minmax(0, 1fr);
+
+            >.cart-product-image {
+                max-width: 100px;
+            }
         }
 
-        .cart-summary {
-            min-height: auto;
-            padding: 24px;
-            gap: 28px;
+        .cart-product-content {
+            grid-column: 1 / -1;
         }
     }
 }

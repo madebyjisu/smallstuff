@@ -1,5 +1,9 @@
 @use '../../styles' as ds;
 
+// ========================================
+// 마이페이지 기본 레이아웃
+// ========================================
+
 // 마이페이지 전체 영역
 .mypage-shell {
     width: 100%;
@@ -10,6 +14,7 @@
     }
 }
 
+// 마이페이지 공통 레이아웃
 .mypage-layout {
     display: flex;
     align-items: flex-start;
@@ -17,14 +22,61 @@
 
     width: calc(100% - 40px);
     max-width: ds.$account-inner-width;
+
     margin: 0 auto;
 
     min-height: 748px;
     padding-top: 80px;
     padding-bottom: 24px;
 
+    // 메뉴별 콘텐츠 영역
     .mypage-content {
         flex: 1;
         min-width: 0;
+    }
+}
+
+
+// ========================================
+// 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .mypage-layout {
+        flex-direction: column;
+        align-items: stretch;
+
+        width: calc(100% - 48px);
+
+        min-height: 640px;
+
+        padding-top: 40px;
+        padding-bottom: 48px;
+
+        gap: 32px;
+
+        .mypage-content {
+            width: 100%;
+        }
+    }
+}
+
+
+// ========================================
+// 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .mypage-layout {
+        width: calc(100% - 32px);
+
+        min-height: auto;
+
+        padding-top: 24px;
+        padding-bottom: 40px;
+
+        gap: 24px;
     }
 }
