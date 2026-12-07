@@ -114,6 +114,8 @@ export const HomePage = () => {
                                     <img
                                         src={item.image}
                                         alt={item.name}
+                                        loading="lazy"
+                                        decoding="async"
                                     />
                                 </div>
 

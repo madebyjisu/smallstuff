@@ -72,6 +72,7 @@ export const ProductCard = ({
                         src={imageUrl}
                         alt={productName}
                         loading="lazy"
+                        decoding="async"
                     />
                 ) : (
                     <span className="image-placeholder">

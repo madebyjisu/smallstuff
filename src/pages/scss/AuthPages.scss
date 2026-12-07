@@ -102,3 +102,98 @@
         }
     }
 }
+
+// ========================================
+// 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .auth-page {
+        width: calc(100% - 48px);
+
+        min-height: 600px;
+        padding: 80px 0 100px;
+
+        .auth-container {
+            gap: 28px;
+        }
+
+        .auth-error,
+        .auth-message {
+            overflow-wrap: anywhere;
+        }
+    }
+}
+
+
+// ========================================
+// 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .auth-page {
+        width: calc(100% - 32px);
+
+        min-height: 480px;
+        padding: 48px 0 64px;
+
+        .auth-container {
+            min-width: 0;
+            gap: 24px;
+
+            .section-title h2 {
+                font-size: 24px;
+                line-height: 1.4;
+            }
+        }
+
+        // 입력 폼
+        .auth-form {
+            gap: 16px;
+        }
+
+        .auth-field {
+            min-width: 0;
+            gap: 6px;
+
+            input {
+                width: 100%;
+                min-width: 0;
+
+                font-size: 16px;
+            }
+        }
+
+        // 소셜 로그인
+        .social-login {
+            gap: 16px;
+        }
+
+        .auth-divider {
+            gap: 12px;
+        }
+
+        // 하단 계정 관련 메뉴
+        .auth-links {
+            flex-wrap: wrap;
+            gap: 12px;
+
+            font-size: 13px;
+
+            a {
+                display: inline-flex;
+                align-items: center;
+
+                min-height: 44px;
+            }
+        }
+
+        .auth-error,
+        .auth-message {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+    }
+}

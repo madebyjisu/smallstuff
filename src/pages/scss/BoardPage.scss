@@ -75,7 +75,7 @@
             color: ds.$color-muted;
             text-decoration: none;
 
-            & + a {
+            &+a {
                 border-left: none;
             }
 
@@ -188,7 +188,7 @@
             min-width: 0;
         }
 
-        > .button {
+        >.button {
             flex-shrink: 0;
         }
     }
@@ -430,7 +430,7 @@
         flex-direction: column;
         gap: 16px;
 
-        > p {
+        >p {
             @include ds.text-style(body);
 
             white-space: pre-wrap;
@@ -465,14 +465,20 @@
         text-align: center;
     }
 
+}
 
-    // ========================================
-    // 태블릿
-    // ========================================
 
-    @media (max-width: 1279px) {
+// ========================================
+// 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .board-page {
 
         .board-inner {
+            width: calc(100% - 48px);
+
             padding-bottom: 80px;
         }
 
@@ -484,6 +490,7 @@
             margin-bottom: 40px;
         }
 
+        // 공지사항 목록
         .board-table {
 
             th:first-child {
@@ -496,18 +503,28 @@
             }
         }
 
+        // 전체 구매평
         .board-review-list {
             grid-template-columns:
                 repeat(2, minmax(0, 1fr));
+
+            gap: 20px;
+        }
+
+        .board-review-card {
+            padding: 20px;
         }
     }
+}
 
 
-    // ========================================
-    // 모바일
-    // ========================================
+// ========================================
+// 모바일 반응형
+// ========================================
 
-    @media (max-width: 767px) {
+@media (max-width: 767px) {
+
+    .board-page {
 
         .board-inner {
             width: calc(100% - 32px);
@@ -515,54 +532,135 @@
             padding-bottom: 60px;
         }
 
+        .board-breadcrumb {
+            gap: 6px;
+
+            @include ds.text-style(caption);
+        }
+
         .board-title {
             padding: 32px 0 24px;
+
+            h1 {
+                font-size: 20px;
+                line-height: 1.4;
+            }
         }
 
+        // 게시판 탭
         .board-tabs {
-            margin-bottom: 32px;
+            margin-bottom: 28px;
+
+            a {
+                font-size: 13px;
+            }
         }
 
+        .board-list-count {
+            margin-bottom: 12px;
+
+            @include ds.text-style(caption);
+        }
+
+        // 공지사항 목록
         .board-table {
 
             th,
             td {
-                padding: 16px 8px;
+                padding: 14px 6px;
 
                 @include ds.text-style(caption);
             }
 
             th:first-child {
-                width: 48px;
+                width: 52px;
             }
 
-            // 모바일에서는 작성자 열 숨김
+            // 모바일에서는 작성자 숨김
             th:nth-child(3),
             td:nth-child(3) {
                 display: none;
             }
 
             th:nth-child(4) {
-                width: 92px;
+                width: 82px;
+            }
+
+            td:nth-child(2) {
+                @include ds.text-style(body);
+
+                word-break: keep-all;
+                overflow-wrap: anywhere;
             }
         }
 
+        .notice-label {
+            padding: 3px 4px;
+
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        // 게시판 검색
+        .board-search {
+            margin-top: 28px;
+            gap: 8px;
+
+            >.button {
+                width: 80px !important;
+            }
+        }
+
+        .board-inquiry-link {
+            margin-top: 24px;
+        }
+
+        // 공지사항 상세
         .notice-detail-header {
+            gap: 12px;
+            padding: 20px 0;
 
             h2 {
                 @include ds.text-style(detail-title);
             }
         }
 
+        .notice-detail-meta {
+            flex-wrap: wrap;
+            gap: 8px 12px;
+
+            @include ds.text-style(caption);
+        }
+
         .notice-detail-content {
-            padding: 32px 0;
+            min-height: 240px;
+
+            padding: 28px 0;
+            gap: 24px;
 
             @include ds.text-style(body);
+        }
+
+        .notice-section {
+
+            h3 {
+                @include ds.text-style(info-semibold);
+            }
         }
 
         .notice-navigation a {
             gap: 8px;
             padding: 16px 0;
+
+            font-size: 13px;
+        }
+
+        // 전체 구매평
+        .board-review-header {
+            flex-wrap: wrap;
+            gap: 8px 12px;
+
+            margin-bottom: 16px;
         }
 
         .board-review-list {
@@ -572,7 +670,41 @@
         }
 
         .board-review-card {
-            padding: 20px;
+            padding: 16px;
+            gap: 16px;
+        }
+
+        .board-review-product {
+            gap: 12px;
+            padding-bottom: 16px;
+        }
+
+        .board-review-image {
+            width: 72px;
+        }
+
+        .board-review-product-info {
+            gap: 4px;
+
+            h3 {
+                @include ds.text-style(body-semibold);
+            }
+        }
+
+        .board-review-content {
+            gap: 12px;
+        }
+
+        .board-empty {
+            padding: 48px 16px;
+        }
+
+        .board-actions {
+            margin-top: 32px;
+
+            >.button {
+                width: 100% !important;
+            }
         }
     }
 }

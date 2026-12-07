@@ -216,28 +216,62 @@
         @include ds.text-style(info);
     }
 
-    // 태블릿
-    @media (max-width: 1279px) {
+}
+
+
+// ========================================
+// 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .about-page {
 
         .about-title,
         .about-visual,
         .about-content.inner {
-            width: calc(100% - 80px);
+            width: calc(100% - 48px);
+        }
+
+        .about-title {
+            padding: 48px 0 28px;
         }
 
         .about-content {
-            gap: 80px;
+            gap: 72px;
+
+            padding-top: 32px;
             padding-bottom: 80px;
+        }
+
+        .about-intro {
+            gap: 32px;
         }
 
         .about-collection-list {
             grid-template-columns:
-                repeat(2, minmax(0, 1fr));
+                repeat(4, minmax(0, 1fr));
+
+            gap: 16px;
+        }
+
+        .about-collection-card {
+
+            span {
+                @include ds.text-style(info);
+            }
         }
     }
+}
 
-    // 모바일
-    @media (max-width: 767px) {
+
+// ========================================
+// 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .about-page {
 
         .about-title,
         .about-visual,
@@ -247,15 +281,21 @@
 
         .about-title {
             padding: 32px 0 24px;
+
+            h1 {
+                font-size: 20px;
+                line-height: 1.4;
+            }
         }
 
         .about-content {
-            gap: 60px;
+            gap: 48px;
 
             padding-top: 24px;
             padding-bottom: 60px;
         }
 
+        // 브랜드 소개
         .about-intro {
             gap: 24px;
         }
@@ -266,36 +306,74 @@
             line-height: 1.8;
         }
 
+        // 브랜드 컬렉션
+        .about-collections {
+            gap: 16px;
+
+            .collections-header h2 {
+                font-size: 20px;
+                line-height: 1.4;
+            }
+        }
+
         .about-collection-list {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
             gap: 24px 12px;
         }
 
         .about-collection-card {
+            gap: 8px;
 
             span {
-                @include ds.text-style(info);
+                @include ds.text-style(body);
             }
         }
 
+        // 쇼룸 및 연락처
         .about-information {
             padding-top: 24px;
         }
 
         .about-info-section {
             gap: 24px;
+
+            h2 {
+                font-size: 20px;
+                line-height: 1.4;
+            }
         }
 
         .about-info-item p,
         .about-contact-list {
             @include ds.text-style(body);
         }
-    }
 
-    // 모션 감소 설정
-    @media (prefers-reduced-motion: reduce) {
+        .about-contact-list {
+            gap: 12px;
+        }
+    }
+}
+
+
+// ========================================
+// 모션 감소 설정
+// ========================================
+
+@media (prefers-reduced-motion: reduce) {
+
+    .about-page {
 
         .collection-image img {
             transition: none;
+        }
+
+        .about-collection-card:hover {
+
+            .collection-image img {
+                transform: none;
+            }
         }
     }
 }

@@ -1,112 +1,518 @@
-import { lazy, Suspense } from 'react'
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
-import RootLayout from '../layouts/RootLayout'
-import MyPageLayout from '../layouts/MyPageLayout'
+import { lazy, Suspense } from 'react';
+import type { ReactElement } from 'react';
 
-import RequestApplicationPage from '../pages/orders/RequestApplicationPage'
-import NotFoundPage from '../pages/system/NotFoundPage'
-import PageTitle from '../pages/system/PageTitle'
-import ProtectedRoute from './ProtectedRoute'
-import { paths } from './paths'
+import {
+    BrowserRouter,
+    Navigate,
+    Route,
+    Routes,
+} from 'react-router-dom';
+
+import RootLayout from '../layouts/RootLayout';
+import MyPageLayout from '../layouts/MyPageLayout';
+import NotFoundPage from '../pages/system/NotFoundPage';
+import ProtectedRoute from './ProtectedRoute';
+
+import { paths } from './paths';
 import { HomePage } from '../pages/home/HomePage';
-import { FitPage } from '../pages/fit/FitPage';
 
-import { CartPage } from '../pages/cart/CartPage';
+import '../pages/scss/SystemPage.scss';
 
-import { WishlistPage } from '../pages/mypage/WishlistPage';
 
-import { LoginPage, SignupPage, FindAccountPage, } from '../pages/auth/AuthPages';
+// ========================================
+// 상품 관련 페이지
+// ========================================
 
-import { MyPage } from '../pages/mypage/MyPage';
+const ProductListPage = lazy(() =>
+    import('../pages/shop/ProductListPage')
+        .then(module => ({
+            default: module.ProductListPage,
+        }))
+);
 
-import { CheckoutPage } from '../pages/checkout/CheckoutPage';
+const ProductDetailPage = lazy(() =>
+    import('../pages/shop/ProductDetailPage')
+        .then(module => ({
+            default: module.ProductDetailPage,
+        }))
+);
 
-import { OrderCompletePage } from '../pages/checkout/OrderCompletePage';
+const SearchPage = lazy(() =>
+    import('../pages/shop/SearchPage')
+        .then(module => ({
+            default: module.SearchPage,
+        }))
+);
 
-import { OrdersPage } from '../pages/orders/OrdersPage';
+const FitPage = lazy(() =>
+    import('../pages/fit/FitPage')
+        .then(module => ({
+            default: module.FitPage,
+        }))
+);
 
-import { OrderDetailPage } from '../pages/orders/OrderDetailPage';
 
-import { RequestCompletePage } from '../pages/orders/RequestCompletePage';
+// ========================================
+// 로그인 및 회원가입
+// ========================================
 
-import { RequestsPage } from '../pages/orders/RequestsPage';
+const LoginPage = lazy(() =>
+    import('../pages/auth/AuthPages')
+        .then(module => ({
+            default: module.LoginPage,
+        }))
+);
 
-import { AddressesPage } from '../pages/mypage/AddressesPage';
+const SignupPage = lazy(() =>
+    import('../pages/auth/AuthPages')
+        .then(module => ({
+            default: module.SignupPage,
+        }))
+);
 
-import { ProfilePage } from '../pages/mypage/ProfilePage';
+const FindAccountPage = lazy(() =>
+    import('../pages/auth/AuthPages')
+        .then(module => ({
+            default: module.FindAccountPage,
+        }))
+);
 
-import { GiftReceivePage } from '../pages/checkout/GiftReceivePage';
 
-import { SearchPage } from '../pages/shop/SearchPage';
+// ========================================
+// 장바구니 및 결제
+// ========================================
 
-import { ReviewsPage } from '../pages/mypage/ReviewsPage';
+const CartPage = lazy(() =>
+    import('../pages/cart/CartPage')
+        .then(module => ({
+            default: module.CartPage,
+        }))
+);
 
-import { InquiriesPage } from '../pages/mypage/InquiriesPage';
+const CheckoutPage = lazy(() =>
+    import('../pages/checkout/CheckoutPage')
+        .then(module => ({
+            default: module.CheckoutPage,
+        }))
+);
 
-import { RestockPage } from '../pages/mypage/RestockPage';
+const OrderCompletePage = lazy(() =>
+    import('../pages/checkout/OrderCompletePage')
+        .then(module => ({
+            default: module.OrderCompletePage,
+        }))
+);
 
-import { WithdrawalPage } from '../pages/mypage/WithdrawalPage';
+const GiftReceivePage = lazy(() =>
+    import('../pages/checkout/GiftReceivePage')
+        .then(module => ({
+            default: module.GiftReceivePage,
+        }))
+);
 
-import { AboutPage } from '../pages/about/AboutPage';
 
-import { LookbookPage } from '../pages/lookbook/LookbookPage';
+// ========================================
+// 마이페이지
+// ========================================
 
-import { LookbookDetailPage } from '../pages/lookbook/LookbookDetailPage';
+const MyPage = lazy(() =>
+    import('../pages/mypage/MyPage')
+        .then(module => ({
+            default: module.MyPage,
+        }))
+);
 
-import { BoardPage } from '../pages/board/BoardPage';
+const WishlistPage = lazy(() =>
+    import('../pages/mypage/WishlistPage')
+        .then(module => ({
+            default: module.WishlistPage,
+        }))
+);
 
-const CategoryPage = lazy(() => import('../pages/shop/ShopPages').then(module => ({ default: module.CategoryPage })))
-const ProductPage = lazy(() => import('../pages/shop/ShopPages').then(module => ({ default: module.ProductPage })))
+const AddressesPage = lazy(() =>
+    import('../pages/mypage/AddressesPage')
+        .then(module => ({
+            default: module.AddressesPage,
+        }))
+);
+
+const ProfilePage = lazy(() =>
+    import('../pages/mypage/ProfilePage')
+        .then(module => ({
+            default: module.ProfilePage,
+        }))
+);
+
+const ReviewsPage = lazy(() =>
+    import('../pages/mypage/ReviewsPage')
+        .then(module => ({
+            default: module.ReviewsPage,
+        }))
+);
+
+const InquiriesPage = lazy(() =>
+    import('../pages/mypage/InquiriesPage')
+        .then(module => ({
+            default: module.InquiriesPage,
+        }))
+);
+
+const RestockPage = lazy(() =>
+    import('../pages/mypage/RestockPage')
+        .then(module => ({
+            default: module.RestockPage,
+        }))
+);
+
+const WithdrawalPage = lazy(() =>
+    import('../pages/mypage/WithdrawalPage')
+        .then(module => ({
+            default: module.WithdrawalPage,
+        }))
+);
+
+
+// ========================================
+// 주문 및 교환·반품
+// ========================================
+
+const OrdersPage = lazy(() =>
+    import('../pages/orders/OrdersPage')
+        .then(module => ({
+            default: module.OrdersPage,
+        }))
+);
+
+const OrderDetailPage = lazy(() =>
+    import('../pages/orders/OrderDetailPage')
+        .then(module => ({
+            default: module.OrderDetailPage,
+        }))
+);
+
+const RequestsPage = lazy(() =>
+    import('../pages/orders/RequestsPage')
+        .then(module => ({
+            default: module.RequestsPage,
+        }))
+);
+
+// default export 사용 페이지
+const RequestApplicationPage = lazy(() =>
+    import('../pages/orders/RequestApplicationPage')
+);
+
+const RequestCompletePage = lazy(() =>
+    import('../pages/orders/RequestCompletePage')
+        .then(module => ({
+            default: module.RequestCompletePage,
+        }))
+);
+
+
+// ========================================
+// 브랜드 및 콘텐츠 페이지
+// ========================================
+
+const AboutPage = lazy(() =>
+    import('../pages/about/AboutPage')
+        .then(module => ({
+            default: module.AboutPage,
+        }))
+);
+
+const LookbookPage = lazy(() =>
+    import('../pages/lookbook/LookbookPage')
+        .then(module => ({
+            default: module.LookbookPage,
+        }))
+);
+
+const LookbookDetailPage = lazy(() =>
+    import('../pages/lookbook/LookbookDetailPage')
+        .then(module => ({
+            default: module.LookbookDetailPage,
+        }))
+);
+
+const BoardPage = lazy(() =>
+    import('../pages/board/BoardPage')
+        .then(module => ({
+            default: module.BoardPage,
+        }))
+);
+
+
+// ========================================
+// 페이지 공통 로딩 처리
+// ========================================
+
+const renderPage = (
+    page: ReactElement,
+    message = '페이지를 불러오고 있습니다.'
+) => {
+
+    return (
+        <Suspense
+            fallback={
+                <div
+                    className="system-loading"
+                    role="status"
+                >
+                    {message}
+                </div>
+            }
+        >
+            {page}
+        </Suspense>
+    );
+};
+
+
+// ========================================
+// 전체 페이지 라우터
+// ========================================
 
 export default function AppRouter() {
-  return (
-    <BrowserRouter>
-      <Routes>
-        <Route element={<RootLayout />}>
-          <Route index element={<HomePage />} />
-          <Route path={paths.about} element={<AboutPage />} />
-          <Route path={paths.shop} element={<Suspense fallback={<p>Loading...</p>}><CategoryPage /></Suspense>} />
-          <Route path={paths.category} element={<Suspense fallback={<p role="status">Loading category...</p>}><CategoryPage /></Suspense>} />
-          <Route path={paths.product} element={<Suspense fallback={<p role="status">Loading product...</p>}><ProductPage /></Suspense>} />
-          <Route path={paths.lookbook} element={<LookbookPage />} />
-          <Route path={paths.lookbookDetail} element={<LookbookDetailPage />} />
-          <Route path={paths.board}  element={<BoardPage />} />
-          <Route path={paths.search} element={<SearchPage />} />
-          <Route path={paths.fit} element={<FitPage />} />
-          <Route path={paths.login} element={<LoginPage />} />
-          <Route path={paths.signup} element={<SignupPage />} />
-          <Route path={paths.findAccount} element={<FindAccountPage />} />
-          <Route path={paths.cart} element={<CartPage />} />
-          <Route path={paths.wishlist} element={<Navigate to={paths.myWishlist} replace />} />
-          <Route element={<ProtectedRoute />}>
-            <Route path={paths.checkout} element={<CheckoutPage />} />
-            <Route path={paths.orderComplete} element={<OrderCompletePage />} />
-            <Route path={paths.my} element={<MyPageLayout />}>
-              <Route index element={<MyPage />} />
-              <Route path={paths.pets} element={<PageTitle title="Pet profiles" />} />
-              <Route path={paths.myWishlist} element={<WishlistPage />} />
-              <Route path={paths.addresses} element={<AddressesPage />} />
-              <Route path={paths.profile} element={<ProfilePage />} />
-              <Route path={paths.orders} element={<OrdersPage />} />
-              <Route path={paths.requests} element={<RequestsPage />} />
-              <Route path={paths.inquiries} element={<InquiriesPage />} />
-              <Route path={paths.reviews} element={<ReviewsPage />} />
-              <Route path={paths.restock} element={<RestockPage />} />
-              <Route path={paths.withdrawal} element={<WithdrawalPage />} />
-            </Route>
-            <Route path={paths.order} element={<OrderDetailPage />} />
 
-            <Route path={paths.giftReceive} element={<GiftReceivePage />} />
+    return (
+        <BrowserRouter>
 
-            {/* 교환 및 반품 신청 */}
-            <Route path={paths.requestApplication} element={<RequestApplicationPage />} />
+            <Routes>
 
-            {/* 교환 및 반품 접수 완료 */}
-            <Route path={paths.requestComplete} element={<RequestCompletePage />} />
-          </Route>
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
-    </BrowserRouter>
-  )
+                <Route element={<RootLayout />}>
+
+                    {/* 메인 */}
+                    <Route
+                        index
+                        element={<HomePage />}
+                    />
+
+                    {/* 브랜드 소개 */}
+                    <Route
+                        path={paths.about}
+                        element={renderPage(<AboutPage />)}
+                    />
+
+                    {/* 전체 상품 목록 */}
+                    <Route
+                        path={paths.shop}
+                        element={renderPage(
+                            <ProductListPage />,
+                            '상품을 불러오고 있습니다.'
+                        )}
+                    />
+
+                    {/* 카테고리별 상품 목록 */}
+                    <Route
+                        path={paths.category}
+                        element={renderPage(
+                            <ProductListPage />,
+                            '상품을 불러오고 있습니다.'
+                        )}
+                    />
+
+                    {/* 상품 상세 */}
+                    <Route
+                        path={paths.product}
+                        element={renderPage(
+                            <ProductDetailPage />,
+                            '상품 정보를 불러오고 있습니다.'
+                        )}
+                    />
+
+                    {/* 룩북 */}
+                    <Route
+                        path={paths.lookbook}
+                        element={renderPage(<LookbookPage />)}
+                    />
+
+                    <Route
+                        path={paths.lookbookDetail}
+                        element={renderPage(<LookbookDetailPage />)}
+                    />
+
+                    {/* 게시판 */}
+                    <Route
+                        path={paths.board}
+                        element={renderPage(<BoardPage />)}
+                    />
+
+                    {/* 상품 검색 */}
+                    <Route
+                        path={paths.search}
+                        element={renderPage(<SearchPage />)}
+                    />
+
+                    {/* 맞춤 상품 찾기 */}
+                    <Route
+                        path={paths.fit}
+                        element={renderPage(<FitPage />)}
+                    />
+
+                    {/* 로그인 */}
+                    <Route
+                        path={paths.login}
+                        element={renderPage(<LoginPage />)}
+                    />
+
+                    {/* 회원가입 */}
+                    <Route
+                        path={paths.signup}
+                        element={renderPage(<SignupPage />)}
+                    />
+
+                    {/* 비밀번호 찾기 */}
+                    <Route
+                        path={paths.findAccount}
+                        element={renderPage(<FindAccountPage />)}
+                    />
+
+                    {/* 장바구니 */}
+                    <Route
+                        path={paths.cart}
+                        element={renderPage(<CartPage />)}
+                    />
+
+                    {/* 위시리스트 이동 */}
+                    <Route
+                        path={paths.wishlist}
+                        element={
+                            <Navigate
+                                to={paths.myWishlist}
+                                replace
+                            />
+                        }
+                    />
+
+
+                    {/* ========================================
+                        로그인 후 접근 가능한 페이지
+                    ======================================== */}
+
+                    <Route element={<ProtectedRoute />}>
+
+                        {/* 결제 */}
+                        <Route
+                            path={paths.checkout}
+                            element={renderPage(<CheckoutPage />)}
+                        />
+
+                        {/* 주문 완료 */}
+                        <Route
+                            path={paths.orderComplete}
+                            element={renderPage(<OrderCompletePage />)}
+                        />
+
+                        {/* 마이페이지 */}
+                        <Route
+                            path={paths.my}
+                            element={<MyPageLayout />}
+                        >
+
+                            <Route
+                                index
+                                element={renderPage(<MyPage />)}
+                            />
+
+                            {/* 반려견 정보는 마이페이지에서 관리 */}
+                            <Route
+                                path={paths.pets}
+                                element={
+                                    <Navigate
+                                        to={paths.my}
+                                        replace
+                                    />
+                                }
+                            />
+
+                            <Route
+                                path={paths.myWishlist}
+                                element={renderPage(<WishlistPage />)}
+                            />
+
+                            <Route
+                                path={paths.addresses}
+                                element={renderPage(<AddressesPage />)}
+                            />
+
+                            <Route
+                                path={paths.profile}
+                                element={renderPage(<ProfilePage />)}
+                            />
+
+                            <Route
+                                path={paths.orders}
+                                element={renderPage(<OrdersPage />)}
+                            />
+
+                            <Route
+                                path={paths.requests}
+                                element={renderPage(<RequestsPage />)}
+                            />
+
+                            <Route
+                                path={paths.inquiries}
+                                element={renderPage(<InquiriesPage />)}
+                            />
+
+                            <Route
+                                path={paths.reviews}
+                                element={renderPage(<ReviewsPage />)}
+                            />
+
+                            <Route
+                                path={paths.restock}
+                                element={renderPage(<RestockPage />)}
+                            />
+
+                            <Route
+                                path={paths.withdrawal}
+                                element={renderPage(<WithdrawalPage />)}
+                            />
+
+                        </Route>
+
+                        {/* 주문 상세 */}
+                        <Route
+                            path={paths.order}
+                            element={renderPage(<OrderDetailPage />)}
+                        />
+
+                        {/* 선물 배송지 등록 */}
+                        <Route
+                            path={paths.giftReceive}
+                            element={renderPage(<GiftReceivePage />)}
+                        />
+
+                        {/* 교환 및 반품 신청 */}
+                        <Route
+                            path={paths.requestApplication}
+                            element={renderPage(
+                                <RequestApplicationPage />
+                            )}
+                        />
+
+                        {/* 교환 및 반품 접수 완료 */}
+                        <Route
+                            path={paths.requestComplete}
+                            element={renderPage(
+                                <RequestCompletePage />
+                            )}
+                        />
+
+                    </Route>
+
+                    {/* 존재하지 않는 페이지 */}
+                    <Route
+                        path="*"
+                        element={<NotFoundPage />}
+                    />
+
+                </Route>
+
+            </Routes>
+
+        </BrowserRouter>
+    );
 }

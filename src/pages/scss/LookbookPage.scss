@@ -497,166 +497,38 @@
     }
 
 
-    // ========================================
-    // 태블릿
-    // ========================================
-
-    @media (max-width: 1279px) {
-
-        .lookbook-inner {
-            width: calc(100% - 80px);
-            padding-bottom: 80px;
-        }
-
-        .lookbook-detail-inner {
-            padding-bottom: 80px;
-        }
-
-        .lookbook-list {
-            gap: 32px 16px;
-        }
-
-        .lookbook-feature {
-            gap: 20px;
-
-            grid-template-columns:
-                minmax(0, 3fr) minmax(0, 2fr);
-
-            &--single {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .lookbook-product-panel {
-            padding: 20px;
-            gap: 16px;
-        }
-
-        .lookbook-product-images {
-            gap: 12px;
-        }
-
-        .lookbook-other-list {
-            gap: 20px;
-        }
-    }
-
-
-    // ========================================
-    // 모바일
-    // ========================================
-
-    @media (max-width: 767px) {
-
-        .lookbook-inner,
-        .lookbook-detail-inner {
-            width: calc(100% - 32px);
-
-            padding-bottom: 60px;
-        }
-
-        .lookbook-title {
-            padding: 32px 0 24px;
-        }
-
-        .lookbook-list {
-            grid-template-columns:
-                repeat(2, minmax(0, 1fr));
-
-            gap: 24px 12px;
-        }
-
-        .lookbook-card-info h2 {
-            @include ds.text-style(body);
-        }
-
-        .lookbook-back {
-            margin-top: 32px;
-        }
-
-        .lookbook-detail-title {
-            padding: 24px 0;
-        }
-
-        .lookbook-feature {
-            grid-template-columns: 1fr;
-
-            gap: 16px;
-        }
-
-        .lookbook-thumbnails button {
-            width: 64px;
-        }
-
-        .lookbook-product-panel {
-            padding: 20px;
-        }
-
-        .lookbook-product-images {
-            display: grid;
-
-            grid-template-columns:
-                repeat(2, minmax(0, 1fr));
-        }
-
-        .lookbook-product-image {
-            aspect-ratio: 1 / 1;
-        }
-
-        .lookbook-other {
-            margin-top: 48px;
-        }
-
-        .lookbook-other-list {
-            grid-template-columns: 1fr;
-
-            gap: 24px;
-        }
-
-        .lookbook-other h2 {
-            @include ds.text-style(detail-title);
-        }
-
-        .lookbook-more,
-        .lookbook-actions {
-            margin-top: 40px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-        .lookbook-card-image img,
-        .lookbook-other-image img {
-            transition: none;
-        }
-    }
 }
 
-// 룩북 관련 상품 패널 개선
+
+// ========================================
+// 룩북 관련 상품 패널
+// ========================================
+
 .lookbook-page {
 
-    // 상품 이미지 영역 크기 유지
+    // 상품 이미지 영역
     .lookbook-product-images {
         display: grid;
 
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: repeat(2, minmax(0, 1fr));
+        grid-template-rows:
+            repeat(2, minmax(0, 1fr));
 
         gap: 20px;
 
         width: 100%;
         aspect-ratio: 480 / 660;
 
-        // 이미지가 한 장이거나 없는 경우
         &.single-image {
             grid-template-rows: minmax(0, 1fr);
         }
     }
 
-    // 상품 이미지 잘림 방지
+    // 상품 이미지 원본 비율 유지
     .lookbook-product-image {
         width: 100%;
         height: 100%;
+        min-width: 0;
         min-height: 0;
 
         aspect-ratio: auto;
@@ -681,7 +553,6 @@
         height: 100%;
 
         background-color: ds.$color-image-footer;
-
         color: ds.$color-muted;
 
         @include ds.text-style(body);
@@ -694,11 +565,9 @@
         justify-content: center;
 
         gap: 16px;
-
         width: 100%;
     }
 
-    // 좌우 화살표 버튼
     .lookbook-arrow {
         display: flex;
         align-items: center;
@@ -708,11 +577,9 @@
         height: 32px;
 
         padding: 0;
-
         flex-shrink: 0;
 
         border: none;
-
         background-color: transparent;
 
         cursor: pointer;
@@ -732,55 +599,27 @@
             outline: 1px solid ds.$color-action;
         }
     }
-
-    // 태블릿
-    @media (max-width: 1279px) {
-
-        .lookbook-product-images {
-            gap: 12px;
-        }
-    }
-
-    // 모바일
-    @media (max-width: 767px) {
-
-        .lookbook-product-images {
-            grid-template-columns:
-                repeat(2, minmax(0, 1fr));
-
-            grid-template-rows: minmax(0, 1fr);
-
-            aspect-ratio: 2 / 1;
-
-            gap: 12px;
-
-            &.single-image {
-                grid-template-columns: minmax(0, 1fr);
-            }
-        }
-
-        .lookbook-product-navigation {
-            gap: 12px;
-        }
-    }
 }
 
-// 룩북 이미지와 관련 상품 패널 높이 통일
-@media (min-width: 768px) {
+
+// ========================================
+// PC 및 넓은 태블릿
+// 메인 이미지와 상품 패널 높이 통일
+// ========================================
+
+@media (min-width: 1024px) {
 
     .lookbook-page {
 
         .lookbook-feature:not(.lookbook-feature--single) {
-
             align-items: stretch;
             row-gap: 16px;
 
-            // 메인 이미지와 썸네일을 각각 배치
+            // 메인 이미지와 썸네일 분리
             .lookbook-main {
                 display: contents;
             }
 
-            // 왼쪽 룩북 이미지
             .lookbook-main-image {
                 position: relative;
 
@@ -791,7 +630,6 @@
                 min-height: 0;
 
                 aspect-ratio: 1120 / 983;
-
                 align-self: start;
 
                 img {
@@ -805,7 +643,6 @@
                 }
             }
 
-            // 룩북 썸네일
             .lookbook-thumbnails {
                 grid-column: 1;
                 grid-row: 2;
@@ -813,7 +650,7 @@
                 min-width: 0;
             }
 
-            // 오른쪽 상품 패널
+            // 오른쪽 관련 상품 패널
             .lookbook-product-panel {
                 grid-column: 2;
                 grid-row: 1;
@@ -822,25 +659,25 @@
 
                 min-height: 0;
 
-                // 왼쪽 이미지 기준으로 높이 결정
                 contain: size;
 
                 gap: clamp(12px, 1.25vw, 24px);
 
-                // 이미지 외 요소의 크기 유지
                 > :not(.lookbook-product-images) {
                     flex-shrink: 0;
                 }
             }
 
-            // 남은 높이를 상품 이미지 영역으로 사용
             .lookbook-product-images {
                 flex: 1 1 0;
 
                 display: grid;
 
-                grid-template-columns: minmax(0, 1fr);
-                grid-template-rows: repeat(2, minmax(0, 1fr));
+                grid-template-columns:
+                    minmax(0, 1fr);
+
+                grid-template-rows:
+                    repeat(2, minmax(0, 1fr));
 
                 width: 100%;
                 min-height: 0;
@@ -850,11 +687,11 @@
                 gap: clamp(12px, 1.04vw, 20px);
 
                 &.single-image {
-                    grid-template-rows: minmax(0, 1fr);
+                    grid-template-rows:
+                        minmax(0, 1fr);
                 }
             }
 
-            // 상품 이미지 크기 자동 조절
             .lookbook-product-image {
                 width: 100%;
                 height: 100%;
@@ -874,11 +711,259 @@
                 }
             }
 
-            // 이미지가 없는 상품도 높이 유지
             .lookbook-product-empty {
                 min-height: 0;
                 height: 100%;
             }
+        }
+    }
+}
+
+
+// ========================================
+// 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .lookbook-page {
+
+        .lookbook-inner,
+        .lookbook-detail-inner {
+            width: calc(100% - 48px);
+
+            padding-bottom: 80px;
+        }
+
+        .lookbook-title {
+            padding: 48px 0 28px;
+        }
+
+        .lookbook-list {
+            gap: 32px 16px;
+        }
+
+        .lookbook-feature {
+            grid-template-columns:
+                minmax(0, 3fr) minmax(0, 2fr);
+
+            gap: 20px;
+
+            &--single {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .lookbook-product-panel {
+            padding: 20px;
+            gap: 16px;
+        }
+
+        .lookbook-product-images {
+            gap: 12px;
+        }
+
+        .lookbook-thumbnails button {
+            width: 80px;
+        }
+
+        .lookbook-other-list {
+            gap: 20px;
+        }
+    }
+}
+
+
+// ========================================
+// 좁은 태블릿 및 모바일 공통
+// ========================================
+
+@media (max-width: 1023px) {
+
+    .lookbook-page {
+
+        .lookbook-feature {
+            grid-template-columns: 1fr;
+
+            gap: 24px;
+        }
+
+        // 관련 상품 이미지 가로 배치
+        .lookbook-product-images {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            grid-template-rows: minmax(0, 1fr);
+
+            aspect-ratio: 2 / 1;
+
+            &.single-image {
+                grid-template-columns:
+                    minmax(0, 1fr);
+
+                aspect-ratio: 4 / 3;
+            }
+        }
+
+        .lookbook-product-navigation {
+            gap: 12px;
+        }
+    }
+}
+
+
+// ========================================
+// 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .lookbook-page {
+
+        .lookbook-inner,
+        .lookbook-detail-inner {
+            width: calc(100% - 32px);
+
+            padding-bottom: 60px;
+        }
+
+        .lookbook-title {
+            padding: 32px 0 24px;
+
+            h1 {
+                font-size: 20px;
+                line-height: 1.4;
+            }
+        }
+
+        // 룩북 목록
+        .lookbook-list {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 24px 12px;
+        }
+
+        .lookbook-card {
+            gap: 8px;
+        }
+
+        .lookbook-card-info h2 {
+            @include ds.text-style(body);
+        }
+
+        // 룩북 상세
+        .lookbook-back {
+            @include ds.text-style(caption);
+        }
+
+        .lookbook-detail-title {
+            padding: 20px 0;
+
+            h1 {
+                font-size: 20px;
+                line-height: 1.4;
+            }
+
+            p {
+                @include ds.text-style(body);
+            }
+        }
+
+        .lookbook-feature {
+            gap: 20px;
+        }
+
+        .lookbook-main {
+            gap: 12px;
+        }
+
+        .lookbook-feature--single {
+
+            .lookbook-main-image {
+                min-height: 0;
+            }
+        }
+
+        .lookbook-thumbnails {
+            gap: 8px;
+
+            button {
+                width: 64px;
+            }
+        }
+
+        // 관련 상품 패널
+        .lookbook-product-panel {
+            padding: 16px;
+            gap: 16px;
+
+            h2 {
+                @include ds.text-style(info-semibold);
+            }
+        }
+
+        .lookbook-product-info {
+
+            h3 {
+                @include ds.text-style(info);
+                overflow-wrap: anywhere;
+            }
+        }
+
+        // 다른 룩북
+        .lookbook-other {
+            margin-top: 40px;
+            gap: 16px;
+
+            h2 {
+                @include ds.text-style(detail-title);
+            }
+        }
+
+        .lookbook-other-list {
+            grid-template-columns: 1fr;
+
+            gap: 24px;
+        }
+
+        .lookbook-other-card {
+            gap: 8px;
+
+            h3 {
+                @include ds.text-style(body);
+            }
+        }
+
+        // 더 보기 및 목록 버튼
+        .lookbook-more,
+        .lookbook-actions {
+            margin-top: 40px;
+
+            >.button {
+                width: 100% !important;
+            }
+        }
+    }
+}
+
+
+// ========================================
+// 모션 감소 설정
+// ========================================
+
+@media (prefers-reduced-motion: reduce) {
+
+    .lookbook-page {
+
+        .lookbook-card-image img,
+        .lookbook-other-image img {
+            transition: none;
+        }
+
+        .lookbook-card:hover img,
+        .lookbook-other-card:hover img {
+            transform: none;
         }
     }
 }
