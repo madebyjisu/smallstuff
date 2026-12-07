@@ -1,0 +1,134 @@
+@use '../../styles' as ds;
+
+
+// ========================================
+// 최근 본 상품
+// ========================================
+
+.recent-products {
+    display: flex;
+    flex-direction: column;
+
+    gap: 24px;
+
+    width: 100%;
+
+    min-width: 0;
+
+    .recent-products-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        gap: 16px;
+
+        button {
+            padding: 8px 0;
+
+            flex-shrink: 0;
+
+            border: none;
+            background-color: transparent;
+
+            @include ds.text-style(body);
+
+            color: ds.$color-muted;
+
+            text-decoration: underline;
+
+            cursor: pointer;
+
+            &:hover {
+                color: ds.$color-action;
+            }
+
+            &:focus-visible {
+                outline: 2px solid ds.$color-action;
+                outline-offset: 2px;
+            }
+        }
+    }
+
+    .recent-products-grid {
+        display: grid;
+
+        grid-template-columns:
+            repeat(4, minmax(0, 1fr));
+
+        gap: 40px 24px;
+    }
+}
+
+
+// 홈 페이지
+.home-page .recent-products {
+    margin-bottom: 100px;
+}
+
+
+// 상품 상세 페이지
+.product-detail-page .recent-products {
+    margin-top: 100px;
+}
+
+
+// ========================================
+// 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .recent-products {
+
+        .recent-products-grid {
+            gap: 32px 20px;
+        }
+    }
+
+    .home-page .recent-products {
+        margin-bottom: 64px;
+    }
+
+    .product-detail-page .recent-products {
+        margin-top: 64px;
+    }
+}
+
+
+// ========================================
+// 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .recent-products {
+        gap: 16px;
+
+        .recent-products-header {
+
+            h2 {
+                font-size: 20px;
+                line-height: 1.4;
+            }
+
+            button {
+                @include ds.text-style(caption);
+            }
+        }
+
+        .recent-products-grid {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 24px 12px;
+        }
+    }
+
+    .home-page .recent-products {
+        margin-bottom: 48px;
+    }
+
+    .product-detail-page .recent-products {
+        margin-top: 48px;
+    }
+}

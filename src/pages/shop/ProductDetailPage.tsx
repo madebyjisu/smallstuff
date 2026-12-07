@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams, useSearchParams, } from 'react-router-dom';
 
 import { Swiper, SwiperSlide } from 'swiper/react';
@@ -24,6 +24,10 @@ import NotFoundPage from '../system/NotFoundPage';
 
 import { RestockButton } from '../../components/RestockButton';
 import { getCartId } from '../../utils/cartUtils';
+
+import { RecentProducts } from '../../components/RecentProducts';
+
+import { saveRecentProduct, } from '../../utils/recentProducts';
 
 import 'swiper/css';
 import 'swiper/css/navigation';
@@ -89,6 +93,19 @@ const ProductDetailContent = ({
     selectedVariant,
     onColorChange,
 }: ProductDetailContentProps) => {
+
+    // 최근 본 상품 기록
+    useEffect(() => {
+
+        saveRecentProduct({
+
+            productId: product.id,
+
+            variantId: selectedVariant.id,
+
+        });
+
+    }, [product.id, selectedVariant.id]);
 
     // 사이즈, 배송 옵션, 수량 상태
     const [sizeId, setSizeId] = useState('');
@@ -639,6 +656,11 @@ const ProductDetailContent = ({
                     </a>
                 </div>
             </section>
+
+            {/* 최근 본 상품 */}
+            <RecentProducts
+                excludeProductId={product.id}
+            />
 
         </div>
     );

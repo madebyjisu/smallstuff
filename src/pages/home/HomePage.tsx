@@ -3,6 +3,7 @@ import { Button } from '../../components/Button';
 import { SectionTitle } from '../../components/SectionTitle';
 import { ProductCard } from '../../components/ProductCard';
 import { paths, categoryPath } from '../../router/paths';
+import { RecentProducts } from '../../components/RecentProducts';
 import type { Product } from '../../types/product';
 import productData from '../../data/products.json';
 import '../scss/HomePage.scss';
@@ -144,6 +145,9 @@ export const HomePage = () => {
                         {renderProducts(hotProducts)}
                     </div>
                 </section>
+
+                {/* 최근 본 상품 */}
+                <RecentProducts />
 
                 {/* 룩북 */}
                 <section className="home-lookbook">

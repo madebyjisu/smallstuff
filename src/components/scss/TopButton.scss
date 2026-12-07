@@ -1,7 +1,11 @@
 @use '../../styles' as ds;
 
-// 페이지 최상단 이동 버튼
-.top-button {
+
+// ========================================
+// 공통 플로팅 버튼 영역
+// ========================================
+
+.floating-actions {
     position: fixed;
 
     right: 32px;
@@ -11,14 +15,29 @@
 
     display: flex;
     flex-direction: column;
+    align-items: flex-end;
+
+    gap: 0;
+}
+
+
+// ========================================
+// 페이지 최상단 이동 버튼
+// ========================================
+
+.top-button {
+    display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
 
-    width: ds.$control-height;
-    height: ds.$control-height;
+    gap: 4px;
+
+    width: ds.$floating-button-size;
 
     padding: 0;
+
+    flex-shrink: 0;
 
     border: 1px solid ds.$color-field-border;
     border-radius: 0;
@@ -29,21 +48,38 @@
     cursor: pointer;
 
     // 기본 숨김 상태
+    height: 0;
+    min-height: 0;
+    margin-top: 0;
+    border-width: 0;
+
+    overflow: hidden;
+
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
 
     transform: translateY(8px);
 
+    // 나타나고 사라지는 애니메이션
     transition:
-        opacity 0.2s ease,
-        visibility 0.2s ease,
-        transform 0.2s ease,
+        height 0.3s ease,
+        margin-top 0.3s ease,
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s,
         background-color 0.2s ease,
-        color 0.2s ease;
+        color 0.2s ease,
+        border-width 0.3s ease,
+        border-color 0.2s ease;
 
-    // 스크롤 시 버튼 표시
+    // 스크롤 시 표시
     &.visible {
+        height: ds.$floating-button-size;
+
+        margin-top: 8px;
+        border-width: 1px;
+
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
@@ -52,6 +88,9 @@
     }
 
     svg {
+        width: 24px;
+        height: 24px;
+
         flex-shrink: 0;
     }
 
@@ -59,6 +98,8 @@
         font-size: 10px;
         line-height: 12px;
         font-weight: 400;
+
+        flex-shrink: 0;
     }
 
     // 마우스 호버
@@ -73,21 +114,50 @@
         outline: 2px solid ds.$color-action;
         outline-offset: 2px;
     }
+}
 
-    // 태블릿
-    @media (max-width: 1279px) {
+
+// ========================================
+// 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .floating-actions {
         right: 24px;
         bottom: 24px;
     }
+}
 
-    // 모바일
-    @media (max-width: 767px) {
+
+// ========================================
+// 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .floating-actions {
         right: 16px;
         bottom: 16px;
     }
 
-    // 모션 감소 설정 대응
-    @media (prefers-reduced-motion: reduce) {
+    .top-button {
+        width: ds.$floating-button-size-mobile;
+
+        &.visible {
+            height: ds.$floating-button-size-mobile;
+        }
+    }
+}
+
+
+// ========================================
+// 모션 감소 설정
+// ========================================
+
+@media (prefers-reduced-motion: reduce) {
+
+    .top-button {
         transition: none;
     }
 }
