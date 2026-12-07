@@ -202,164 +202,164 @@
             @include ds.text-style(payment-title);
         }
     }
+}
 
-    // ========================================
-    // 태블릿 반응형
-    // ========================================
+// ========================================
+// 태블릿 반응형
+// ========================================
 
-    @media (max-width: 1279px) {
+@media (max-width: 1279px) {
 
-        .order-complete-page {
-            padding-bottom: 80px;
+    .order-complete-page {
+        padding-bottom: 80px;
 
-            .order-complete-inner {
-                width: calc(100% - 48px);
+        .order-complete-inner {
+            width: calc(100% - 48px);
 
-                >h1 {
-                    margin-top: 64px;
-                    margin-bottom: 48px;
-                }
-
-                >p {
-                    margin-top: 64px;
-                }
-            }
-
-            .order-complete-panel {
-                min-height: auto;
-                padding: 40px;
-
-                dl {
-                    gap: 36px;
-                }
-            }
-
-            .order-complete-actions {
-                gap: 24px;
-                margin-top: 40px;
-            }
-
-            .order-complete-empty {
+            >h1 {
                 margin-top: 64px;
+                margin-bottom: 48px;
+            }
+
+            >p {
+                margin-top: 64px;
+            }
+        }
+
+        .order-complete-panel {
+            min-height: auto;
+            padding: 40px;
+
+            dl {
+                gap: 36px;
+            }
+        }
+
+        .order-complete-actions {
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .order-complete-empty {
+            margin-top: 64px;
+        }
+    }
+}
+
+
+// ========================================
+// 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    // 결제 확인 팝업
+    .modal:has(.payment-confirm) {
+        padding: 24px 16px;
+
+        .modal-header {
+            margin-bottom: 20px;
+
+            h2 {
+                @include ds.text-style(detail-title-semibold);
             }
         }
     }
 
+    .payment-confirm {
+        gap: 20px;
 
-    // ========================================
-    // 모바일 반응형
-    // ========================================
+        .payment-confirm-prices {
+            @include ds.text-style(body);
 
-    @media (max-width: 767px) {
+            .payment-confirm-total {
+                @include ds.text-style(info-semibold);
+            }
+        }
 
-        // 결제 확인 팝업
-        .modal:has(.payment-confirm) {
+        .payment-test-card,
+        .payment-method-note {
+            padding: 12px;
+
+            overflow-wrap: anywhere;
+        }
+
+        .payment-confirm-actions {
+            gap: 8px;
+        }
+    }
+
+    // 주문 완료 페이지
+    .order-complete-page {
+        padding-bottom: 60px;
+
+        .order-complete-inner {
+            width: calc(100% - 32px);
+
+            >h1 {
+                margin-top: 40px;
+                margin-bottom: 28px;
+
+                font-size: 24px;
+                line-height: 1.4;
+            }
+
+            >p {
+                margin-top: 40px;
+            }
+        }
+
+        .order-complete-breadcrumb {
+            flex-wrap: wrap;
+            gap: 8px;
+
+            @include ds.text-style(caption);
+        }
+
+        .order-complete-panel {
             padding: 24px 16px;
 
-            .modal-header {
-                margin-bottom: 20px;
-
-                h2 {
-                    @include ds.text-style(detail-title-semibold);
-                }
+            dl {
+                gap: 24px;
             }
-        }
 
-        .payment-confirm {
-            gap: 20px;
+            dl>div {
+                gap: 12px;
 
-            .payment-confirm-prices {
                 @include ds.text-style(body);
+            }
 
-                .payment-confirm-total {
-                    @include ds.text-style(info-semibold);
+            .order-complete-number {
+                padding-bottom: 20px;
+
+                dd {
+                    @include ds.text-style(body-semibold);
                 }
             }
 
-            .payment-test-card,
-            .payment-method-note {
-                padding: 12px;
-
-                overflow-wrap: anywhere;
-            }
-
-            .payment-confirm-actions {
-                gap: 8px;
+            .order-complete-total dd {
+                @include ds.text-style(info-semibold);
             }
         }
 
-        // 주문 완료 페이지
-        .order-complete-page {
-            padding-bottom: 60px;
+        .order-complete-actions {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
 
-            .order-complete-inner {
-                width: calc(100% - 32px);
+            gap: 8px;
+            margin-top: 28px;
 
-                >h1 {
-                    margin-top: 40px;
-                    margin-bottom: 28px;
-
-                    font-size: 24px;
-                    line-height: 1.4;
-                }
-
-                >p {
-                    margin-top: 40px;
-                }
+            .button {
+                font-size: 13px;
+                padding: 0 6px;
             }
+        }
 
-            .order-complete-breadcrumb {
-                flex-wrap: wrap;
-                gap: 8px;
+        .order-complete-empty {
+            margin-top: 40px;
 
-                @include ds.text-style(caption);
-            }
-
-            .order-complete-panel {
-                padding: 24px 16px;
-
-                dl {
-                    gap: 24px;
-                }
-
-                dl>div {
-                    gap: 12px;
-
-                    @include ds.text-style(body);
-                }
-
-                .order-complete-number {
-                    padding-bottom: 20px;
-
-                    dd {
-                        @include ds.text-style(body-semibold);
-                    }
-                }
-
-                .order-complete-total dd {
-                    @include ds.text-style(info-semibold);
-                }
-            }
-
-            .order-complete-actions {
-                grid-template-columns:
-                    repeat(2, minmax(0, 1fr));
-
-                gap: 8px;
-                margin-top: 28px;
-
-                .button {
-                    font-size: 13px;
-                    padding: 0 6px;
-                }
-            }
-
-            .order-complete-empty {
-                margin-top: 40px;
-
-                h1 {
-                    font-size: 24px;
-                }
+            h1 {
+                font-size: 24px;
             }
         }
     }
