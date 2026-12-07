@@ -10,7 +10,9 @@
     max-width: ds.$inner-width;
 
     margin: 0 auto;
-    padding: 33px 0 89px;
+    padding: 0 0 89px;
+
+    @include ds.breadcrumb-spacing;
 
     .request-breadcrumb {
         display: flex;
@@ -608,56 +610,6 @@
         .checkbox-wrap {
             gap: 8px;
 
-            .checkbox {
-                appearance: none;
-
-                width: ds.$radio-size;
-                height: ds.$radio-size;
-
-                border: 1px solid ds.$color-field-border;
-                border-radius: 50%;
-
-                background-color: ds.$color-surface;
-
-                display: flex;
-                align-items: center;
-                justify-content: center;
-
-                // 내부 원
-                &::after {
-                    content: '';
-
-                    width: ds.$radio-indicator-size;
-                    height: ds.$radio-indicator-size;
-
-                    border-radius: 50%;
-
-                    background-color: ds.$color-action;
-
-                    display: none;
-                }
-
-                &:checked::after {
-                    display: block;
-                }
-
-                &:disabled {
-                    background-color:
-                        ds.$color-disabled-surface;
-
-                    cursor: not-allowed;
-                }
-
-                &:disabled::after {
-                    background-color:
-                        ds.$color-original-price;
-                }
-
-                &:focus-visible {
-                    outline: 2px solid ds.$color-action;
-                    outline-offset: 2px;
-                }
-            }
         }
     }
 }

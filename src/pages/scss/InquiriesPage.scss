@@ -1,0 +1,387 @@
+@use '../../styles' as ds;
+
+// ========================================
+// 1:1 문의 페이지
+// ========================================
+
+.inquiries-page {
+
+    .inquiries-content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    // 페이지 제목
+    .inquiry-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+
+        h2 {
+            @include ds.text-style(detail-title);
+        }
+    }
+
+    // 문의 목록 안내
+    .inquiry-list-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+    }
+
+    // 문의 목록
+    .inquiry-list {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    // 개별 문의 카드
+    .inquiry-card {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        padding: 24px;
+
+        background-color: ds.$color-surface;
+    }
+
+    .inquiry-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+
+        padding-bottom: 20px;
+
+        border-bottom: 1px solid ds.$color-field-border;
+    }
+
+    // 문의 유형 및 날짜
+    .inquiry-meta {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 16px;
+
+        @include ds.text-style(caption);
+
+        color: ds.$color-muted;
+    }
+
+    // 답변 상태
+    .inquiry-status {
+        flex-shrink: 0;
+
+        padding: 4px 10px;
+
+        border: 1px solid ds.$color-field-border;
+
+        @include ds.text-style(caption);
+
+        color: ds.$color-muted;
+
+        &.answered {
+            background-color: ds.$color-action;
+            border-color: ds.$color-action;
+            color: ds.$color-surface;
+        }
+    }
+
+    // 문의 제목 및 상세보기
+    .inquiry-card-body {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+
+        h3 {
+            min-width: 0;
+
+            @include ds.text-style(info);
+
+            overflow-wrap: anywhere;
+        }
+
+        > .button {
+            flex-shrink: 0;
+        }
+    }
+
+    // 문의 내역이 없는 경우
+    .empty-inquiries {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+
+        min-height: 220px;
+
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+    }
+
+    // ========================================
+    // 문의 작성
+    // ========================================
+
+    .inquiry-form {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+
+        padding: 32px;
+
+        background-color: ds.$color-surface;
+    }
+
+    .inquiry-field {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        min-width: 0;
+
+        label {
+            @include ds.text-style(body-semibold);
+        }
+
+        textarea {
+            box-sizing: border-box;
+
+            width: 100%;
+            min-height: 240px;
+
+            padding: 16px;
+
+            border: 1px solid ds.$color-field-border;
+            border-radius: 0;
+
+            background-color: ds.$color-surface;
+            color: ds.$color-text;
+
+            font-family: ds.$font-family;
+
+            @include ds.text-style(body);
+
+            resize: vertical;
+
+            &::placeholder {
+                color: ds.$color-original-price;
+            }
+
+            &:focus {
+                outline: 1px solid ds.$color-action;
+                outline-offset: -1px;
+            }
+        }
+    }
+
+    // 입력한 글자 수
+    .inquiry-character-count {
+        align-self: flex-end;
+
+        @include ds.text-style(caption);
+
+        color: ds.$color-muted;
+    }
+
+    // 문의 작성 안내
+    .inquiry-notice {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        padding: 20px;
+
+        background-color: ds.$color-subtle-surface;
+
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+    }
+
+    // 취소 및 등록 버튼
+    .inquiry-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+
+        padding-top: 8px;
+    }
+
+    .inquiry-error {
+        @include ds.text-style(body);
+
+        color: ds.$color-error-accent;
+    }
+
+    .inquiry-message {
+        @include ds.text-style(body);
+
+        color: ds.$color-action;
+    }
+
+    // 모바일
+    @media (max-width: 767px) {
+
+        .inquiry-card,
+        .inquiry-form {
+            padding: 20px;
+        }
+
+        .inquiry-card-body {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 16px;
+
+            > .button {
+                width: 100% !important;
+            }
+        }
+
+        .inquiry-meta {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+        }
+
+        .inquiry-actions {
+            > .button {
+                flex: 1;
+
+                min-width: 0;
+                width: auto !important;
+            }
+        }
+    }
+}
+
+
+// ========================================
+// 문의 상세보기 모달
+// ========================================
+
+.modal:has(.inquiry-detail) {
+
+    box-sizing: border-box;
+    padding: 0;
+
+    .modal-header {
+        display: grid;
+
+        grid-template-columns:
+            24px minmax(0, 1fr) 24px;
+
+        align-items: center;
+        gap: 12px;
+
+        margin: 0;
+        padding: 40px 32px 0;
+
+        h2 {
+            grid-column: 2;
+
+            margin: 0;
+
+            text-align: center;
+
+            @include ds.text-style(category);
+        }
+
+        .modal-close {
+            grid-column: 3;
+            justify-self: end;
+        }
+    }
+
+    .modal-content {
+        padding: 32px 32px 40px;
+    }
+}
+
+.inquiry-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    min-width: 0;
+
+    .inquiry-detail-meta {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+
+        @include ds.text-style(caption);
+
+        color: ds.$color-muted;
+    }
+
+    .inquiry-question,
+    .inquiry-answer {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        h3 {
+            @include ds.text-style(info-semibold);
+
+            overflow-wrap: anywhere;
+        }
+
+        p {
+            @include ds.text-style(body);
+
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .inquiry-question {
+        padding-top: 20px;
+
+        border-top: 1px solid ds.$color-field-border;
+    }
+
+    .inquiry-answer {
+        padding: 20px;
+
+        background-color: ds.$color-subtle-surface;
+
+        p {
+            color: ds.$color-muted;
+        }
+    }
+}
+
+
+// 모달 모바일 대응
+@media (max-width: 767px) {
+
+    .modal:has(.inquiry-detail) {
+
+        .modal-header {
+            padding: 24px 20px 0;
+
+            h2 {
+                @include ds.text-style(detail-title-semibold);
+            }
+        }
+
+        .modal-content {
+            padding: 24px 20px;
+        }
+    }
+}

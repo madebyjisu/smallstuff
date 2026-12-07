@@ -394,55 +394,6 @@
     // 결제 페이지 체크박스를 라디오 버튼과 동일한 디자인으로 통일
     .checkbox-wrap {
         gap: 8px;
-
-        .checkbox {
-            appearance: none;
-
-            width: ds.$radio-size;
-            height: ds.$radio-size;
-
-            border: 1px solid ds.$color-field-border;
-            border-radius: 50%;
-
-            background-color: ds.$color-surface;
-
-            display: flex;
-            align-items: center;
-            justify-content: center;
-
-            // 내부 선택 표시
-            &::after {
-                content: '';
-
-                width: ds.$radio-indicator-size;
-                height: ds.$radio-indicator-size;
-
-                background-color: ds.$color-action;
-                border-radius: 50%;
-
-                display: none;
-            }
-
-            // 선택된 상태
-            &:checked::after {
-                display: block;
-            }
-
-            // 비활성화 상태
-            &:disabled {
-                background-color: ds.$color-disabled-surface;
-                cursor: not-allowed;
-            }
-
-            &:disabled::after {
-                background-color: ds.$color-original-price;
-            }
-
-            &:focus-visible {
-                outline: 2px solid ds.$color-action;
-                outline-offset: 2px;
-            }
-        }
     }
 
     // 태블릿

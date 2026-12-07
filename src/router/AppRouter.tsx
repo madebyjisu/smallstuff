@@ -41,6 +41,20 @@ import { SearchPage } from '../pages/shop/SearchPage';
 
 import { ReviewsPage } from '../pages/mypage/ReviewsPage';
 
+import { InquiriesPage } from '../pages/mypage/InquiriesPage';
+
+import { RestockPage } from '../pages/mypage/RestockPage';
+
+import { WithdrawalPage } from '../pages/mypage/WithdrawalPage';
+
+import { AboutPage } from '../pages/about/AboutPage';
+
+import { LookbookPage } from '../pages/lookbook/LookbookPage';
+
+import { LookbookDetailPage } from '../pages/lookbook/LookbookDetailPage';
+
+import { BoardPage } from '../pages/board/BoardPage';
+
 const CategoryPage = lazy(() => import('../pages/shop/ShopPages').then(module => ({ default: module.CategoryPage })))
 const ProductPage = lazy(() => import('../pages/shop/ShopPages').then(module => ({ default: module.ProductPage })))
 
@@ -50,12 +64,13 @@ export default function AppRouter() {
       <Routes>
         <Route element={<RootLayout />}>
           <Route index element={<HomePage />} />
-          <Route path={paths.about} element={<PageTitle title="About us" />} />
+          <Route path={paths.about} element={<AboutPage />} />
           <Route path={paths.shop} element={<Suspense fallback={<p>Loading...</p>}><CategoryPage /></Suspense>} />
           <Route path={paths.category} element={<Suspense fallback={<p role="status">Loading category...</p>}><CategoryPage /></Suspense>} />
           <Route path={paths.product} element={<Suspense fallback={<p role="status">Loading product...</p>}><ProductPage /></Suspense>} />
-          <Route path={paths.lookbook} element={<PageTitle title="Lookbook" />} />
-          <Route path={paths.board} element={<PageTitle title="Board" />} />
+          <Route path={paths.lookbook} element={<LookbookPage />} />
+          <Route path={paths.lookbookDetail} element={<LookbookDetailPage />} />
+          <Route path={paths.board}  element={<BoardPage />} />
           <Route path={paths.search} element={<SearchPage />} />
           <Route path={paths.fit} element={<FitPage />} />
           <Route path={paths.login} element={<LoginPage />} />
@@ -74,8 +89,10 @@ export default function AppRouter() {
               <Route path={paths.profile} element={<ProfilePage />} />
               <Route path={paths.orders} element={<OrdersPage />} />
               <Route path={paths.requests} element={<RequestsPage />} />
-              <Route path={paths.inquiries} element={<PageTitle title="Customer inquiries" />} />
+              <Route path={paths.inquiries} element={<InquiriesPage />} />
               <Route path={paths.reviews} element={<ReviewsPage />} />
+              <Route path={paths.restock} element={<RestockPage />} />
+              <Route path={paths.withdrawal} element={<WithdrawalPage />} />
             </Route>
             <Route path={paths.order} element={<OrderDetailPage />} />
 

@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import type { FormEvent } from 'react';
-import { auth } from '../../firebase/config';
 import { Input } from '../../components/Input';
 import { Button } from '../../components/Button';
 import { usePetStore } from '../../store/petStore';
@@ -12,14 +11,6 @@ import '../scss/MyPage.scss';
 
 
 export const MyPage = () => {
-
-    // 현재 로그인한 사용자
-    const user = auth.currentUser;
-
-    const userName =
-        user?.displayName ||
-        user?.email?.split('@')[0] ||
-        '회원';
 
     // zustand에 저장된 반려견 정보
     const pet = usePetStore((state) => state.pet);
@@ -186,29 +177,6 @@ export const MyPage = () => {
 
                 {/* 공통 회원 프로필 */}
                 <MemberProfile />
-
-                {/* 반려견 정보 */}
-                <div className="pet-info">
-
-                    <div className="member-left">
-
-                        <div className="member-avatar">
-                            {userName.slice(-2)}
-                        </div>
-
-                        <div className="member-name">
-                            <h2>{userName} 님</h2>
-
-                            <p>회원 정보</p>
-                        </div>
-
-                    </div>
-
-                    <div className="member-grade">
-                        <p>White (기본등급)</p>
-                    </div>
-
-                </div>
 
                 {/* 반려견 정보 */}
                 <div className="pet-info">

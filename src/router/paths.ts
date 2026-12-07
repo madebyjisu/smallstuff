@@ -5,6 +5,7 @@ export const paths = {
   category: '/shop/:categoryId',
   product: '/product/:productId',
   lookbook: '/lookbook',
+  lookbookDetail: '/lookbook/:lookbookId',
   board: '/board',
   search: '/search',
   fit: '/fit',
@@ -28,6 +29,8 @@ export const paths = {
   requestComplete: '/my/requests/:requestId/complete',
   inquiries: '/my/inquiries',
   reviews: '/my/reviews',
+  restock: '/my/restock',
+  withdrawal: '/my/withdrawal',
 } as const;
 
 // 상품 상세 페이지 이동 경로
@@ -82,3 +85,13 @@ export const requestCompletePath = (
     ':requestId',
     () => encodeURIComponent(requestId)
   );
+
+  // 룩북 상세 페이지 이동 경로
+export const lookbookPath = (
+    lookbookId: string
+) =>
+
+    paths.lookbookDetail.replace(
+        ':lookbookId',
+        () => encodeURIComponent(lookbookId)
+    );

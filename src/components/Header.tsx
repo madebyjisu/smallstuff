@@ -190,14 +190,34 @@ export const Header = () => {
                                 </button>
 
                                 {openMenu === 'board' && (
+
                                     <div className="dropdown-menu">
+
                                         <Link
                                             to={paths.board}
                                             onClick={() => setOpenMenu('')}
                                         >
-                                            Board
+                                            Notice
                                         </Link>
+
+                                        <a
+                                            href="https://smallstuff.imweb.me/Ambassador"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={() => setOpenMenu('')}
+                                        >
+                                            Ambassador
+                                        </a>
+
+                                        <Link
+                                            to={`${paths.board}?tab=review`}
+                                            onClick={() => setOpenMenu('')}
+                                        >
+                                            Review
+                                        </Link>
+
                                     </div>
+
                                 )}
                             </div>
 

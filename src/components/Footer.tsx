@@ -41,23 +41,17 @@ export const Footer = () => {
                                 B2B mall
                             </a>
 
-                            <a
-                                href="https://smallstuff.imweb.me/Notice/?bmode=view&idx=167163707&t=board"
-                                target="_blank"
-                                rel="noreferrer"
-                            >
+                            <Link to={`${paths.board}?notice=membership`}>
                                 Membership
-                            </a>
+                            </Link>
 
-                            <a
-                                href="https://smallstuff.imweb.me/Notice/?bmode=view&idx=167160251&t=board"
-                                target="_blank"
-                                rel="noreferrer"
-                            >
+                            <Link to={`${paths.board}?notice=shipping`}>
                                 Shipping and returns
-                            </a>
+                            </Link>
 
-                            <span>Global shipping</span>
+                            <Link to={`${paths.board}?notice=global-shipping`}>
+                                Global shipping
+                            </Link>
                         </div>
                     </div>
 

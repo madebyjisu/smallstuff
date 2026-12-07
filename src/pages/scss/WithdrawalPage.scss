@@ -1,0 +1,220 @@
+@use '../../styles' as ds;
+
+// 회원탈퇴 페이지
+.withdrawal-page {
+
+    .withdrawal-content {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        >h2 {
+            @include ds.text-style(detail-title);
+        }
+    }
+
+    // 회원탈퇴 콘텐츠 영역
+    .withdrawal-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+
+        padding: 32px;
+
+        background-color: ds.$color-surface;
+    }
+
+    // 회원탈퇴 안내
+    .withdrawal-guide {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        h3 {
+            @include ds.text-style(info-semibold);
+        }
+
+        ul {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+
+            padding: 24px 24px 24px 40px;
+
+            background-color: ds.$color-subtle-surface;
+
+            list-style: disc;
+
+            li {
+                @include ds.text-style(body);
+
+                color: ds.$color-muted;
+            }
+        }
+    }
+
+    // 입력 항목
+    .withdrawal-field {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        label {
+            @include ds.text-style(body-semibold);
+        }
+
+        textarea {
+            box-sizing: border-box;
+
+            width: 100%;
+            min-height: 160px;
+
+            padding: 16px;
+
+            border: 1px solid ds.$color-field-border;
+            border-radius: 0;
+
+            background-color: ds.$color-surface;
+            color: ds.$color-text;
+
+            font-family: ds.$font-family;
+
+            @include ds.text-style(body);
+
+            resize: vertical;
+
+            &:focus {
+                outline: 1px solid ds.$color-action;
+                outline-offset: -1px;
+            }
+
+            &::placeholder {
+                color: ds.$color-original-price;
+            }
+        }
+    }
+
+    // 글자 수
+    .withdrawal-count {
+        align-self: flex-end;
+
+        @include ds.text-style(caption);
+
+        color: ds.$color-muted;
+    }
+
+    // 안내 사항 동의
+    .withdrawal-agreement {
+        display: flex;
+        align-items: center;
+
+        padding-top: 24px;
+
+        border-top: 1px solid ds.$color-field-border;
+    }
+
+    // 하단 버튼
+    .withdrawal-actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    // 탈퇴 신청 완료
+    .withdrawal-complete {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+
+        padding: 40px 0;
+
+        text-align: center;
+
+        h3 {
+            @include ds.text-style(category);
+        }
+
+        p {
+            @include ds.text-style(body);
+
+            color: ds.$color-muted;
+        }
+    }
+
+    // 신청 정보
+    .withdrawal-request-info {
+        display: flex;
+        flex-direction: column;
+
+        >div {
+            display: grid;
+
+            grid-template-columns:
+                140px minmax(0, 1fr);
+
+            gap: 16px;
+
+            padding: 20px 0;
+
+            border-bottom:
+                1px solid ds.$color-field-border;
+
+            @include ds.text-style(body);
+
+            span {
+                color: ds.$color-muted;
+            }
+
+            strong {
+                font-weight: 500;
+            }
+        }
+    }
+
+    .withdrawal-error {
+        @include ds.text-style(body);
+
+        color: ds.$color-error-accent;
+    }
+
+    .withdrawal-message {
+        @include ds.text-style(body);
+
+        color: ds.$color-action;
+    }
+
+    // 모바일
+    @media (max-width: 767px) {
+
+        .withdrawal-panel {
+            padding: 20px;
+            gap: 24px;
+        }
+
+        .withdrawal-actions {
+
+            >.button {
+                flex: 1;
+
+                min-width: 0;
+                width: auto !important;
+            }
+        }
+
+        .withdrawal-request-info {
+
+            >div {
+                grid-template-columns:
+                    90px minmax(0, 1fr);
+            }
+        }
+
+        .withdrawal-complete {
+
+            h3 {
+                @include ds.text-style(detail-title-semibold);
+            }
+        }
+    }
+}

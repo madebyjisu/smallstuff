@@ -12,7 +12,7 @@
         align-items: center;
         gap: 12px;
 
-        padding-top: 33px;
+        @include ds.breadcrumb-spacing;
         margin-bottom: 78px;
 
         @include ds.text-style(detail-title);

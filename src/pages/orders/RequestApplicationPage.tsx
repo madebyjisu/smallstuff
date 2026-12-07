@@ -1147,6 +1147,7 @@ const RequestForm = ({
         <div className="request-submit">
 
           <Checkbox
+            shape="circle"
             checked={agreed}
             label={`상품 상태와 ${title} 안내를 확인했습니다.`}
             onChange={(e) =>

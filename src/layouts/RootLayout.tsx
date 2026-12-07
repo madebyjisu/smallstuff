@@ -12,6 +12,7 @@ import { subscribeCheckout } from '../store/checkoutStore';
 import { subscribeAddresses } from '../store/addressStore';
 import { subscribeOrders } from '../store/orderHistoryStore';
 import { subscribeRequests } from '../store/requestStore';
+import { TopButton } from '../components/TopButton';
 
 export default function RootLayout() {
 
@@ -75,6 +76,8 @@ export default function RootLayout() {
             </main>
 
             <Footer />
+
+            <TopButton />
         </>
     );
 }

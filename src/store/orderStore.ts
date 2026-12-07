@@ -1,13 +1,8 @@
-import {
-    collection,
-    doc,
-    getDoc,
-    runTransaction,
-    serverTimestamp,
-} from 'firebase/firestore';
+import { collection, doc, getDoc, runTransaction, serverTimestamp, } from 'firebase/firestore';
 import { auth, db } from '../firebase/config';
 import { getCartDetails, getCartId, getShippingFee } from '../utils/cartUtils';
 import { useAddressStore } from './addressStore';
+import { buildGiftSummary } from './giftService';
 import type { CheckoutDraft, BuyerInfo, ShippingInfo, PaymentMethod, AddressInfo } from '../types/checkout';
 import type { OrderItem, OrderRecord, GiftInfo } from '../types/order';
 
@@ -60,7 +55,7 @@ export const createOrder = async ({
         !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanBuyer.email) ||
         !cleanShipping.recipient || !phonePattern.test(cleanShipping.phone) ||
         (!recipientEnters && (!/^\d{5}$/.test(cleanShipping.postcode) ||
-        !cleanShipping.address || !cleanShipping.detailAddress))) {
+            !cleanShipping.address || !cleanShipping.detailAddress))) {
         throw new Error('주문자와 배송 정보를 확인해 주세요.');
     }
     if (!draft.items.length) throw new Error('주문할 상품이 없습니다.');
@@ -171,6 +166,26 @@ export const createOrder = async ({
             status: 'paid',
         };
         transaction.set(orderRef, { ...order, createdAt: serverTimestamp() });
+
+        // 선물 수령인에게 공개할 상품 정보 저장
+        if (recipientEnters && gift) {
+
+            transaction.set(
+
+                doc(
+                    orderRef,
+                    'giftDelivery',
+                    'summary'
+                ),
+
+                buildGiftSummary(
+                    items,
+                    gift.message
+                )
+
+            );
+
+        }
 
         // 주문 후 추가로 담긴 수량이 있다면 남은 수량은 유지
         cartRows.forEach(({ ref }, index) => {

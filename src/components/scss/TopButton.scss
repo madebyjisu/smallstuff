@@ -1,0 +1,93 @@
+@use '../../styles' as ds;
+
+// 페이지 최상단 이동 버튼
+.top-button {
+    position: fixed;
+
+    right: 32px;
+    bottom: 32px;
+
+    z-index: 90;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+
+    width: ds.$control-height;
+    height: ds.$control-height;
+
+    padding: 0;
+
+    border: 1px solid ds.$color-field-border;
+    border-radius: 0;
+
+    background-color: ds.$color-surface;
+    color: ds.$color-action;
+
+    cursor: pointer;
+
+    // 기본 숨김 상태
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(8px);
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.2s ease,
+        background-color 0.2s ease,
+        color 0.2s ease;
+
+    // 스크롤 시 버튼 표시
+    &.visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+
+        transform: translateY(0);
+    }
+
+    svg {
+        flex-shrink: 0;
+    }
+
+    span {
+        font-size: 10px;
+        line-height: 12px;
+        font-weight: 400;
+    }
+
+    // 마우스 호버
+    &:hover {
+        background-color: ds.$color-action;
+        border-color: ds.$color-action;
+
+        color: ds.$color-surface;
+    }
+
+    &:focus-visible {
+        outline: 2px solid ds.$color-action;
+        outline-offset: 2px;
+    }
+
+    // 태블릿
+    @media (max-width: 1279px) {
+        right: 24px;
+        bottom: 24px;
+    }
+
+    // 모바일
+    @media (max-width: 767px) {
+        right: 16px;
+        bottom: 16px;
+    }
+
+    // 모션 감소 설정 대응
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}

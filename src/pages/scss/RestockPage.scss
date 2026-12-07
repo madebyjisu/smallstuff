@@ -1,0 +1,95 @@
+@use '../../styles' as ds;
+
+// 상품 상세 알림 신청 영역
+.restock-action {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    grid-column: 1 / -1;
+
+    min-width: 0;
+}
+
+.restock-guide {
+    @include ds.text-style(body);
+
+    color: ds.$color-muted;
+}
+
+.restock-result {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 16px;
+
+    background-color: ds.$color-subtle-surface;
+
+    @include ds.text-style(body);
+
+    a {
+        color: ds.$color-action;
+        text-decoration: underline;
+    }
+}
+
+.restock-error {
+    @include ds.text-style(body);
+
+    color: ds.$color-error-accent;
+}
+
+
+// 재입고 및 오픈 알림 페이지
+.restock-page {
+
+    .restock-empty {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 24px;
+
+        min-height: 220px;
+
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+    }
+
+    // 신청 취소 및 상품 상세보기
+    .restock-card-actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    // 구매 가능 상태
+    .restock-available {
+        background-color: ds.$color-action;
+        border-color: ds.$color-action;
+        color: ds.$color-surface;
+    }
+
+    .restock-message {
+        @include ds.text-style(body);
+
+        color: ds.$color-action;
+    }
+
+    // 모바일
+    @media (max-width: 767px) {
+
+        .restock-card-actions {
+            width: 100%;
+
+            > .button {
+                flex: 1;
+
+                min-width: 0;
+                width: auto !important;
+            }
+        }
+    }
+}

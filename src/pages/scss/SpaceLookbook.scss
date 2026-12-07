@@ -1,0 +1,519 @@
+@use '../../styles' as ds;
+
+// 공간 룩북 페이지
+.space-lookbook-page {
+    width: 100%;
+
+    .inner {
+        width: calc(100% - 40px);
+        max-width: ds.$inner-width;
+
+        margin: 0 auto;
+    }
+
+    // ========================================
+    // 메인 배너
+    // ========================================
+
+    .space-hero {
+        position: relative;
+
+        width: 100%;
+        height: clamp(360px, 40.625vw, 780px);
+
+        overflow: hidden;
+
+        background-color: ds.$color-image-footer;
+
+        > img {
+            position: absolute;
+            inset: 0;
+
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            object-position: center 35%;
+        }
+
+        .inner {
+            position: relative;
+
+            display: flex;
+            align-items: center;
+
+            height: 100%;
+
+            padding-left: 54px;
+
+            box-sizing: border-box;
+        }
+
+        h1 {
+            margin-top: -120px;
+
+            font-size: 32px;
+            font-weight: 400;
+            line-height: 1.4;
+
+            color: ds.$color-action;
+        }
+    }
+
+
+    // ========================================
+    // 전체 콘텐츠
+    // ========================================
+
+    .space-content {
+        display: flex;
+        flex-direction: column;
+        gap: 63px;
+
+        padding-top: 58px;
+        padding-bottom: 68px;
+    }
+
+    .space-feature {
+        display: flex;
+        flex-direction: column;
+        gap: 19px;
+
+        scroll-margin-top: calc(
+            #{ds.$header-height} + 24px
+        );
+    }
+
+    // 공간 제목 및 안내
+    .space-heading {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        h2 {
+            @include ds.text-style(category);
+        }
+
+        p {
+            @include ds.text-style(caption);
+
+            color: ds.$color-muted;
+        }
+    }
+
+
+    // ========================================
+    // 메인 공간 이미지 및 상품 패널
+    // ========================================
+
+    .space-layout {
+        display: grid;
+
+        grid-template-columns:
+            minmax(0, 1120fr)
+            minmax(0, 574fr);
+
+        align-items: stretch;
+        gap: 26px;
+    }
+
+    // 메인 공간 이미지
+    .space-main-image {
+        position: relative;
+
+        display: block;
+
+        width: 100%;
+        min-width: 0;
+
+        aspect-ratio: 1120 / 983;
+
+        padding: 0;
+
+        border: none;
+
+        overflow: hidden;
+
+        background-color: ds.$color-image-footer;
+
+        cursor: pointer;
+
+        img {
+            position: absolute;
+            inset: 0;
+
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+
+        &:focus-visible {
+            outline: 2px solid ds.$color-action;
+            outline-offset: 3px;
+        }
+    }
+
+
+    // 우측 상품 정보 패널
+    .space-product-panel {
+        display: flex;
+        flex-direction: column;
+
+        gap: clamp(16px, 1.56vw, 30px);
+
+        min-width: 0;
+
+        padding:
+            clamp(20px, 2.14vw, 41px)
+            clamp(20px, 2.45vw, 47px);
+
+        box-sizing: border-box;
+
+        border: 1px solid ds.$color-field-border;
+
+        background-color: ds.$color-surface;
+
+        scroll-margin-top: calc(
+            #{ds.$header-height} + 24px
+        );
+
+        > h3 {
+            @include ds.text-style(detail-title);
+        }
+    }
+
+    // 상품 이미지 목록
+    .space-product-images {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        width: 100%;
+    }
+
+    // 개별 상품 이미지
+    .space-product-image {
+        display: block;
+
+        width: 100%;
+
+        aspect-ratio: 480 / 320;
+
+        padding: 0;
+
+        border: none;
+
+        overflow: hidden;
+
+        background-color: ds.$color-image-footer;
+
+        cursor: pointer;
+
+        img {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+    }
+
+    // 상품명 및 색상
+    .space-product-info {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        margin-top: auto;
+
+        h4 {
+            @include ds.text-style(detail-title);
+        }
+
+        p {
+            @include ds.text-style(body);
+        }
+    }
+
+    // 상품 페이지네이션
+    .space-pagination {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        gap: 7px;
+
+        button {
+            position: relative;
+
+            width: 11px;
+            height: 24px;
+
+            padding: 0;
+
+            border: none;
+
+            background-color: transparent;
+
+            cursor: pointer;
+
+            &::after {
+                content: '';
+
+                position: absolute;
+                top: 50%;
+                left: 0;
+
+                width: 100%;
+                height: 11px;
+
+                transform: translateY(-50%);
+
+                border-radius: 20px;
+
+                background-color: ds.$color-field-border;
+            }
+
+            &.active {
+                width: 36px;
+
+                &::after {
+                    background-color:
+                        ds.$color-original-price;
+                }
+            }
+
+            &:focus-visible {
+                outline: 2px solid ds.$color-action;
+                outline-offset: 2px;
+            }
+        }
+    }
+
+
+    // ========================================
+    // 다른 공간 둘러보기
+    // ========================================
+
+    .space-other {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+
+        h2 {
+            @include ds.text-style(category);
+        }
+    }
+
+    .space-other-list {
+        display: grid;
+
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+
+        gap: 35px;
+    }
+
+    // 공간 카드
+    .space-other-card {
+        position: relative;
+
+        display: block;
+
+        width: 100%;
+        aspect-ratio: 550 / 360;
+
+        padding: 0;
+
+        border: none;
+
+        overflow: hidden;
+
+        background-color: ds.$color-image-footer;
+
+        cursor: pointer;
+
+        text-align: left;
+
+        img {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+
+            transition: transform 0.4s ease;
+        }
+
+        span {
+            position: absolute;
+
+            left: 25px;
+            bottom: 19px;
+
+            @include ds.text-style(detail-title-semibold);
+
+            color: ds.$color-action;
+        }
+
+        &:hover img {
+            transform: scale(1.04);
+        }
+    }
+
+
+    // ========================================
+    // 태블릿
+    // ========================================
+
+    @media (max-width: 1279px) {
+
+        .space-hero {
+
+            .inner {
+                padding-left: 24px;
+            }
+
+            h1 {
+                margin-top: -60px;
+
+                font-size: 28px;
+            }
+        }
+
+        .space-content {
+            gap: 48px;
+
+            padding-top: 40px;
+            padding-bottom: 48px;
+        }
+
+        .space-layout {
+            gap: 20px;
+
+            grid-template-columns:
+                minmax(0, 3fr)
+                minmax(0, 2fr);
+        }
+
+        .space-product-panel {
+            gap: 16px;
+            padding: 20px;
+        }
+
+        .space-product-images {
+            gap: 12px;
+        }
+
+        .space-other-list {
+            gap: 20px;
+        }
+
+        .space-other-card {
+
+            span {
+                left: 16px;
+                bottom: 16px;
+
+                @include ds.text-style(body-semibold);
+            }
+        }
+    }
+
+
+    // ========================================
+    // 모바일
+    // ========================================
+
+    @media (max-width: 767px) {
+
+        .inner {
+            width: calc(100% - 32px);
+        }
+
+        .space-hero {
+            height: 400px;
+
+            > img {
+                object-position: 65% center;
+            }
+
+            .inner {
+                align-items: flex-end;
+
+                padding: 0 0 32px;
+            }
+
+            h1 {
+                margin-top: 0;
+
+                font-size: 24px;
+            }
+        }
+
+        .space-content {
+            gap: 40px;
+
+            padding-top: 32px;
+            padding-bottom: 40px;
+        }
+
+        .space-layout {
+            grid-template-columns: 1fr;
+
+            gap: 16px;
+        }
+
+        .space-main-image {
+            aspect-ratio: 1120 / 983;
+        }
+
+        .space-product-panel {
+            padding: 20px;
+        }
+
+        .space-product-images {
+            display: grid;
+
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 12px;
+        }
+
+        .space-product-image {
+            aspect-ratio: 1 / 1;
+        }
+
+        .space-other-list {
+            grid-template-columns: 1fr;
+
+            gap: 16px;
+        }
+
+        .space-other-card {
+            aspect-ratio: 550 / 360;
+        }
+
+        .space-heading h2,
+        .space-other h2 {
+            @include ds.text-style(detail-title);
+        }
+    }
+
+
+    // 모션 감소 설정
+    @media (prefers-reduced-motion: reduce) {
+
+        .space-other-card img {
+            transition: none;
+        }
+    }
+}

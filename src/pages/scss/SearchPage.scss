@@ -5,7 +5,9 @@
     max-width: ds.$inner-width;
 
     margin: 0 auto;
-    padding: 33px 0 135px;
+    padding: 0 0 135px;
+
+    @include ds.breadcrumb-spacing;
 
     // 페이지 경로
     .search-breadcrumb {
@@ -117,7 +119,7 @@
         flex-wrap: wrap;
         gap: 12px 20px;
 
-        > span {
+        >span {
             @include ds.text-style(body);
 
             color: ds.$color-muted;
@@ -196,9 +198,7 @@
         }
 
         h2 {
-            @include ds.text-style(
-                detail-title-semibold
-            );
+            @include ds.text-style(detail-title-semibold);
         }
 
         p {

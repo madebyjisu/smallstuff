@@ -1153,67 +1153,68 @@ const CheckoutContent = ({
                                         받는 분이 직접 주소를 등록할 수 있습니다.
                                     </p>
                                 ) : (
-                                <>
-                                {/* 우편번호 및 주소찾기 */}
-                                <div className="checkout-address-row">
+                                    <>
+                                        {/* 우편번호 및 주소찾기 */}
+                                        <div className="checkout-address-row">
 
-                                    <Input
-                                        id="shipping-postcode"
-                                        variant="checkout"
-                                        placeholder="우편번호"
-                                        value={shipping.postcode}
-                                        onChange={(e) =>
-                                            handleShippingChange(
-                                                'postcode',
-                                                e.target.value
-                                            )
-                                        }
-                                    />
+                                            <Input
+                                                id="shipping-postcode"
+                                                variant="checkout"
+                                                placeholder="우편번호"
+                                                value={shipping.postcode}
+                                                onChange={(e) =>
+                                                    handleShippingChange(
+                                                        'postcode',
+                                                        e.target.value
+                                                    )
+                                                }
+                                            />
 
-                                    <Button
-                                        width={141}
-                                        onClick={handleSearchAddress}
-                                    >
-                                        주소찾기
-                                    </Button>
+                                            <Button
+                                                width={141}
+                                                onClick={handleSearchAddress}
+                                            >
+                                                주소찾기
+                                            </Button>
 
-                                </div>
+                                        </div>
 
-                                {/* 기본 주소 */}
-                                <Input
-                                    id="shipping-address"
-                                    variant="checkout"
-                                    placeholder="주소"
-                                    value={shipping.address}
-                                    onChange={(e) =>
-                                        handleShippingChange(
-                                            'address',
-                                            e.target.value
-                                        )
-                                    }
-                                />
+                                        {/* 기본 주소 */}
+                                        <Input
+                                            id="shipping-address"
+                                            variant="checkout"
+                                            placeholder="주소"
+                                            value={shipping.address}
+                                            onChange={(e) =>
+                                                handleShippingChange(
+                                                    'address',
+                                                    e.target.value
+                                                )
+                                            }
+                                        />
 
-                                {/* 상세주소 */}
-                                <Input
-                                    id="shipping-detail"
-                                    variant="checkout"
-                                    placeholder="상세주소"
-                                    value={shipping.detailAddress}
-                                    onChange={(e) =>
-                                        handleShippingChange(
-                                            'detailAddress',
-                                            e.target.value
-                                        )
-                                    }
-                                />
+                                        {/* 상세주소 */}
+                                        <Input
+                                            id="shipping-detail"
+                                            variant="checkout"
+                                            placeholder="상세주소"
+                                            value={shipping.detailAddress}
+                                            onChange={(e) =>
+                                                handleShippingChange(
+                                                    'detailAddress',
+                                                    e.target.value
+                                                )
+                                            }
+                                        />
 
-                                </>
+                                    </>
                                 )}
                             </div>
 
                             {/* 배송지 저장은 이후 연동 */}
                             {!isGift && (
                                 <Checkbox
+                                    shape="circle"
                                     checked={saveAddressOnOrder}
                                     label="배송지 목록에 추가"
                                     onChange={(e) =>
@@ -1224,39 +1225,39 @@ const CheckoutContent = ({
 
                             {/* 배송메모 */}
                             {!recipientEnters && (
-                            <div className="checkout-memo">
+                                <div className="checkout-memo">
 
-                                <label htmlFor="shipping-memo">
-                                    배송메모
-                                </label>
+                                    <label htmlFor="shipping-memo">
+                                        배송메모
+                                    </label>
 
-                                <Select
-                                    id="shipping-memo"
-                                    options={memoOptions}
-                                    value={memoType}
-                                    placeholder="배송메모를 선택해 주세요."
-                                    onChange={(e) =>
-                                        handleMemoChange(
-                                            e.target.value
-                                        )
-                                    }
-                                />
-
-                                {memoType === 'direct' && (
-                                    <Input
-                                        variant="checkout"
-                                        placeholder="배송메모를 입력해 주세요."
-                                        value={shipping.memo}
+                                    <Select
+                                        id="shipping-memo"
+                                        options={memoOptions}
+                                        value={memoType}
+                                        placeholder="배송메모를 선택해 주세요."
                                         onChange={(e) =>
-                                            handleShippingChange(
-                                                'memo',
+                                            handleMemoChange(
                                                 e.target.value
                                             )
                                         }
                                     />
-                                )}
 
-                            </div>
+                                    {memoType === 'direct' && (
+                                        <Input
+                                            variant="checkout"
+                                            placeholder="배송메모를 입력해 주세요."
+                                            value={shipping.memo}
+                                            onChange={(e) =>
+                                                handleShippingChange(
+                                                    'memo',
+                                                    e.target.value
+                                                )
+                                            }
+                                        />
+                                    )}
+
+                                </div>
                             )}
                         </section>
 
@@ -1463,6 +1464,7 @@ const CheckoutContent = ({
                             </p>
 
                             <Checkbox
+                                shape="circle"
                                 checked={agreed}
                                 label="구매조건 확인 및 결제진행 동의"
                                 onChange={(e) =>

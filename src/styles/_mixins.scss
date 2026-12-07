@@ -36,3 +36,19 @@
   justify-content: center;
   text-align: center;
 }
+
+// 반응형 브레드크럼 상단 여백
+@mixin breadcrumb-spacing($property: padding-top) {
+
+    #{$property}: tokens.$breadcrumb-top-space;
+
+    // 태블릿
+    @media (max-width: 1279px) {
+        #{$property}: tokens.$breadcrumb-top-space-tablet;
+    }
+
+    // 모바일
+    @media (max-width: 767px) {
+        #{$property}: tokens.$breadcrumb-top-space-mobile;
+    }
+}

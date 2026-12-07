@@ -1,6 +1,8 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
 import { Button } from './Button';
+
+import { ReceivedGiftHistory } from './ReceivedGiftHistory';
 
 import { auth } from '../firebase/config';
 
@@ -71,6 +73,39 @@ export const OrderHistory = ({
 
     const navigate = useNavigate();
 
+    // 주문 조회 탭 관리
+    const [searchParams, setSearchParams] =
+        useSearchParams();
+
+    const tab = searchParams.get('tab') === 'received'
+        ? 'received'
+        : searchParams.get('tab') === 'sent'
+            ? 'sent'
+            : 'all';
+
+    const tabs = [
+        { id: 'all', label: '전체 주문' },
+        { id: 'sent', label: '보낸 선물' },
+        { id: 'received', label: '받은 선물' },
+    ] as const;
+
+    // 선택한 탭 변경
+    const handleTabChange = (
+        value: 'all' | 'sent' | 'received'
+    ) => {
+
+        const next = new URLSearchParams(searchParams);
+
+        if (value === 'all') {
+            next.delete('tab');
+        } else {
+            next.set('tab', value);
+        }
+
+        setSearchParams(next, { replace: true });
+
+    };
+
     const uid = useOrderHistoryStore(
         (state) => state.uid
     );
@@ -130,9 +165,26 @@ export const OrderHistory = ({
 
     // 메인에서는 최근 주문 3건
     // 전체 주문 페이지에서는 모든 주문 출력
-    const visibleOrders = recentOnly
-        ? recentOrders.slice(0, 3)
+    // 보낸 선물 또는 전체 주문
+    const filteredOrders = tab === 'sent'
+
+        ? orders.filter(
+            (order) => order.mode === 'gift'
+        )
+
         : orders;
+
+
+    // 최근 주문내역 필터링
+    const visibleOrders = recentOnly
+
+        ? filteredOrders.filter(
+            (order) =>
+                !order.createdAt ||
+                order.createdAt.toDate() >= recentDate
+        ).slice(0, 3)
+
+        : filteredOrders;
 
     return (
         <section className="mypage-orders order-history">
@@ -149,18 +201,45 @@ export const OrderHistory = ({
                 <span>
                     {recentOnly
                         ? '최근 3개월'
-                        : `전체 ${isCurrentUser &&
-                            !loading &&
-                            !error
-                            ? orders.length
-                            : '-'
-                        }건`}
+                        : tab === 'received'
+                            ? '받은 선물'
+                            : `전체 ${isCurrentUser && !loading && !error
+                                ? filteredOrders.length
+                                : '-'
+                            }건`}
                 </span>
 
             </div>
 
+            {/* 주문 조회 탭 */}
+            <div
+                className="gift-history-tabs"
+                role="group"
+                aria-label="주문 조회 구분"
+            >
+
+                {tabs.map((item) => (
+
+                    <button
+                        key={item.id}
+                        type="button"
+                        className={
+                            tab === item.id ? 'active' : ''
+                        }
+                        aria-pressed={tab === item.id}
+                        onClick={() =>
+                            handleTabChange(item.id)
+                        }
+                    >
+                        {item.label}
+                    </button>
+
+                ))}
+
+            </div>
+
             {/* 주문 상태별 개수 */}
-            {recentOnly && (
+            {recentOnly && tab === 'all' && (
                 <div className="order-status">
 
                     {orderStatus.map((item) => (
@@ -189,8 +268,18 @@ export const OrderHistory = ({
                 </div>
             )}
 
-            {/* 주문 정보 불러오는 중 */}
-            {loading || !isCurrentUser ? (
+            {/* 주문 및 받은 선물 조회 */}
+            {tab === 'received' && isCurrentUser && uid ? (
+
+                <ReceivedGiftHistory
+                    key={uid}
+                    uid={uid}
+                    recentSince={
+                        recentOnly ? recentDate : undefined
+                    }
+                />
+
+            ) : loading || !isCurrentUser ? (
 
                 <div
                     className="empty-orders"
@@ -234,9 +323,14 @@ export const OrderHistory = ({
             {/* 전체 주문내역 보기 */}
             {recentOnly &&
                 isCurrentUser &&
-                !loading &&
-                !error &&
-                orders.length > 0 && (
+                (
+                    tab === 'received' ||
+                    (
+                        !loading &&
+                        !error &&
+                        filteredOrders.length > 0
+                    )
+                ) && (
 
                     <div className="order-history-more">
 
@@ -244,10 +338,20 @@ export const OrderHistory = ({
                             variant="outline"
                             width={260}
                             onClick={() =>
-                                navigate(paths.orders)
+                                navigate(
+                                    tab === 'all'
+                                        ? paths.orders
+                                        : `${paths.orders}?tab=${tab}`
+                                )
                             }
                         >
-                            전체 주문내역 보기
+
+                            {tab === 'received'
+                                ? '전체 받은 선물 보기'
+                                : tab === 'sent'
+                                    ? '전체 보낸 선물 보기'
+                                    : '전체 주문내역 보기'}
+
                         </Button>
 
                     </div>
@@ -364,7 +468,7 @@ const OrderHistoryCard = ({
                 {/* 선물 주문인 경우에만 표시 */}
                 {isGift && (
                     <span className="history-order-type">
-                        선물
+                        보낸 선물
                     </span>
                 )}
 

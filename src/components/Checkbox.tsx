@@ -1,4 +1,4 @@
-import type { ChangeEvent } from "react"
+import type { ChangeEvent } from 'react';
 
 interface CheckboxProps {
     checked: boolean;
@@ -7,6 +7,7 @@ interface CheckboxProps {
     name?: string;
     disabled?: boolean;
     ariaLabel?: string;
+    shape?: 'square' | 'circle';
     onChange: (e: ChangeEvent<HTMLInputElement>) => void;
 }
 
@@ -17,10 +18,14 @@ export const Checkbox = ({
     name,
     disabled = false,
     ariaLabel,
+    shape = 'square',
     onChange,
 }: CheckboxProps) => {
+
     return (
-        <label className="checkbox-wrap">
+        <label
+            className={`checkbox-wrap checkbox-wrap--${shape}`}
+        >
             <input
                 type="checkbox"
                 className="checkbox"
@@ -32,8 +37,8 @@ export const Checkbox = ({
                 onChange={onChange}
             />
 
-            {/* 라벨이 있을 경우에만 글씨 표시 */}
             {label && <span>{label}</span>}
+
         </label>
     );
 };

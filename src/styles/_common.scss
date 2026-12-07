@@ -22,6 +22,18 @@ body {
   color: tokens.$color-surface;
   padding: 0 12px;
   cursor: pointer;
+
+  max-width: 100%;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+
+  &:focus-visible {
+    outline: 2px solid tokens.$color-action;
+    outline-offset: 2px;
+  }
 }
 
 .button--compact {
@@ -48,6 +60,14 @@ body {
   background-color: tokens.$color-surface;
   color: tokens.$color-action;
   padding-inline: tokens.$checkout-field-padding;
+
+  min-width: 0;
+  max-width: 100%;
+
+  &:focus-visible {
+    outline: 1px solid tokens.$color-action;
+    outline-offset: -1px;
+  }
 
   &::placeholder {
     color: tokens.$color-original-price;
@@ -96,13 +116,68 @@ body {
   .checkbox {
     width: tokens.$checkbox-size;
     height: tokens.$checkbox-size;
+
     margin: 0;
     flex-shrink: 0;
+
     accent-color: tokens.$color-action;
+
     cursor: pointer;
 
     &:disabled {
       cursor: not-allowed;
+    }
+
+    &:focus-visible {
+      outline: 2px solid tokens.$color-action;
+      outline-offset: 2px;
+    }
+  }
+
+  // 원형 체크박스
+  &--circle {
+
+    .checkbox {
+      appearance: none;
+
+      width: tokens.$radio-size;
+      height: tokens.$radio-size;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      border: 1px solid tokens.$color-field-border;
+      border-radius: 50%;
+
+      background-color: tokens.$color-surface;
+
+      &::after {
+        content: '';
+
+        width: tokens.$radio-indicator-size;
+        height: tokens.$radio-indicator-size;
+
+        border-radius: 50%;
+
+        background-color: tokens.$color-action;
+
+        display: none;
+      }
+
+      &:checked::after {
+        display: block;
+      }
+
+      &:disabled {
+        background-color:
+          tokens.$color-disabled-surface;
+      }
+
+      &:disabled::after {
+        background-color:
+          tokens.$color-original-price;
+      }
     }
   }
 

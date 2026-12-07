@@ -22,6 +22,9 @@ import productData from '../../data/products.json';
 import categories from '../../data/categories.json';
 import NotFoundPage from '../system/NotFoundPage';
 
+import { RestockButton } from '../../components/RestockButton';
+import { getCartId } from '../../utils/cartUtils';
+
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -130,6 +133,20 @@ const ProductDetailContent = ({
     const selectedShipping = shippingOptions.find(
         (item) => item.id === shippingId
     );
+
+    // 판매 예정 상품
+    const isScheduled =
+        selectedVariant.saleStatus === 'scheduled';
+
+    // 상품 또는 선택한 옵션의 품절 여부
+    const isSelectedSoldOut =
+        isSoldOut ||
+        selectedSize?.soldOut === true ||
+        selectedShipping?.soldOut === true;
+
+    // 현재 구매할 수 없는 상품
+    const isUnavailable =
+        isSelectedSoldOut || isScheduled;
 
     // 선택한 옵션의 추가 금액
     const sizePrice = selectedSize?.additionalPrice || 0;
@@ -380,7 +397,6 @@ const ProductDetailContent = ({
                                                 : '') +
                                             (item.soldOut ? ' (품절)' : ''),
 
-                                        disabled: item.soldOut === true,
                                     }))}
                                     value={sizeId}
                                     onChange={(e) =>
@@ -402,8 +418,9 @@ const ProductDetailContent = ({
                                     placeholder="배송 옵션을 선택해 주세요."
                                     options={shippingOptions.map((item) => ({
                                         value: item.id,
-                                        label: item.label,
-                                        disabled: item.soldOut === true,
+                                        label:
+                                            item.label +
+                                            (item.soldOut === true ? ' (품절)' : ''),
                                     }))}
                                     value={shippingId}
                                     onChange={(e) =>
@@ -417,7 +434,7 @@ const ProductDetailContent = ({
                     {/* 선택한 상품 및 수량 */}
                     <div className="selected-products">
 
-                        {isOptionSelected && !isSoldOut && (
+                        {isOptionSelected && !isUnavailable && (
                             <div className="selected-product">
                                 <div className="selected-name">
                                     {[
@@ -462,12 +479,12 @@ const ProductDetailContent = ({
                         <div className="total-price">
                             <span>
                                 총 상품금액
-                                ({isOptionSelected && !isSoldOut
+                                ({isOptionSelected && !isUnavailable
                                     ? count : 0}개)
                             </span>
 
                             <strong>
-                                {isOptionSelected && !isSoldOut
+                                {isOptionSelected && !isUnavailable
                                     ? formatPrice(totalPrice)
                                     : '0원'}
                             </strong>
@@ -480,36 +497,51 @@ const ProductDetailContent = ({
                         variantId={selectedVariant.id}
                     />
 
-                    {/* 주문 버튼 */}
+                    {/* 주문 및 재입고 알림 버튼 */}
                     <div className="detail-actions">
 
-                        {/* 장바구니 담기 */}
-                        <CartAddButton
-                            productId={product.id}
-                            variantId={selectedVariant.id}
-                            sizeOptionId={sizeId || null}
-                            shippingOptionId={shippingId || null}
-                            quantity={count}
-                            disabled={!isOptionSelected || isSoldOut}
-                        />
+                        {isUnavailable ? (
 
-                        {/* 선물하기 */}
-                        <CheckoutButton
-                            items={checkoutItems}
-                            mode="gift"
-                            variant="outline"
-                            disabled={!isOptionSelected || isSoldOut}
-                        >
-                            선물하기
-                        </CheckoutButton>
+                            <RestockButton
+                                key={getCartId(checkoutItems[0])}
+                                option={checkoutItems[0]}
+                                disabled={!isOptionSelected}
+                                isScheduled={isScheduled}
+                            />
 
-                        {/* 구매하기 */}
-                        <CheckoutButton
-                            items={checkoutItems}
-                            disabled={!isOptionSelected || isSoldOut}
-                        >
-                            {isSoldOut ? '품절' : '구매하기'}
-                        </CheckoutButton>
+                        ) : (
+
+                            <>
+                                {/* 장바구니 담기 */}
+                                <CartAddButton
+                                    productId={product.id}
+                                    variantId={selectedVariant.id}
+                                    sizeOptionId={sizeId || null}
+                                    shippingOptionId={shippingId || null}
+                                    quantity={count}
+                                    disabled={!isOptionSelected}
+                                />
+
+                                {/* 선물하기 */}
+                                <CheckoutButton
+                                    items={checkoutItems}
+                                    mode="gift"
+                                    variant="outline"
+                                    disabled={!isOptionSelected}
+                                >
+                                    선물하기
+                                </CheckoutButton>
+
+                                {/* 구매하기 */}
+                                <CheckoutButton
+                                    items={checkoutItems}
+                                    disabled={!isOptionSelected}
+                                >
+                                    구매하기
+                                </CheckoutButton>
+                            </>
+
+                        )}
 
                     </div>
                 </div>

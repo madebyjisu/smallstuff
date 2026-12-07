@@ -5,7 +5,7 @@
     max-width: ds.$inner-width;
     margin: 0 auto;
 
-    padding-top: 33px;
+    @include ds.breadcrumb-spacing;
     padding-bottom: 135px;
 
     // 현재 페이지 경로
