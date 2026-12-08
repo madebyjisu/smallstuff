@@ -393,20 +393,17 @@
     .request-complete-summary {
         display: flex;
         flex-direction: column;
-        gap: 40px;
+        gap: 24px;
 
-        padding: 45px 89px;
-
-        min-height: 264px;
+        padding: 40px 48px;
 
         background-color: ds.$color-disabled-surface;
-
         border: 1px solid ds.$color-field-border;
 
         dl {
             display: flex;
             flex-direction: column;
-            gap: 24px;
+            gap: 16px;
 
             >div {
                 display: grid;
@@ -728,5 +725,73 @@
 
     .request-confirm {
         gap: 20px;
+    }
+}
+
+// ========================================
+// 교환 및 반품 접수 완료 스타일 보완
+// ========================================
+
+.request-page.request-complete {
+
+    // 페이지 및 섹션 제목
+    .request-section {
+        >h1 {
+            @include ds.text-style(category);
+        }
+
+        >h2 {
+            @include ds.text-style(detail-title);
+        }
+    }
+
+    // 접수 완료 정보
+    .request-complete-summary {
+
+        dl {
+            dt {
+                @include ds.text-style(body);
+                color: ds.$color-muted;
+            }
+
+            dd {
+                @include ds.text-style(body);
+                color: ds.$color-text;
+            }
+        }
+    }
+
+    // 주문번호 및 접수 상태
+    .request-complete-header {
+        h2 {
+            @include ds.text-style(detail-title-semibold);
+        }
+
+        strong {
+            @include ds.text-style(info);
+        }
+    }
+
+    // 진행 단계
+    .request-stage {
+        strong {
+            @include ds.text-style(detail-title-semibold);
+        }
+    }
+
+    // 모바일
+    @media (max-width: 767px) {
+
+        .request-complete-header {
+            h2 {
+                @include ds.text-style(info-semibold);
+            }
+        }
+
+        .request-stage {
+            strong {
+                @include ds.text-style(info-semibold);
+            }
+        }
     }
 }

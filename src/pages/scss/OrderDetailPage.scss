@@ -18,7 +18,7 @@
 
         margin-bottom: 33px;
 
-        font-size: 15px;
+        @include ds.text-style(body);
         color: ds.$color-muted;
 
         a {
@@ -61,7 +61,7 @@
         border: 1px solid ds.$color-field-border;
 
         p {
-            font-size: 17px;
+            @include ds.text-style(body);
             color: ds.$color-muted;
         }
     }
@@ -75,7 +75,7 @@
         >strong {
             flex-shrink: 0;
 
-            @include ds.text-style(category);
+            @include ds.text-style(info);
         }
     }
 
@@ -88,7 +88,7 @@
         min-width: 0;
 
         h2 {
-            @include ds.text-style(category-semibold);
+            @include ds.text-style(detail-title-semibold);
 
             overflow-wrap: anywhere;
         }
@@ -156,20 +156,29 @@
     .detail-order-product-info {
         display: flex;
         flex-direction: column;
-        gap: 18px;
+        gap: 12px;
 
         min-width: 0;
 
         padding-top: 28px;
 
+        a {
+            color: ds.$color-action;
+            text-decoration: none;
+
+            &:visited {
+                color: ds.$color-action;
+            }
+        }
+
         h3 {
-            @include ds.text-style(category);
+            @include ds.text-style(detail-title);
 
             overflow-wrap: anywhere;
         }
 
         p {
-            @include ds.text-style(detail-title);
+            @include ds.text-style(body);
 
             color: ds.$color-muted;
         }
@@ -177,8 +186,7 @@
         strong {
             margin-top: 9px;
 
-            font-size: 22px;
-            font-weight: 700;
+            @include ds.text-style(detail-title-semibold);
 
             color: ds.$color-action;
         }
@@ -211,7 +219,7 @@
         min-width: 0;
 
         >h2 {
-            @include ds.text-style(category);
+            @include ds.text-style(detail-title);
 
             color: ds.$color-action;
         }
@@ -247,7 +255,7 @@
         }
 
         dt {
-            @include ds.text-style(detail-title);
+            @include ds.text-style(body);
 
             color: ds.$color-muted;
         }
@@ -255,7 +263,7 @@
         dd {
             margin: 0;
 
-            @include ds.text-style(detail-title);
+            @include ds.text-style(body);
 
             overflow-wrap: anywhere;
         }
@@ -290,7 +298,7 @@
         }
 
         dt {
-            @include ds.text-style(detail-title);
+            @include ds.text-style(body);
 
             color: ds.$color-muted;
         }
@@ -298,7 +306,7 @@
         dd {
             margin: 0;
 
-            @include ds.text-style(detail-title-semibold);
+            @include ds.text-style(body-semibold);
         }
     }
 
@@ -310,14 +318,12 @@
             1px solid ds.$color-field-border;
 
         dt {
-            @include ds.text-style(detail-title-semibold);
-
+            @include ds.text-style(info-semibold);
             color: ds.$color-action;
         }
 
         dd {
-            @include ds.text-style(category-semibold);
-
+            @include ds.text-style(detail-title-semibold);
             color: ds.$color-action;
         }
     }
@@ -369,7 +375,7 @@
     // 태블릿
     @media (max-width: 1279px) {
 
-        .detail-order-content {
+        .order-detail-content {
             gap: 40px;
         }
 
@@ -458,7 +464,7 @@
             }
 
             strong {
-                font-size: 18px;
+                @include ds.text-style(info-semibold);
             }
         }
 

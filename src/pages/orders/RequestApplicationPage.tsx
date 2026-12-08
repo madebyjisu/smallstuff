@@ -1202,13 +1202,13 @@ const RequestForm = ({
           </p>
 
           <p>
-            {quantity}개 상품의
-            {title} 신청을 접수하시겠습니까?
+            {quantity}개 상품의 {title} 신청을 접수하시겠습니까?
           </p>
 
           <p className="request-notice">
             신청 접수 후에는 직접 수정하거나
             취소할 수 없습니다.
+            <br />
             실제 수거 및 환불은 진행되지 않습니다.
           </p>
 
