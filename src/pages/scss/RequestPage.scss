@@ -795,3 +795,24 @@
         }
     }
 }
+
+.request-page {
+    .request-page-navigation {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 12px;
+    }
+}
+
+// 모바일 페이지 경로 및 돌아가기 간격
+@media (max-width: 767px) {
+
+    .request-page {
+
+        .request-page-navigation {
+            gap: 4px;
+        }
+    }
+}

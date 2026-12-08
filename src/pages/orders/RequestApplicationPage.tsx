@@ -1,20 +1,8 @@
-import {
-  useState,
-  useEffect,
-  useRef,
-} from 'react';
+import { useState, useEffect, useRef, } from 'react';
 
-import type {
-  FormEvent,
-  ChangeEvent,
-} from 'react';
+import type { FormEvent, ChangeEvent, } from 'react';
 
-import {
-  Link,
-  useParams,
-  useSearchParams,
-  useNavigate,
-} from 'react-router-dom';
+import { Link, useParams, useSearchParams, useNavigate, } from 'react-router-dom';
 
 import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
@@ -28,42 +16,23 @@ import {
   useOrderHistoryStore,
 } from '../../store/orderHistoryStore';
 
-import {
-  createRequest,
-  getRequestId,
-  useRequestStore,
-} from '../../store/requestStore';
+import { createRequest, getRequestId, useRequestStore, } from '../../store/requestStore';
 
 import { getGiftAddress } from '../../store/giftService';
 
-import {
-  getCartDetails,
-  formatCartPrice,
-} from '../../utils/cartUtils';
+import { getCartDetails, formatCartPrice, } from '../../utils/cartUtils';
 
-import {
-  paths,
-  orderPath,
-  requestCompletePath,
-} from '../../router/paths';
+import { paths, orderPath, requestCompletePath, } from '../../router/paths';
 
-import {
-  calculateRefundAmount,
-} from '../../utils/refundUtils';
+import { calculateRefundAmount, } from '../../utils/refundUtils';
 
-import type {
-  OrderRecord,
-  OrderItem,
-} from '../../types/order';
+import { BackLink } from '../../components/BackLink';
 
-import type {
-  Product,
-} from '../../types/product';
+import type { OrderRecord, OrderItem, } from '../../types/order';
 
-import type {
-  RequestType,
-  PickupInfo,
-} from '../../types/request';
+import type { Product, } from '../../types/product';
+
+import type { RequestType, PickupInfo, } from '../../types/request';
 
 import productData from '../../data/products.json';
 
@@ -687,26 +656,36 @@ const RequestForm = ({
   return (
     <div className="request-page inner">
 
-      {/* 페이지 경로 */}
-      <nav className="request-breadcrumb">
+      {/* 페이지 상단 경로 및 돌아가기 */}
+      <div className="request-page-navigation">
 
-        <Link to={paths.home}>Home</Link>
+        <nav className="request-breadcrumb">
 
-        <span>/</span>
+          <Link to={paths.home}>Home</Link>
 
-        <Link to={paths.my}>My page</Link>
+          <span>/</span>
 
-        <span>/</span>
+          <Link to={paths.my}>My page</Link>
 
-        <Link to={orderPath(order.id)}>
-          Order
-        </Link>
+          <span>/</span>
 
-        <span>/</span>
+          <Link to={orderPath(order.id)}>
+            Order
+          </Link>
 
-        <span>{title} 신청</span>
+          <span>/</span>
 
-      </nav>
+          <span>{title} 신청</span>
+
+        </nav>
+
+        <BackLink
+          to={orderPath(order.id)}
+          label="주문 상세로 돌아가기"
+          disabled={saving || photoLoading}
+        />
+
+      </div>
 
       <form
         className="request-form"

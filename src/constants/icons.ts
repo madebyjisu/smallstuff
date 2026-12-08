@@ -1,5 +1,6 @@
 // 공통 아이콘 및 로고 경로 관리
 export const ICONS = {
+    address: '/images/icons/address.svg',
     cart: '/images/icons/cart.svg',
     check: '/images/icons/check.svg',
     chevronDown: '/images/icons/chevron-down.svg',
@@ -9,12 +10,14 @@ export const ICONS = {
     closeCircle: '/images/icons/close-circle.svg',
     delete: '/images/icons/delete.svg',
     edit: '/images/icons/edit.svg',
+    exchange: '/images/icons/exchange.svg',
     heart: '/images/icons/heart.svg',
     heartFilled: '/images/icons/heart-filled.svg',
     logo: '/images/icons/logo.svg',
     menu: '/images/icons/menu.svg',
     minus: '/images/icons/minus.svg',
     naverPay: '/images/icons/naver-pay.svg',
+    order: '/images/icons/order.svg',
     plus: '/images/icons/plus.svg',
     search: '/images/icons/search.svg',
     user: '/images/icons/user.svg',

@@ -396,14 +396,6 @@
 // 배송지 목록 팝업
 // ========================================
 
-.modal:has(.saved-addresses) {
-    padding: 32px;
-
-    .modal-header {
-        margin-bottom: 24px;
-    }
-}
-
 .saved-addresses {
     display: flex;
     flex-direction: column;
@@ -487,7 +479,7 @@
         .checkout-inner {
             width: calc(100% - 48px);
 
-            padding-top: 56px;
+            padding-top: 20px;
             padding-bottom: 64px;
         }
 
@@ -706,19 +698,6 @@
         }
     }
 
-
-    // 배송지 목록 팝업
-    .modal:has(.saved-addresses) {
-        padding: 20px 16px;
-
-        .modal-header {
-            margin-bottom: 20px;
-
-            h2 {
-                @include ds.text-style(detail-title-semibold);
-            }
-        }
-    }
 
     .saved-addresses {
         gap: 16px;
@@ -949,6 +928,17 @@
 
         .checkout-point-expected {
             margin-left: 0;
+        }
+    }
+}
+
+// 모바일 결제 페이지 상단 여백 조정
+@media (max-width: 767px) {
+
+    .checkout-page {
+
+        .checkout-inner {
+            padding-top: 12px;
         }
     }
 }

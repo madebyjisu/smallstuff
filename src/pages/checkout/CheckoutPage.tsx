@@ -26,13 +26,15 @@ import { useBenefitStore } from '../../store/benefitStore';
 
 import { calculateBenefits, DEFAULT_BENEFITS, getMemberCoupons, } from '../../utils/benefitUtils';
 
+import { BackLink } from '../../components/BackLink';
+
 import type { CouponCode } from '../../types/benefit';
 
 import type { SavedAddress } from '../../types/checkout';
 
 import type { CheckoutDraft, BuyerInfo, ShippingInfo, PaymentMethod, } from '../../types/checkout';
 
-import { paths } from '../../router/paths';
+import { paths, productPath } from '../../router/paths';
 
 import '../scss/CheckoutPage.scss';
 import '../scss/OrderFlow.scss';
@@ -158,6 +160,25 @@ const CheckoutContent = ({
     const [isPaying, setIsPaying] = useState(false);
     const [paymentError, setPaymentError] = useState('');
     const paymentLock = useRef(false);
+
+    // 구매 방식에 따른 이전 페이지
+    const fromCart = draft.items.some(
+        (item) => Boolean(item.cartId)
+    );
+
+    const firstItem = draft.items[0];
+
+    const backPath = fromCart
+        ? paths.cart
+        : firstItem
+            ? `${productPath(firstItem.productId)}?variant=${encodeURIComponent(firstItem.variantId)}`
+            : paths.shop;
+
+    const backLabel = fromCart
+        ? '장바구니로 돌아가기'
+        : firstItem
+            ? '상품 상세로 돌아가기'
+            : '상품 목록으로 돌아가기';
 
     // ========================================
     // 회원별 쿠폰 및 적립금
@@ -957,6 +978,12 @@ const CheckoutContent = ({
         <div className="checkout-page">
 
             <div className="checkout-inner inner">
+
+                <BackLink
+                    to={backPath}
+                    label={backLabel}
+                    disabled={isPaying}
+                />
 
                 {/* 페이지 제목 */}
                 <h1 className="checkout-title">

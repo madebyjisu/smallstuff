@@ -1,0 +1,64 @@
+@use '../../styles' as ds;
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+
+    gap: 6px;
+
+    width: fit-content;
+    min-height: 25px;
+
+    @include ds.text-style(caption);
+
+    color: ds.$color-muted;
+    text-decoration: none;
+
+    cursor: pointer;
+
+    transition: color 0.2s ease;
+
+    img {
+        display: block;
+
+        width: 14px;
+        height: 14px;
+
+        object-fit: contain;
+
+        opacity: 0.65;
+
+        transition: opacity 0.2s ease;
+    }
+
+    &:not(.is-disabled):hover {
+        color: ds.$color-action;
+
+        img {
+            opacity: 1;
+        }
+    }
+
+    &:focus-visible {
+        outline: 2px solid ds.$color-action;
+        outline-offset: 4px;
+    }
+
+    &.is-disabled {
+        color: ds.$color-original-price;
+        cursor: default;
+
+        img {
+            opacity: 0.4;
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .back-link,
+    .back-link img {
+        transition: none;
+    }
+}

@@ -1,14 +1,5 @@
 @use '../../styles' as ds;
 
-// 결제 확인 팝업에만 적용
-.modal:has(.payment-confirm) {
-    padding: 32px;
-
-    .modal-header {
-        margin-bottom: 24px;
-    }
-}
-
 .payment-confirm {
     display: flex;
     flex-direction: column;
@@ -253,18 +244,6 @@
 
 @media (max-width: 767px) {
 
-    // 결제 확인 팝업
-    .modal:has(.payment-confirm) {
-        padding: 24px 16px;
-
-        .modal-header {
-            margin-bottom: 20px;
-
-            h2 {
-                @include ds.text-style(detail-title-semibold);
-            }
-        }
-    }
 
     .payment-confirm {
         gap: 20px;
