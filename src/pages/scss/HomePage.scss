@@ -231,8 +231,7 @@
         // 룩북
         .home-lookbook {
             grid-template-columns:
-                minmax(0, 2fr)
-                minmax(0, 1fr);
+                minmax(0, 2fr) minmax(0, 1fr);
 
             gap: 28px;
 
@@ -271,7 +270,25 @@
         .home-visual {
             height: clamp(420px, 125vw, 600px);
 
-            background-position: center;
+            background-position: 76% center;
+
+            // 하단 가독성을 위한 그라데이션
+            &::before {
+                content: '';
+                position: absolute;
+                inset: 0;
+
+                background: linear-gradient(to top,
+                        rgba(0, 0, 0, 0.55) 0%,
+                        rgba(0, 0, 0, 0.35) 25%,
+                        rgba(0, 0, 0, 0) 65%);
+
+                pointer-events: none;
+            }
+
+            .inner {
+                z-index: 1;
+            }
 
             .visual-content {
                 top: auto;
@@ -280,23 +297,24 @@
                 right: 0;
 
                 transform: none;
-
                 max-width: none;
 
                 align-items: flex-start;
-
                 gap: 20px;
 
                 h1 {
-                    max-width: 260px;
+                    @include ds.text-style(category);
 
-                    font-size: 24px;
+                    max-width: 260px;
                     line-height: 1.4;
+
+                    color: ds.$color-surface;
+                    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.2);
                 }
 
-                > .button {
-                    width: 100% !important;
-                    max-width: 280px;
+                >.button {
+                    width: 220px !important;
+                    max-width: 100%;
                 }
             }
         }
@@ -349,7 +367,7 @@
             .lookbook-content {
                 gap: 20px;
 
-                > .button {
+                >.button {
                     width: 100% !important;
                 }
             }
