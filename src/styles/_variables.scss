@@ -16,26 +16,48 @@ $color-error-accent: #ff4848;
 
 // Font size, line height, weight. These styles all use zero tracking.
 $text-styles: (
-  payment-title: (28px, 29px, 400),
-  category: (24px, 28.8px, 400),
-  category-semibold: (24px, 28.8px, 600),
-  detail-title: (18px, 27px, 400),
-  detail-title-semibold: (18px, 28.8px, 600),
-  info: (16px, 23px, 400),
-  info-semibold: (16px, 23px, 600),
-  body: (14px, 21px, 400),
-  body-semibold: (14px, 21px, 600),
-  product-name: (14px, 19.6px, 400),
-  price: (14px, 18.2px, 400),
-  control: (14px, 20px, 400),
-  caption: (12px, 18px, 400),
-  original-price: (11px, 15.4px, 400),
+  payment-title: (29px, 36px, 400),
+
+  category: (25px, 32px, 500),
+  category-semibold: (25px, 32px, 600),
+
+  detail-title: (19px, 28px, 400),
+  detail-title-semibold: (19px, 28px, 600),
+
+  info: (18px, 26px, 400),
+  info-semibold: (18px, 26px, 600),
+
+  body: (16px, 24px, 400),
+  body-semibold: (16px, 24px, 600),
+
+  product-name: (16px, 22px, 400),
+  price: (16px, 22px, 400),
+  control: (16px, 24px, 400),
+
+  caption: (14px, 20px, 400),
+  original-price: (13px, 18px, 400),
 );
 
 $spacing: (
-  4: 4px, 6: 6px, 8: 8px, 10: 10px, 12: 12px, 13: 13px, 14: 14px,
-  16: 16px, 17: 17px, 20: 20px, 21: 21px, 24: 24px, 32: 32px,
-  34: 34px, 40: 40px, 46: 46px, 48: 48px, 60: 60px, 80: 80px,
+  4: 4px,
+  6: 6px,
+  8: 8px,
+  10: 10px,
+  12: 12px,
+  13: 13px,
+  14: 14px,
+  16: 16px,
+  17: 17px,
+  20: 20px,
+  21: 21px,
+  24: 24px,
+  32: 32px,
+  34: 34px,
+  40: 40px,
+  46: 46px,
+  48: 48px,
+  60: 60px,
+  80: 80px,
 );
 
 $desktop-width: 1920px;

@@ -23,7 +23,7 @@ export const HomePage = () => {
         },
         {
             id: 'home',
-            name: 'Home',
+            name: 'Living',
             image: '/images/home/category-home.png',
         },
         {

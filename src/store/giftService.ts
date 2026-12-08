@@ -348,3 +348,81 @@ export const subscribeReceivedGifts = (
     };
 
 };
+
+// 보내는 회원의 선물 배송지 실시간 조회
+export const subscribeGiftAddress = (
+    uid: string,
+    orderId: string,
+    onChange: (address: ShippingInfo | null) => void,
+    onError: () => void,
+    prepareSummary = false
+) => {
+
+    if (
+        auth.currentUser?.uid !== uid ||
+        !orderId ||
+        orderId.includes('/')
+    ) {
+        onError();
+
+        return () => { };
+    }
+
+    // 이전 선물 주문의 공개 정보 보완
+    if (prepareSummary) {
+        void ensureGiftSummary(uid, orderId)
+            .catch(console.error);
+    }
+
+    const addressRef = doc(
+        db,
+        'users',
+        uid,
+        'orders',
+        orderId,
+        'giftDelivery',
+        'address'
+    );
+
+    return onSnapshot(
+
+        addressRef,
+
+        { includeMetadataChanges: true },
+
+        (snapshot) => {
+
+            if (auth.currentUser?.uid !== uid) return;
+
+            // 서버에서 확인하기 전에는 상태 확정하지 않음
+            if (snapshot.metadata.fromCache) return;
+
+            if (!snapshot.exists()) {
+                onChange(null);
+                return;
+            }
+
+            const data = snapshot.data();
+
+            onChange({
+                recipient: data.recipient,
+                phone: data.phone,
+                postcode: data.postcode,
+                address: data.address,
+                detailAddress: data.detailAddress,
+                memo: data.memo,
+            });
+
+        },
+
+        (err) => {
+            console.error(err);
+
+            if (auth.currentUser?.uid === uid) {
+                onError();
+            }
+        }
+
+    );
+
+};

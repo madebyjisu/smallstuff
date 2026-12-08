@@ -579,3 +579,19 @@
         }
     }
 }
+
+.order-history {
+    .history-card-header {
+        .history-order-badges {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+
+            margin-left: auto;
+
+            .history-order-type+.history-order-type {
+                margin-left: 12px;
+            }
+        }
+    }
+}

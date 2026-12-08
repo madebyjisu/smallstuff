@@ -16,7 +16,7 @@
     .mypage-profile {
         background-color: ds.$color-surface;
 
-        > .member-info {
+        >.member-info {
             border-bottom: 1px solid ds.$color-field-border;
         }
     }
@@ -188,7 +188,7 @@
     .order-status {
         display: grid;
         grid-template-columns:
-            repeat(4, minmax(0, 1fr));
+            repeat(5, minmax(0, 1fr));
 
         padding: 16px 0;
 
@@ -308,7 +308,7 @@
 
             gap: 12px;
 
-            > .button {
+            >.button {
                 width: 100% !important;
             }
         }
@@ -367,7 +367,7 @@
         .pet-actions {
             gap: 8px;
 
-            > .button {
+            >.button {
                 flex: 1;
                 min-width: 0;
 

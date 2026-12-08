@@ -50,7 +50,7 @@ body {
   background-color: tokens.$color-disabled-surface;
   border-color: tokens.$color-field-border;
   color: tokens.$color-original-price;
-  cursor: not-allowed;
+  cursor: default;
 }
 
 .field {
@@ -76,7 +76,7 @@ body {
   &:disabled {
     background-color: tokens.$color-disabled-surface;
     color: tokens.$color-original-price;
-    cursor: not-allowed;
+    cursor: default;
   }
 }
 
@@ -93,13 +93,178 @@ body {
   padding-inline: tokens.$reason-dropdown-padding;
 }
 
+// ========================================
 // 공통 드롭다운
-.select-field {
-  height: tokens.$control-height;
-  cursor: pointer;
+// ========================================
 
-  &:disabled {
-    cursor: not-allowed;
+.select-wrap {
+  position: relative;
+
+  min-width: 0;
+  max-width: 100%;
+
+  // 드롭다운 입력창
+  .select-field {
+    appearance: none;
+
+    display: block;
+    width: 100%;
+    height: tokens.$control-height;
+
+    padding-right: 44px;
+
+    cursor: pointer;
+
+    &:disabled {
+      cursor: default;
+    }
+  }
+
+  // 드롭다운 화살표
+  .select-arrow {
+    position: absolute;
+
+    top: 50%;
+    right: 16px;
+
+    width: 16px;
+    height: 16px;
+
+    object-fit: contain;
+
+    pointer-events: none;
+
+    transform:
+      translateY(-50%) rotate(0deg);
+
+    transition:
+      transform 0.25s ease;
+  }
+
+  // 드롭다운이 열렸을 때
+  .select-field:open+.select-arrow {
+    transform:
+      translateY(-50%) rotate(180deg);
+  }
+
+  // 비활성화 상태
+  .select-field:disabled+.select-arrow {
+    opacity: 0.4;
+  }
+}
+
+// 모션 최소화 설정 대응
+@media (prefers-reduced-motion: reduce) {
+
+  .select-wrap .select-arrow {
+    transition: none;
+  }
+}
+
+// ========================================
+// 드롭다운 옵션 목록 커스텀 스타일
+// ========================================
+
+@supports (appearance: base-select) {
+
+  .select-wrap .select-field,
+  .select-wrap .select-field::picker(select) {
+    appearance: base-select;
+  }
+
+  .select-wrap .select-field {
+
+    display: flex;
+    align-items: center;
+
+    // 브라우저 기본 화살표 제거
+    &::picker-icon {
+      display: none;
+    }
+
+    // 드롭다운 옵션 목록
+    &::picker(select) {
+      box-sizing: border-box;
+
+      margin-top: 4px;
+      padding: 0;
+
+      max-height: 264px;
+      overflow-y: auto;
+
+      border: 1px solid tokens.$color-field-border;
+      border-radius: tokens.$control-radius;
+
+      background-color: tokens.$color-surface;
+      color: tokens.$color-text;
+    }
+
+    // 개별 옵션
+    option {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+
+      min-height: tokens.$control-height;
+
+      padding: 10px 16px;
+      gap: 12px;
+
+      @include mixins.text-style(info);
+
+      background-color: tokens.$color-surface;
+      color: tokens.$color-text;
+
+      cursor: pointer;
+
+      transition: background-color 0.2s ease;
+
+      // 선택된 옵션
+      &:checked {
+        background-color:
+          tokens.$color-image-footer;
+      }
+
+      // 호버 효과
+      &:hover:not(:disabled) {
+        background-color:
+          tokens.$color-disabled-surface;
+      }
+
+      // 키보드 탐색
+      &:focus-visible {
+        background-color:
+          tokens.$color-disabled-surface;
+
+        outline: 1px solid tokens.$color-muted;
+        outline-offset: -1px;
+      }
+
+      // 품절 및 비활성화 옵션
+      &:disabled {
+        color: tokens.$color-original-price;
+
+        cursor: default;
+      }
+
+      // 선택된 옵션 체크 표시
+      &::checkmark {
+        content: '';
+
+        order: 1;
+        flex-shrink: 0;
+
+        width: 16px;
+        height: 16px;
+
+        background-image:
+          url('/images/icons/check.svg');
+
+        background-repeat: no-repeat;
+        background-position: center;
+        background-size: contain;
+      }
+    }
   }
 }
 
@@ -125,12 +290,81 @@ body {
     cursor: pointer;
 
     &:disabled {
-      cursor: not-allowed;
+      cursor: default;
     }
 
     &:focus-visible {
       outline: 2px solid tokens.$color-action;
       outline-offset: 2px;
+    }
+  }
+
+  // 체크박스 아이콘 영역
+  .checkbox-control {
+    position: relative;
+    display: inline-flex;
+
+    flex-shrink: 0;
+  }
+
+  // 사각형 체크박스
+  &--square {
+
+    .checkbox {
+      appearance: none;
+
+      border: 1px solid tokens.$color-field-border;
+      border-radius: tokens.$control-radius;
+
+      background-color: tokens.$color-surface;
+
+      &:disabled {
+        background-color:
+          tokens.$color-disabled-surface;
+      }
+    }
+
+    // 체크 아이콘
+    .checkbox-mark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+
+      width: 18px;
+      height: 18px;
+
+      object-fit: contain;
+      pointer-events: none;
+
+      opacity: 0;
+
+      transform:
+        translate(-50%, -50%) scale(0.85);
+
+      transition:
+        opacity 0.1s ease,
+        transform 0.1s ease;
+    }
+
+    // 호버 시 체크 아이콘 미리 표시
+    .checkbox:hover:not(:disabled)+.checkbox-mark {
+      opacity: 0.7;
+
+      transform:
+        translate(-50%, -50%) scale(1);
+    }
+
+    // 선택된 상태
+    .checkbox:checked+.checkbox-mark {
+      opacity: 1;
+
+      transform:
+        translate(-50%, -50%) scale(1);
+    }
+
+    // 비활성화 상태
+    .checkbox:checked:disabled+.checkbox-mark {
+      opacity: 0.2;
     }
   }
 
@@ -182,7 +416,7 @@ body {
   }
 
   &:has(.checkbox:disabled) {
-    cursor: not-allowed;
+    cursor: default;
     color: tokens.$color-original-price;
   }
 }
@@ -230,7 +464,7 @@ body {
     // 비활성화 상태
     &:disabled {
       background-color: tokens.$color-disabled-surface;
-      cursor: not-allowed;
+      cursor: default;
     }
 
     &:disabled::after {
@@ -239,7 +473,7 @@ body {
   }
 
   &:has(.radio:disabled) {
-    cursor: not-allowed;
+    cursor: default;
     color: tokens.$color-original-price;
   }
 }
@@ -302,5 +536,15 @@ body {
     width: 18px;
     height: 18px;
     flex-shrink: 0;
+  }
+}
+
+// 원형 체크박스 및 라디오 버튼 테두리 개선
+.checkbox-wrap--circle .checkbox,
+.radio-wrap .radio {
+  border-color: tokens.$color-muted;
+
+  &:disabled {
+    border-color: tokens.$color-original-price;
   }
 }

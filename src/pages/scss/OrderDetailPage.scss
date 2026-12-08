@@ -34,7 +34,7 @@
     .order-detail-title {
         margin-bottom: 28px;
 
-        @include ds.text-style(category);
+        @include ds.text-style(detail-title);
         color: ds.$color-action;
     }
 

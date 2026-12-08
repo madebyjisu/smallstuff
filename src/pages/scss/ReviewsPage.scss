@@ -14,7 +14,7 @@
 
         min-width: 0;
 
-        > h1 {
+        >h1 {
             @include ds.text-style(category);
         }
     }
@@ -276,7 +276,7 @@
         @include ds.text-style(info-semibold);
     }
 
-    > span {
+    >span {
         @include ds.text-style(body);
         color: ds.$color-muted;
     }
@@ -352,7 +352,7 @@
         }
     }
 
-    > span {
+    >span {
         @include ds.text-style(caption);
 
         color: ds.$color-muted;
@@ -456,7 +456,7 @@
         align-items: center;
         gap: 12px;
 
-        > span {
+        >span {
             @include ds.text-style(info-semibold);
         }
 
@@ -545,14 +545,14 @@
         justify-content: space-between;
         gap: 16px;
 
-        > div {
+        >div {
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
 
         p,
-        > span {
+        >span {
             @include ds.text-style(body);
 
             color: ds.$color-muted;
@@ -635,5 +635,53 @@
         button {
             font-size: 30px;
         }
+    }
+}
+
+// ========================================
+// 상품 상세 구매평 유형 선택
+// ========================================
+
+.product-reviews {
+
+    .product-review-tabs {
+        display: grid;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        border-bottom:
+            1px solid ds.$color-field-border;
+
+        button {
+            min-height: ds.$control-height;
+
+            padding: 12px 8px;
+
+            border: none;
+            border-bottom: 2px solid transparent;
+
+            background: transparent;
+            color: ds.$color-muted;
+
+            @include ds.text-style(body);
+
+            cursor: pointer;
+
+            &.active {
+                border-bottom-color:
+                    ds.$color-action;
+
+                color: ds.$color-action;
+
+                @include ds.text-style(body-semibold);
+            }
+        }
+    }
+
+    // 예시 구매평 안내
+    .sample-review-notice {
+        @include ds.text-style(caption);
+
+        color: ds.$color-muted;
     }
 }

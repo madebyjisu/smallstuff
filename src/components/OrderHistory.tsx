@@ -1,5 +1,9 @@
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 
+import { useEffect, useState } from 'react';
+
+import { subscribeGiftAddress, } from '../store/giftService';
+
 import { Button } from './Button';
 
 import { ReceivedGiftHistory } from './ReceivedGiftHistory';
@@ -21,6 +25,13 @@ import type { OrderRecord } from '../types/order';
 import type { RequestRecord } from '../types/request';
 
 import './scss/OrderHistory.scss';
+
+type GiftAddressStatus = 'loading' | 'pending' | 'registered' | 'error';
+
+// 수령인이 직접 배송지를 등록하는 선물 주문
+const needsGiftAddress = (order: OrderRecord) =>
+    order.mode === 'gift' &&
+    order.gift?.deliveryMethod === 'recipient';
 
 interface OrderHistoryProps {
     recentOnly?: boolean;
@@ -136,33 +147,6 @@ export const OrderHistory = ({
             order.createdAt.toDate() >= recentDate
     );
 
-    // 주문 상태별 개수
-    const orderStatus = [
-
-        {
-            label: '입금대기',
-            count: 0,
-        },
-
-        {
-            label: '배송준비',
-            count: recentOrders.filter(
-                (order) => order.status === 'paid'
-            ).length,
-        },
-
-        {
-            label: '배송중',
-            count: 0,
-        },
-
-        {
-            label: '배송완료',
-            count: 0,
-        },
-
-    ];
-
     // 메인에서는 최근 주문 3건
     // 전체 주문 페이지에서는 모든 주문 출력
     // 보낸 선물 또는 전체 주문
@@ -185,6 +169,102 @@ export const OrderHistory = ({
         ).slice(0, 3)
 
         : filteredOrders;
+
+    // 최근 주문 집계와 화면에 표시되는 주문 카드가 같은 구독을 사용
+    const giftOrdersToWatch = !isCurrentUser || loading || error || tab === 'received'
+        ? []
+        : recentOnly && tab === 'all'
+            ? recentOrders
+            : visibleOrders;
+
+    // 주문 ID 집합이 변경된 경우에만 구독을 다시 시작
+    const giftScope = JSON.stringify({
+        uid: isCurrentUser && !loading && !error ? uid : null,
+        ids: [...new Set(giftOrdersToWatch
+            .filter(needsGiftAddress)
+            .map((order) => order.id))].sort(),
+    });
+
+    const [giftSnapshot, setGiftSnapshot] = useState<{
+        scope: string;
+        statuses: Record<string, GiftAddressStatus>;
+    }>({ scope: '', statuses: {} });
+
+    useEffect(() => {
+        const scope = JSON.parse(giftScope) as {
+            uid: string | null;
+            ids: string[];
+        };
+
+        const ownerUid = scope.uid;
+        if (!ownerUid || scope.ids.length === 0) return;
+
+        let active = true;
+
+        const updateStatus = (id: string, status: GiftAddressStatus) => {
+            if (!active || auth.currentUser?.uid !== ownerUid) return;
+
+            setGiftSnapshot((previous) => ({
+                scope: giftScope,
+                statuses: {
+                    ...(previous.scope === giftScope ? previous.statuses : {}),
+                    [id]: status,
+                },
+            }));
+        };
+
+        const unsubscribers = scope.ids.map((id) =>
+            subscribeGiftAddress(
+                ownerUid,
+                id,
+                (address) => updateStatus(id, address ? 'registered' : 'pending'),
+                () => updateStatus(id, 'error')
+            )
+        );
+
+        return () => {
+            active = false;
+            unsubscribers.forEach((unsubscribe) => unsubscribe());
+        };
+    }, [giftScope]);
+
+    const getGiftAddressStatus = (order: OrderRecord): GiftAddressStatus =>
+        giftSnapshot.scope === giftScope
+            ? giftSnapshot.statuses[order.id] ?? 'loading'
+            : 'loading';
+
+    // 결제 완료 주문만 배송 상태 집계에 포함
+    const paidRecentOrders = recentOrders.filter((order) => order.status === 'paid');
+    const waitingGiftOrders = paidRecentOrders.filter(needsGiftAddress);
+
+    // 확인 중이거나 조회 실패한 상태를 배송준비/대기로 잘못 표시하지 않음
+    const giftCountsReady = waitingGiftOrders.every((order) => {
+        const status = getGiftAddressStatus(order);
+        return status === 'pending' || status === 'registered';
+    });
+
+    const orderStatus = [
+        { label: '입금대기', count: 0 },
+        {
+            label: '배송지 대기',
+            count: giftCountsReady
+                ? waitingGiftOrders.filter((order) =>
+                    getGiftAddressStatus(order) === 'pending'
+                ).length
+                : '-',
+        },
+        {
+            label: '배송준비',
+            count: giftCountsReady
+                ? paidRecentOrders.filter((order) =>
+                    !needsGiftAddress(order) ||
+                    getGiftAddressStatus(order) === 'registered'
+                ).length
+                : '-',
+        },
+        { label: '배송중', count: 0 },
+        { label: '배송완료', count: 0 },
+    ];
 
     return (
         <section className="mypage-orders order-history">
@@ -310,8 +390,9 @@ export const OrderHistory = ({
                     {visibleOrders.map((order) => (
 
                         <OrderHistoryCard
-                            key={order.id}
+                            key={`${order.uid}-${order.id}`}
                             order={order}
+                            giftAddressStatus={getGiftAddressStatus(order)}
                         />
 
                     ))}
@@ -365,16 +446,31 @@ export const OrderHistory = ({
 // 개별 주문 카드 타입
 interface OrderHistoryCardProps {
     order: OrderRecord;
+    giftAddressStatus: GiftAddressStatus;
 }
 
 // 개별 주문내역 카드
 const OrderHistoryCard = ({
     order,
+    giftAddressStatus,
 }: OrderHistoryCardProps) => {
 
     const navigate = useNavigate();
 
     const isGift = order.mode === 'gift';
+
+    const giftStatusLabel =
+        order.gift?.deliveryMethod === 'direct'
+            ? '배송지 직접 입력'
+            : !needsGiftAddress(order)
+                ? '배송지 확인 필요'
+                : giftAddressStatus === 'registered'
+                ? '배송지 등록 완료'
+                : giftAddressStatus === 'pending'
+                    ? '배송지 등록 대기'
+                    : giftAddressStatus === 'error'
+                        ? '배송지 확인 필요'
+                        : '배송지 확인 중';
 
     // 교환 및 반품 신청 내역
     const requestState = useRequestStore();
@@ -467,9 +563,20 @@ const OrderHistoryCard = ({
 
                 {/* 선물 주문인 경우에만 표시 */}
                 {isGift && (
-                    <span className="history-order-type">
-                        보낸 선물
-                    </span>
+                    <div className="history-order-badges">
+
+                        <span
+                            className="history-order-type"
+                            role="status"
+                        >
+                            {giftStatusLabel}
+                        </span>
+
+                        <span className="history-order-type">
+                            보낸 선물
+                        </span>
+
+                    </div>
                 )}
 
             </div>

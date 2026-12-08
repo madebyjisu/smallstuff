@@ -1,10 +1,6 @@
 import { useEffect, useState } from 'react';
 
-import {
-    Link,
-    useNavigate,
-    useParams,
-} from 'react-router-dom';
+import { Link, useNavigate, useParams, } from 'react-router-dom';
 
 import { Button } from '../../components/Button';
 
@@ -12,7 +8,7 @@ import { auth } from '../../firebase/config';
 
 import { useOrderHistoryStore } from '../../store/orderHistoryStore';
 
-import { getGiftAddress } from '../../store/giftService';
+import { subscribeGiftAddress } from '../../store/giftService';
 
 import { formatCartPrice } from '../../utils/cartUtils';
 
@@ -218,52 +214,41 @@ const OrderDetailContent = ({
         useState('');
 
     // 선물 배송지 정보 불러오기
+    // 선물 배송지 정보 실시간 조회
     useEffect(() => {
+
+        setGiftAddress(null);
+        setGiftError('');
+        setGiftLoading(recipientEnters);
 
         if (!recipientEnters) return;
 
-        let active = true;
+        return subscribeGiftAddress(
 
-        const loadGiftAddress = async () => {
+            order.uid,
+            order.id,
 
-            try {
+            (address) => {
 
-                const result = await getGiftAddress(
-                    order.id
+                setGiftAddress(address);
+                setGiftLoading(false);
+                setGiftError('');
+
+            },
+
+            () => {
+
+                setGiftLoading(false);
+
+                setGiftError(
+                    '선물 배송지를 확인하지 못했습니다.'
                 );
 
-                if (
-                    active &&
-                    auth.currentUser?.uid === order.uid
-                ) {
-                    setGiftAddress(result);
-                }
+            },
 
-            } catch (err) {
+            true
 
-                console.error(err);
-
-                if (active) {
-                    setGiftError(
-                        '선물 배송지를 확인하지 못했습니다.'
-                    );
-                }
-
-            } finally {
-
-                if (active) {
-                    setGiftLoading(false);
-                }
-
-            }
-
-        };
-
-        void loadGiftAddress();
-
-        return () => {
-            active = false;
-        };
+        );
 
     }, [
         order.id,
@@ -285,8 +270,10 @@ const OrderDetailContent = ({
         ? '배송지 확인 중'
         : giftError
             ? '배송지 확인 필요'
-            : waitingForAddress
-                ? '배송지 입력 대기'
+            : recipientEnters
+                ? giftAddress
+                    ? '배송지 등록 완료'
+                    : '배송지 등록 대기'
                 : order.status === 'paid'
                     ? '배송 준비 중'
                     : '주문 상태 확인 필요';

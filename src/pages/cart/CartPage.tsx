@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 
 import { Link, useNavigate, } from 'react-router-dom';
 
@@ -20,6 +20,7 @@ import type { CartItem } from '../../types/cart';
 import type { Product } from '../../types/product';
 
 import { CartOptionModal } from '../../components/CartOptionModal';
+import { DeleteConfirmModal } from '../../components/DeleteConfirmModal';
 import { getCartId } from '../../utils/cartUtils';
 import type { CartOption } from '../../types/cart';
 
@@ -82,6 +83,22 @@ const CartContent = () => {
 
     // 장바구니 변경 처리 상태
     const [isSaving, setIsSaving] = useState(false);
+
+    // 삭제할 상품 정보
+    const [deleteTarget, setDeleteTarget] =
+        useState<{
+            ids: string[];
+            type: 'single' | 'selected' | 'soldOut';
+        } | null>(null);
+
+    // 삭제 처리 상태
+    const [deleting, setDeleting] =
+        useState(false);
+
+    const [deleteError, setDeleteError] =
+        useState('');
+
+    const deleteLock = useRef(false);
 
     // 변경한 옵션 저장
     const handleSaveOption = async (
@@ -187,36 +204,108 @@ const CartContent = () => {
 
     };
 
+    // 삭제 확인 모달 열기
+    const openDeleteModal = (
+        ids: string[],
+        type: 'single' | 'selected' | 'soldOut'
+    ) => {
+
+        if (
+            ids.length === 0 ||
+            isSaving ||
+            deleting
+        ) return;
+
+        setDeleteError('');
+
+        setDeleteTarget({
+            ids,
+            type,
+        });
+
+    };
+
+
     // 선택 상품 삭제
     const handleRemoveSelected = () => {
 
-        if (
-            !window.confirm(
-                '선택한 상품을 삭제하시겠습니까?'
-            )
-        ) return;
-
-        void handleAction(() =>
-            removeSelected(
-                selectedItems.map((item) => item.id)
-            )
+        openDeleteModal(
+            selectedItems.map((item) => item.id),
+            'selected'
         );
 
     };
+
 
     // 품절 상품
     const soldOutItems = items.filter(
         (item) => getCartDetails(item)?.isSoldOut
     );
 
+
     // 품절 상품 삭제
     const handleRemoveSoldOut = () => {
 
-        void handleAction(() =>
-            removeSelected(
-                soldOutItems.map((item) => item.id)
-            )
+        openDeleteModal(
+            soldOutItems.map((item) => item.id),
+            'soldOut'
         );
+
+    };
+
+
+    // 삭제 확인 후 Firestore 상품 삭제
+    const handleConfirmDelete = async () => {
+
+        if (
+            !deleteTarget ||
+            deleteLock.current ||
+            isSaving
+        ) return;
+
+        deleteLock.current = true;
+
+        setDeleting(true);
+        setIsSaving(true);
+        setDeleteError('');
+
+        try {
+
+            if (deleteTarget.type === 'single') {
+
+                await removeCart(deleteTarget.ids[0]);
+
+            } else {
+
+                await removeSelected(deleteTarget.ids);
+
+            }
+
+            // 삭제된 상품의 선택 상태 정리
+            setUncheckedIds((prev) =>
+                prev.filter((id) =>
+                    !deleteTarget.ids.includes(id)
+                )
+            );
+
+            setDeleteTarget(null);
+
+        } catch (err) {
+
+            console.error(err);
+
+            setDeleteError(
+                '상품을 삭제하지 못했습니다. 다시 시도해 주세요.'
+            );
+
+        } finally {
+
+            setDeleting(false);
+            setIsSaving(false);
+
+            deleteLock.current = false;
+
+        }
 
     };
 
@@ -404,8 +493,9 @@ const CartContent = () => {
                                             )
                                         }
                                         onRemove={() =>
-                                            void handleAction(() =>
-                                                removeCart(item.id)
+                                            openDeleteModal(
+                                                [item.id],
+                                                'single'
                                             )
                                         }
                                         onEdit={() => setEditingId(item.id)}
@@ -508,6 +598,35 @@ const CartContent = () => {
 
             {/* 장바구니 하단 위시리스트 */}
             <CartWishlist />
+
+            {/* 장바구니 상품 삭제 확인 */}
+            <DeleteConfirmModal
+
+                open={deleteTarget !== null}
+
+                title="상품 삭제"
+
+                message={
+                    deleteTarget?.type === 'single'
+                        ? '해당 상품을 삭제하시겠습니까?'
+                        : deleteTarget?.type === 'soldOut'
+                            ? `${deleteTarget.ids.length}개의 품절 상품을 삭제하시겠습니까?`
+                            : `선택한 ${deleteTarget?.ids.length ?? 0}개의 상품을 삭제하시겠습니까?`
+                }
+
+                deleting={deleting}
+
+                error={deleteError}
+
+                onClose={() =>
+                    setDeleteTarget(null)
+                }
+
+                onConfirm={() =>
+                    void handleConfirmDelete()
+                }
+
+            />
 
             {/* 상품 옵션 변경 팝업 */}
             {editingItem && (

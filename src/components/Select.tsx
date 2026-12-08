@@ -1,4 +1,7 @@
-import type { ChangeEvent } from 'react'
+import type { ChangeEvent } from 'react';
+
+import { ICONS } from '../constants/icons';
+
 
 interface SelectOption {
     value: string;
@@ -19,6 +22,7 @@ interface SelectProps {
     onChange: (e: ChangeEvent<HTMLSelectElement>) => void;
 }
 
+
 export const Select = ({
     options,
     value,
@@ -30,37 +34,60 @@ export const Select = ({
     disabled = false,
     required = false,
     onChange,
-}:SelectProps) => {
-    // 드롭다운 종류에 따른 클래스명 설정
+}: SelectProps) => {
+
     const className = `
-    field
-    select-field
-    ${variant === 'measurement' ? 'field--measurement' : ''}
-    ${variant === 'reason' ? 'field--reason' : ''}`;
+        field
+        select-field
+        ${variant === 'measurement' ? 'field--measurement' : ''}
+        ${variant === 'reason' ? 'field--reason' : ''}
+    `;
 
     return (
-        <select
-        className={className}
-        id={id}
-        name={name}
-        value={value}
-        style={{width:width}}
-        disabled={disabled}
-        required={required}
-        onChange={onChange}>
-            <option value="" disabled>
-                {placeholder}
-            </option>
 
-            {/* 선택 항목 반복 출력 */}
-            {options.map((item)=>(
-                <option
-                key={item.value}
-                value={item.value}
-                disabled={item.disabled}>
-                    {item.label}
+        <div
+            className="select-wrap"
+            style={{ width }}
+        >
+
+            <select
+                className={className}
+                id={id}
+                name={name}
+                value={value}
+                disabled={disabled}
+                required={required}
+                onChange={onChange}
+            >
+
+                <option value="" disabled>
+                    {placeholder}
                 </option>
-            ))}
-        </select>
-    )
-}
+
+                {options.map((item) => (
+
+                    <option
+                        key={item.value}
+                        value={item.value}
+                        disabled={item.disabled}
+                    >
+                        {item.label}
+                    </option>
+
+                ))}
+
+            </select>
+
+            {/* 드롭다운 화살표 */}
+            <img
+                className="select-arrow"
+                src={ICONS.chevronDown}
+                alt=""
+                aria-hidden="true"
+            />
+
+        </div>
+
+    );
+
+};

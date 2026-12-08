@@ -1,13 +1,5 @@
 @use '../../styles' as ds;
 
-// 옵션 변경 팝업에만 여백 적용
-.modal:has(.cart-option-editor) {
-    padding: 24px;
-
-    .modal-header {
-        margin-bottom: 24px;
-    }
-}
 
 .cart-option-editor {
     display: flex;

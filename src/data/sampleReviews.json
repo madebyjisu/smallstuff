@@ -1,0 +1,317 @@
+[
+  {
+    "id": "example-striped-t-shirt-1",
+    "productId": "striped-t-shirt",
+    "optionLabel": "Navy / 2(M)",
+    "rating": 5,
+    "content": "가슴둘레 33cm인 3kg 반려견을 기준으로 M 사이즈를 골랐어요. 가슴 부분에 여유가 있고 산책할 때도 부담 없이 입히기 좋았어요."
+  },
+  {
+    "id": "example-striped-t-shirt-2",
+    "productId": "striped-t-shirt",
+    "optionLabel": "Peach pink / 1(SM)",
+    "rating": 4,
+    "content": "2kg 소형견에게 입혀 본 상황이에요. 색 조합은 마음에 들지만 등이 긴 체형이라면 등길이를 먼저 확인하는 게 좋겠어요."
+  },
+  {
+    "id": "example-striped-t-shirt-3",
+    "productId": "striped-t-shirt",
+    "optionLabel": "Gray / 3(L)",
+    "rating": 5,
+    "content": "가슴둘레가 넓은 편이라 평소보다 한 사이즈 큰 옵션을 선택했어요. 치수표를 비교하고 선택하니 원하는 여유감에 가까웠어요."
+  },
+  {
+    "id": "example-fleece-all-in-one-1",
+    "productId": "fleece-all-in-one",
+    "optionLabel": "White / 2(M)",
+    "rating": 5,
+    "content": "가슴둘레 37cm, 등길이 26cm인 반려견을 기준으로 선택했어요. 겨울 실내복으로 활용하기 좋은 포근한 느낌이에요."
+  },
+  {
+    "id": "example-fleece-all-in-one-2",
+    "productId": "fleece-all-in-one",
+    "optionLabel": "Brown / 3(L)",
+    "rating": 4,
+    "content": "다리가 짧은 체형이라 올인원은 길이도 중요하네요. 몸통은 여유가 있지만 다리 부분은 입히기 전에 확인하는 게 좋겠어요."
+  },
+  {
+    "id": "example-fleece-all-in-one-3",
+    "productId": "fleece-all-in-one",
+    "optionLabel": "White / 1(SM)",
+    "rating": 5,
+    "content": "작은 반려견에게 입힐 옷을 찾다가 선택한 상황이에요. 밝은 컬러라 집에서 입히기에도 잘 어울려요."
+  },
+  {
+    "id": "example-heat-layer-all-in-one-striped-1",
+    "productId": "heat-layer-all-in-one-striped",
+    "optionLabel": "Charcoal Stripe / 2(M)",
+    "rating": 5,
+    "content": "가슴둘레 32cm, 등길이 25cm인 아이에게 맞춰 선택했어요. 다른 겉옷과 겹쳐 입히는 코디가 마음에 들어요."
+  },
+  {
+    "id": "example-heat-layer-all-in-one-striped-2",
+    "productId": "heat-layer-all-in-one-striped",
+    "optionLabel": "Lemon Stripe / 3(L)",
+    "rating": 4,
+    "content": "몸통이 긴 편이라 등길이를 기준으로 골랐어요. 목둘레와 가슴둘레도 함께 비교하는 게 좋겠어요."
+  },
+  {
+    "id": "example-heat-layer-all-in-one-striped-3",
+    "productId": "heat-layer-all-in-one-striped",
+    "optionLabel": "Lemon Stripe / 1(SM)",
+    "rating": 5,
+    "content": "줄무늬가 밝아서 실내에서도 산책할 때도 잘 어울리는 느낌이에요. 작은 체형이라 사이즈를 꼼꼼히 확인했어요."
+  },
+  {
+    "id": "example-ss-385-1",
+    "productId": "ss-385",
+    "optionLabel": "Black / 2(M)",
+    "rating": 5,
+    "content": "가슴둘레 39cm인 반려견의 겨울 산책복으로 고른 상황이에요. 안에 얇은 옷을 입히는 것까지 고려해 여유 있는 사이즈를 선택했어요."
+  },
+  {
+    "id": "example-ss-385-2",
+    "productId": "ss-385",
+    "optionLabel": "Black / 3(L)",
+    "rating": 4,
+    "content": "검정색이라 다른 산책 용품과 맞추기 편해요. 겨울 외투인 만큼 가슴둘레를 넉넉하게 확인하는 게 중요할 것 같아요."
+  },
+  {
+    "id": "example-ss-385-3",
+    "productId": "ss-385",
+    "optionLabel": "Black / 1(SM)",
+    "rating": 5,
+    "content": "부담스럽지 않은 디자인의 겨울 외투를 찾았어요. 목과 가슴 치수를 비교해서 선택할 수 있는 점이 좋았어요."
+  },
+  {
+    "id": "example-ss-331-1",
+    "productId": "ss-331",
+    "optionLabel": "Black / 2(M)",
+    "rating": 5,
+    "content": "가슴둘레 36cm 반려견을 기준으로 선택했어요. 산책용으로 몸통 둘레가 맞는지 먼저 비교했어요."
+  },
+  {
+    "id": "example-ss-331-2",
+    "productId": "ss-331",
+    "optionLabel": "Mist Blue / 3(L)",
+    "rating": 4,
+    "content": "밝은 색상의 산책 재킷을 원해서 골랐어요. 기존에 쓰던 산책 용품과 사이즈 기준이 달라 실측을 확인하는 게 좋겠어요."
+  },
+  {
+    "id": "example-ss-331-3",
+    "productId": "ss-331",
+    "optionLabel": "Cream / 1(SM)",
+    "rating": 5,
+    "content": "소형견 산책복으로 고른 상황이에요. 크림색이라 평소 사용하는 가방과도 잘 어울려요."
+  },
+  {
+    "id": "example-dig-step-1",
+    "productId": "dig-step",
+    "optionLabel": "Cream",
+    "rating": 5,
+    "content": "소파 옆에 놓을 계단을 찾았어요. 소파 높이와 반려견 다리 길이를 먼저 비교해서 배치하기 좋은 제품을 선택했어요."
+  },
+  {
+    "id": "example-dig-step-2",
+    "productId": "dig-step",
+    "optionLabel": "Oatmeal",
+    "rating": 4,
+    "content": "거실 가구와 자연스럽게 어울리는 색이에요. 계단을 놓을 바닥 공간까지 미리 재어 보면 더 좋겠어요."
+  },
+  {
+    "id": "example-dig-step-3",
+    "productId": "dig-step",
+    "optionLabel": "Cream",
+    "rating": 5,
+    "content": "소파에 오르내리는 동선을 만들어 주려는 상황이에요. 처음에는 간식으로 천천히 계단에 익숙해지도록 할 계획이에요."
+  },
+  {
+    "id": "example-dig-step-3-1",
+    "productId": "dig-step-3",
+    "optionLabel": "Cream",
+    "rating": 5,
+    "content": "침대가 높은 편이라 여러 계단 상품의 총높이를 비교한 뒤 골랐어요. 침대 옆에 놓는 구성을 생각하고 있어요."
+  },
+  {
+    "id": "example-dig-step-3-2",
+    "productId": "dig-step-3",
+    "optionLabel": "Oatmeal",
+    "rating": 4,
+    "content": "높이만 생각했는데 계단이 차지하는 깊이도 중요하네요. 침대 옆 통로 폭을 먼저 확인하면 좋겠어요."
+  },
+  {
+    "id": "example-dig-step-3-3",
+    "productId": "dig-step-3",
+    "optionLabel": "Cream",
+    "rating": 5,
+    "content": "작은 반려견의 침대 접근을 위한 계단으로 선택한 상황이에요. 각 단의 높이를 비교할 수 있는 점이 도움이 됐어요."
+  },
+  {
+    "id": "example-dig-step-boucle-1",
+    "productId": "dig-step-boucle",
+    "optionLabel": "White / White frame",
+    "rating": 5,
+    "content": "화이트톤 거실에 어울리는 계단을 찾던 상황이에요. 프레임까지 같은 색이라 전체적으로 차분해 보여요."
+  },
+  {
+    "id": "example-dig-step-boucle-2",
+    "productId": "dig-step-boucle",
+    "optionLabel": "White / Black frame",
+    "rating": 4,
+    "content": "검은 프레임이 포인트가 되는 디자인이 마음에 들어요. 밝은 표면이라 오염 관리도 함께 고려하고 있어요."
+  },
+  {
+    "id": "example-dig-step-boucle-3",
+    "productId": "dig-step-boucle",
+    "optionLabel": "Black",
+    "rating": 5,
+    "content": "어두운 가구 옆에 배치할 계단으로 골랐어요. 디자인뿐 아니라 단높이와 설치 공간을 같이 비교했어요."
+  },
+  {
+    "id": "example-plump-step-1",
+    "productId": "plump-step",
+    "optionLabel": "Cream",
+    "rating": 5,
+    "content": "거실 소파 옆에 둥근 느낌의 계단을 놓고 싶었어요. 크림색이 기존 방석과 잘 어울려요."
+  },
+  {
+    "id": "example-plump-step-2",
+    "productId": "plump-step",
+    "optionLabel": "Oatmeal",
+    "rating": 4,
+    "content": "따뜻한 색감이 마음에 들어요. 소파 높이와 계단 높이가 맞는지 미리 확인하고 선택하는 편이 좋겠어요."
+  },
+  {
+    "id": "example-plump-step-3",
+    "productId": "plump-step",
+    "optionLabel": "Cream",
+    "rating": 5,
+    "content": "계단을 처음 사용하는 반려견을 위한 선택이에요. 평소 이동 동선을 고려해 소파 옆에 배치하려고 해요."
+  },
+  {
+    "id": "example-ss-124-1",
+    "productId": "ss-124",
+    "optionLabel": "Beige",
+    "rating": 5,
+    "content": "거실에 반려견만의 휴식 공간을 만들어 주려고 골랐어요. 베이지 색상이 소파와 자연스럽게 어울려요."
+  },
+  {
+    "id": "example-ss-124-2",
+    "productId": "ss-124",
+    "optionLabel": "Cream",
+    "rating": 4,
+    "content": "포근한 느낌의 방석을 찾던 상황이에요. 밝은 색이라 평소 세탁이나 오염 관리 방법도 확인해 두려고 해요."
+  },
+  {
+    "id": "example-ss-124-3",
+    "productId": "ss-124",
+    "optionLabel": "Beige",
+    "rating": 5,
+    "content": "몸을 길게 펴고 쉬는 아이를 생각하면서 방석을 선택했어요. 기존 방석 크기와 비교하니 배치할 공간을 정하기 좋았어요."
+  },
+  {
+    "id": "example-ss-306-1",
+    "productId": "ss-306",
+    "optionLabel": "Mist blue",
+    "rating": 5,
+    "content": "무채색 거실에 은은한 색감을 더할 방석으로 골랐어요. 줄무늬 디자인이 과하지 않아 마음에 들어요."
+  },
+  {
+    "id": "example-ss-306-2",
+    "productId": "ss-306",
+    "optionLabel": "Vanilla",
+    "rating": 4,
+    "content": "밝고 따뜻한 색상의 침구를 좋아해서 선택했어요. 반려견이 눕는 자세를 고려해 크기를 비교하는 게 좋겠어요."
+  },
+  {
+    "id": "example-ss-306-3",
+    "productId": "ss-306",
+    "optionLabel": "Mist blue",
+    "rating": 5,
+    "content": "기존 반려견 휴식 공간의 분위기를 바꾸고 싶을 때 어울리는 디자인이에요. 담요와 함께 배치할 생각이에요."
+  },
+  {
+    "id": "example-ss-356-1",
+    "productId": "ss-356",
+    "optionLabel": "Peach",
+    "rating": 5,
+    "content": "반려견 방석 위에 함께 사용할 담요로 골랐어요. 은은한 피치 색상이 마음에 들어요."
+  },
+  {
+    "id": "example-ss-356-2",
+    "productId": "ss-356",
+    "optionLabel": "Pale green",
+    "rating": 4,
+    "content": "외출할 때 가방 안에 넣을 담요를 찾던 상황이에요. 가지고 있는 가방 크기와 비교해서 선택하면 좋겠어요."
+  },
+  {
+    "id": "example-ss-356-3",
+    "productId": "ss-356",
+    "optionLabel": "Pale blue",
+    "rating": 5,
+    "content": "집 안에서 방석과 함께 사용할 가벼운 분위기의 담요를 원했어요. 파란색이 기존 침구와 잘 어울려요."
+  },
+  {
+    "id": "example-ss-371-1",
+    "productId": "ss-371",
+    "optionLabel": "Cream / M",
+    "rating": 5,
+    "content": "소형견과 가까운 곳에 외출할 때 사용할 가방을 고른 상황이에요. 몸무게뿐 아니라 아이가 앉았을 때의 크기를 고려했어요."
+  },
+  {
+    "id": "example-ss-371-2",
+    "productId": "ss-371",
+    "optionLabel": "Pale blue / L",
+    "rating": 4,
+    "content": "가방 안에서 자세를 바꿀 공간이 필요할 것 같아 큰 옵션을 골랐어요. 보호자가 들었을 때의 크기도 고려하면 좋겠어요."
+  },
+  {
+    "id": "example-ss-371-3",
+    "productId": "ss-371",
+    "optionLabel": "Cream / L",
+    "rating": 5,
+    "content": "반려견과 함께 카페에 갈 때 사용할 가방으로 선택했어요. 밝은 색감이 평소 옷차림과 잘 어울려요."
+  },
+  {
+    "id": "example-ss-319-1",
+    "productId": "ss-319",
+    "optionLabel": "Black / M",
+    "rating": 5,
+    "content": "대중교통이 아닌 가까운 외출에 활용할 가방을 찾았어요. 검정색이라 일상적인 옷차림에 잘 맞아요."
+  },
+  {
+    "id": "example-ss-319-2",
+    "productId": "ss-319",
+    "optionLabel": "Natural / L",
+    "rating": 4,
+    "content": "반려견이 가방 안에서 편하게 자세를 바꿀 수 있는 공간을 고려했어요. 가방 자체 크기도 미리 확인하는 게 좋겠어요."
+  },
+  {
+    "id": "example-ss-319-3",
+    "productId": "ss-319",
+    "optionLabel": "Natural / M",
+    "rating": 5,
+    "content": "심플한 디자인의 이동 가방을 찾던 상황이에요. 기존 이동 가방의 내부 크기와 비교해서 옵션을 골랐어요."
+  },
+  {
+    "id": "example-ss-176-1",
+    "productId": "ss-176",
+    "optionLabel": "Beige / 1(M)",
+    "rating": 5,
+    "content": "가까운 거리의 외출에 사용할 가방을 고른 상황이에요. 반려견 체형과 보호자 착용 모습을 함께 고려했어요."
+  },
+  {
+    "id": "example-ss-176-2",
+    "productId": "ss-176",
+    "optionLabel": "Beige / 2(L)",
+    "rating": 4,
+    "content": "조금 더 넓은 공간이 필요할 것 같아 큰 옵션을 선택했어요. 아이가 안에서 편하게 앉을 수 있는지 크기를 비교하면 좋겠어요."
+  },
+  {
+    "id": "example-ss-176-3",
+    "productId": "ss-176",
+    "optionLabel": "Beige / 1(M)",
+    "rating": 5,
+    "content": "베이지색 산책 용품들과 함께 사용하려고 골랐어요. 짧은 외출에 어울리는 구성을 생각하고 있어요."
+  }
+]

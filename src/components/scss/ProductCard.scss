@@ -202,3 +202,68 @@
         }
     }
 }
+
+// ========================================
+// 상품 카드 타이포그래피 강조
+// ========================================
+
+.product-card {
+
+    .product-info {
+
+        // 상품명
+        .product-name {
+            font-weight: 500;
+        }
+
+        // 할인 전 가격
+        .original-price {
+            font-weight: 400;
+        }
+
+        .product-price {
+
+            // 할인율
+            .discount {
+                @include ds.text-style(info-semibold);
+
+                font-weight: 600;
+                color: ds.$color-sale;
+            }
+
+            // 판매 가격
+            .price {
+                @include ds.text-style(info-semibold);
+
+                font-weight: 600;
+                color: ds.$color-action;
+            }
+        }
+    }
+}
+
+
+// 모바일 타이포그래피
+@media (max-width: 767px) {
+
+    .product-card {
+
+        .product-info {
+
+            .product-name {
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+            .product-price {
+
+                .price,
+                .discount {
+                    font-size: 15px;
+                    line-height: 21px;
+                    font-weight: 600;
+                }
+            }
+        }
+    }
+}

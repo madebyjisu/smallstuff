@@ -1,6 +1,7 @@
 // 공통 아이콘 및 로고 경로 관리
 export const ICONS = {
     cart: '/images/icons/cart.svg',
+    check: '/images/icons/check.svg',
     chevronDown: '/images/icons/chevron-down.svg',
     chevronLeft: '/images/icons/chevron-left.svg',
     chevronRight: '/images/icons/chevron-right.svg',

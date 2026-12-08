@@ -279,7 +279,7 @@
 
             &:disabled {
                 opacity: 0.5;
-                cursor: not-allowed;
+                cursor: default;
             }
         }
     }
@@ -510,7 +510,7 @@
 
             &:disabled {
                 opacity: 0.5;
-                cursor: not-allowed;
+                cursor: default;
             }
         }
     }
@@ -586,7 +586,7 @@
             &:disabled {
                 background-color: ds.$color-field-border;
 
-                cursor: not-allowed;
+                cursor: default;
             }
         }
     }

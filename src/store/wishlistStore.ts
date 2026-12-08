@@ -1,13 +1,7 @@
 import { create } from 'zustand';
 import { onAuthStateChanged } from 'firebase/auth';
 
-import {
-    collection,
-    doc,
-    onSnapshot,
-    setDoc,
-    deleteDoc,
-} from 'firebase/firestore';
+import { collection, doc, onSnapshot, setDoc, deleteDoc, writeBatch, } from 'firebase/firestore';
 
 import { auth, db } from '../firebase/config';
 
@@ -196,4 +190,70 @@ export const subscribeWishlist = () => {
         unsubscribeItems?.();
 
     };
+};
+
+// 위시리스트 선택 상품 일괄 삭제
+export const removeWishlistItems = async (
+    targets: WishlistItem[]
+) => {
+
+    const { uid, items, loading, error } =
+        useWishlistStore.getState();
+
+    if (!uid || auth.currentUser?.uid !== uid) {
+        throw new Error('로그인이 필요합니다.');
+    }
+
+    if (loading || error) {
+        throw new Error(
+            '위시리스트 정보를 확인해 주세요.'
+        );
+    }
+
+    // 현재 등록되어 있는 상품만 삭제
+    const ids = [...new Set(
+
+        targets.filter((target) =>
+            items.some((item) =>
+                item.productId === target.productId &&
+                item.variantId === target.variantId
+            )
+        ).map((item) =>
+            getWishlistId(
+                item.productId,
+                item.variantId
+            )
+        )
+
+    )];
+
+    // Firestore 일괄 작업 제한을 고려해 분할 처리
+    for (let i = 0; i < ids.length; i += 450) {
+
+        if (auth.currentUser?.uid !== uid) {
+            throw new Error(
+                '로그인 정보를 확인해 주세요.'
+            );
+        }
+
+        const batch = writeBatch(db);
+
+        ids.slice(i, i + 450).forEach((id) => {
+
+            batch.delete(
+                doc(
+                    db,
+                    'users',
+                    uid,
+                    'wishlist',
+                    id
+                )
+            );
+
+        });
+
+        await batch.commit();
+
+    }
+
 };

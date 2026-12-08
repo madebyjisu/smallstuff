@@ -722,6 +722,7 @@
 
 @media (prefers-reduced-motion: reduce) {
     .header {
+
         .header-mobile-menu,
         .header-mobile-menu::backdrop {
             transition: none;
@@ -729,6 +730,28 @@
 
         .menu-chevron {
             transition: none !important;
+        }
+    }
+}
+
+// PC 헤더 메뉴 폰트 크기 조정
+@media (min-width: 1280px) {
+
+    .header {
+
+        .gnb,
+        .header-right {
+
+            a,
+            button,
+            .language-current {
+                font-size: 17px;
+                line-height: 25px;
+            }
+
+            .cart-count {
+                font-size: 15px;
+            }
         }
     }
 }
