@@ -19,6 +19,8 @@ export default function MyPageLayout() {
         location.pathname === paths.inquiries ||
         location.pathname === paths.orders ||
         location.pathname === paths.restock ||
+        location.pathname === paths.coupons ||
+        location.pathname === paths.points ||
         location.pathname === paths.withdrawal;
 
     return (

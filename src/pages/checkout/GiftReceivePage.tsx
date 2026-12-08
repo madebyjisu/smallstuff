@@ -67,7 +67,7 @@ const GiftReceiveContent = ({ owner, order, token }: { owner: string; order: str
                 {done ? <><p>선물 주문의 배송지 등록이 완료되었습니다.</p><Button width="100%" onClick={() => navigate(paths.home)}>홈으로 이동</Button></> : !validLink ? <p role="alert">올바른 선물 링크를 확인해 주세요.</p> : (
                     <form onSubmit={submit}>
                         <p>선물 주문에 등록된 연락처와 받을 주소를 입력해 주세요.</p>
-                        <p className="gift-delivery-note">포트폴리오 체험용입니다. 테스트 연락처와 주소를 사용해 주세요. 실제 배송은 이루어지지 않습니다.</p>
+                        <p className="gift-delivery-note">연락처와 주소를 사용해 주세요. 실제 배송은 이루어지지 않습니다.</p>
                         <label htmlFor="gift-recipient">받는 분 성함</label>
                         <Input id="gift-recipient" value={shipping.recipient} disabled={busy} required onChange={e => change('recipient', e.target.value)} />
                         <label htmlFor="gift-phone">연락처</label>

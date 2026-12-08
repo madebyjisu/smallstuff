@@ -129,3 +129,116 @@
         }
     }
 }
+
+// ========================================
+// 회원별 쿠폰 및 적립금
+// ========================================
+
+.member-info {
+
+    .member-right {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+    }
+
+    .member-benefits {
+        display: flex;
+        align-items: center;
+    }
+
+    .member-benefit-item {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+
+        min-width: 100px;
+        padding: 0 24px;
+
+        border-left:
+            1px solid ds.$color-field-border;
+
+        color: ds.$color-action;
+        text-decoration: none;
+
+        &:visited {
+            color: ds.$color-action;
+        }
+
+        span {
+            @include ds.text-style(caption);
+
+            color: ds.$color-muted;
+        }
+
+        strong {
+            @include ds.text-style(detail-title-semibold);
+        }
+
+        &:hover span {
+            text-decoration: underline;
+        }
+    }
+}
+
+
+// 태블릿
+@media (max-width: 1279px) {
+
+    .member-info {
+
+        .member-right {
+            gap: 16px;
+        }
+
+        .member-benefit-item {
+            min-width: 80px;
+            padding: 0 16px;
+        }
+    }
+}
+
+
+// 모바일
+@media (max-width: 767px) {
+
+    .member-info {
+
+        .member-right {
+            width: 100%;
+
+            flex-direction: column;
+            align-items: stretch;
+
+            gap: 16px;
+        }
+
+        .member-grade {
+            text-align: left;
+        }
+
+        .member-benefits {
+            width: 100%;
+
+            padding-top: 16px;
+
+            border-top:
+                1px solid ds.$color-field-border;
+        }
+
+        .member-benefit-item {
+            flex: 1;
+            min-width: 0;
+
+            &:first-child {
+                border-left: none;
+            }
+
+            strong {
+                @include ds.text-style(info-semibold);
+            }
+        }
+    }
+}

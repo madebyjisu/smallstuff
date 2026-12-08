@@ -31,6 +31,8 @@ export const paths = {
   reviews: '/my/reviews',
   restock: '/my/restock',
   withdrawal: '/my/withdrawal',
+  coupons: '/my/coupons',
+  points: '/my/points',
 } as const;
 
 // 상품 상세 페이지 이동 경로

@@ -131,7 +131,7 @@ export const RestockButton = ({
             )}
 
             <p className="restock-guide">
-                포트폴리오 체험용이며 실제 문자 및 이메일은 발송되지 않습니다.
+                실제 문자 및 이메일은 발송되지 않습니다.
             </p>
 
         </div>

@@ -13,6 +13,7 @@ import { subscribeAddresses } from '../store/addressStore';
 import { subscribeOrders } from '../store/orderHistoryStore';
 import { subscribeRequests } from '../store/requestStore';
 import { TopButton } from '../components/TopButton';
+import { subscribeBenefits } from '../store/benefitStore';
 
 export default function RootLayout() {
 
@@ -62,6 +63,13 @@ export default function RootLayout() {
     useEffect(() => {
 
         return subscribeRequests();
+
+    }, []);
+
+    // 회원별 쿠폰 및 적립금 관리
+    useEffect(() => {
+
+        return subscribeBenefits();
 
     }, []);
 

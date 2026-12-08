@@ -692,6 +692,32 @@ const OrderDetailContent = ({
                             </dd>
                         </div>
 
+                        {/* 쿠폰 할인 */}
+                        {(order.benefits?.couponDiscount ?? 0) > 0 && (
+                            <div>
+                                <dt>쿠폰 할인</dt>
+
+                                <dd>
+                                    -{formatCartPrice(
+                                        order.benefits?.couponDiscount ?? 0
+                                    )}
+                                </dd>
+                            </div>
+                        )}
+
+                        {/* 적립금 사용 */}
+                        {(order.benefits?.usedPoints ?? 0) > 0 && (
+                            <div>
+                                <dt>적립금 사용</dt>
+
+                                <dd>
+                                    -{formatCartPrice(
+                                        order.benefits?.usedPoints ?? 0
+                                    )}
+                                </dd>
+                            </div>
+                        )}
+
                         {/* 최종 결제금액 */}
                         <div className="detail-final-price">
 

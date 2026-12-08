@@ -98,9 +98,55 @@ const OrderCompleteContent = ({ orderId }: { orderId: string }) => {
                                     <dt>주문 상품</dt>
                                     <dd>{order.items[0]?.productName || '주문 상품'}{order.items.length > 1 ? ` 외 ${order.items.length - 1}건` : ''}</dd>
                                 </div>
+                                {/* 쿠폰 할인 */}
+                                {(order.benefits?.couponDiscount ?? 0) > 0 && (
+                                    <div>
+                                        <dt>쿠폰 할인</dt>
+
+                                        <dd>
+                                            -{formatCartPrice(
+                                                order.benefits?.couponDiscount ?? 0
+                                            )}
+                                        </dd>
+                                    </div>
+                                )}
+
+                                {/* 적립금 사용 */}
+                                {(order.benefits?.usedPoints ?? 0) > 0 && (
+                                    <div>
+                                        <dt>적립금 사용</dt>
+
+                                        <dd>
+                                            -{formatCartPrice(
+                                                order.benefits?.usedPoints ?? 0
+                                            )}
+                                        </dd>
+                                    </div>
+                                )}
+
+                                {/* 최종 결제금액 */}
                                 <div className="order-complete-total">
-                                    <dt>결제 금액</dt><dd>{formatCartPrice(order.finalTotal)}</dd>
+
+                                    <dt>결제 금액</dt>
+
+                                    <dd>
+                                        {formatCartPrice(order.finalTotal)}
+                                    </dd>
+
                                 </div>
+
+                                {/* 신규 적립금 */}
+                                {(order.benefits?.earnedPoints ?? 0) > 0 && (
+                                    <div>
+                                        <dt>구매 적립금</dt>
+
+                                        <dd>
+                                            +{formatCartPrice(
+                                                order.benefits?.earnedPoints ?? 0
+                                            )}
+                                        </dd>
+                                    </div>
+                                )}
                                 <div>
                                     <dt>배송지</dt>
                                     <dd>{giftAddressError || (waitingForGiftAddress ? '받는 분의 배송지 입력 대기' : `(${shipping?.postcode}) ${shipping?.address} ${shipping?.detailAddress}`)}</dd>

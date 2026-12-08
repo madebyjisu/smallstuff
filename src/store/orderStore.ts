@@ -3,6 +3,12 @@ import { auth, db } from '../firebase/config';
 import { getCartDetails, getCartId, getShippingFee } from '../utils/cartUtils';
 import { useAddressStore } from './addressStore';
 import { buildGiftSummary } from './giftService';
+import { getBenefitRef } from './benefitStore';
+
+import { calculateBenefits, DEFAULT_BENEFITS, WELCOME_COUPON_CODE, EVENT_COUPON_CODE, } from '../utils/benefitUtils';
+
+import type { MemberBenefits, BenefitSelection, } from '../types/benefit';
+
 import type { CheckoutDraft, BuyerInfo, ShippingInfo, PaymentMethod, AddressInfo } from '../types/checkout';
 import type { OrderItem, OrderRecord, GiftInfo } from '../types/order';
 
@@ -14,6 +20,12 @@ interface CreateOrderInput {
     paymentMethod: PaymentMethod;
     saveShippingAddress: boolean;
     gift?: GiftInfo;
+
+    // 쿠폰 및 적립금 사용 정보
+    benefitSelection: BenefitSelection;
+
+    // 결제 화면에서 확인한 최종 금액
+    expectedFinalTotal: number;
 }
 
 // 결제 시도마다 한 번 생성하는 고유 주문 ID
@@ -22,7 +34,15 @@ export const createOrderId = (uid: string) =>
 
 // 가상 결제 완료 및 주문 저장
 export const createOrder = async ({
-    orderId, draft, buyer, shipping, paymentMethod, saveShippingAddress, gift,
+    orderId,
+    draft,
+    buyer,
+    shipping,
+    paymentMethod,
+    saveShippingAddress,
+    gift,
+    benefitSelection,
+    expectedFinalTotal,
 }: CreateOrderInput) => {
     const uid = auth.currentUser?.uid;
     if (!uid || uid !== draft.uid) {
@@ -87,7 +107,6 @@ export const createOrder = async ({
     const originalTotal = items.reduce((sum, item) => sum + item.regularPrice * item.quantity, 0);
     const totalDiscount = originalTotal - totalPrice;
     const shippingFee = getShippingFee(totalPrice, items.length);
-    const finalTotal = totalPrice + shippingFee;
 
     // 장바구니에서 주문한 상품만 처리 (상세에서 바로 구매한 상품은 제외)
     const cartItems = draft.items.filter((item) => item.cartId !== undefined);
@@ -126,12 +145,76 @@ export const createOrder = async ({
 
     const orderRef = doc(db, 'users', uid, 'orders', orderId);
     const addressRef = doc(db, 'users', uid, 'addresses', orderId);
+    const benefitRef = getBenefitRef(uid);
 
     // 주문 저장, 장바구니 정리, 선택한 배송지 저장을 함께 처리
     await runTransaction(db, async (transaction) => {
         // 같은 주문 ID로 재시도할 때 중복 주문을 방지
         const existingOrder = await transaction.get(orderRef);
         if (existingOrder.exists()) return;
+
+        // 최신 회원 혜택 정보 조회
+        const benefitSnapshot =
+            await transaction.get(benefitRef);
+
+        const benefitData = benefitSnapshot.data();
+
+        const currentBenefits: MemberBenefits = {
+
+            points:
+                benefitData?.points ??
+                DEFAULT_BENEFITS.points,
+
+            welcomeCouponUsed:
+                benefitData?.welcomeCouponUsed ??
+                DEFAULT_BENEFITS.welcomeCouponUsed,
+
+            eventCouponRegistered:
+                benefitData?.eventCouponRegistered ??
+                DEFAULT_BENEFITS.eventCouponRegistered,
+
+            eventCouponUsed:
+                benefitData?.eventCouponUsed ??
+                DEFAULT_BENEFITS.eventCouponUsed,
+
+        };
+
+        // 최신 쿠폰 및 적립금 기준으로 금액 계산
+        const calculation = calculateBenefits(
+            totalPrice,
+            shippingFee,
+            currentBenefits,
+            benefitSelection
+        );
+
+        // 쿠폰 사용 가능 여부 재확인
+        if (
+            calculation.couponCode !==
+            (benefitSelection.couponCode ?? null)
+        ) {
+            throw new Error(
+                '쿠폰 정보가 변경되었습니다. 다시 확인해 주세요.'
+            );
+        }
+
+        // 적립금 사용 가능 여부 재확인
+        if (
+            calculation.usedPoints !==
+            benefitSelection.usedPoints
+        ) {
+            throw new Error(
+                '보유 적립금이 변경되었습니다. 다시 확인해 주세요.'
+            );
+        }
+
+        // 결제 화면과 최종 결제금액 일치 여부
+        if (
+            calculation.finalTotal !== expectedFinalTotal
+        ) {
+            throw new Error(
+                '결제 금액이 변경되었습니다. 다시 확인해 주세요.'
+            );
+        }
 
         // Firestore 트랜잭션에서는 모든 읽기를 쓰기보다 먼저 수행
         const snapshots = await Promise.all(cartRows.map(({ ref }) => transaction.get(ref)));
@@ -160,12 +243,55 @@ export const createOrder = async ({
             totalDiscount,
             totalPrice,
             shippingFee,
-            finalTotal,
+
+            // 주문 당시 사용한 쿠폰 및 적립금
+            benefits: {
+                couponCode: calculation.couponCode,
+                couponDiscount: calculation.couponDiscount,
+                usedPoints: calculation.usedPoints,
+                earnedPoints: calculation.earnedPoints,
+            },
+
+            finalTotal: calculation.finalTotal,
+
             paymentMethod,
             isSimulation: true,
             status: 'paid',
         };
         transaction.set(orderRef, { ...order, createdAt: serverTimestamp() });
+
+        // ========================================
+        // 쿠폰 사용 처리 및 적립금 갱신
+        // ========================================
+
+        transaction.set(benefitRef, {
+
+            // 기존 적립금 - 사용 적립금 + 신규 적립금
+            points:
+                currentBenefits.points -
+                calculation.usedPoints +
+                calculation.earnedPoints,
+
+            // 신규 회원 쿠폰 사용 여부
+            welcomeCouponUsed:
+                currentBenefits.welcomeCouponUsed ||
+                calculation.couponCode ===
+                WELCOME_COUPON_CODE,
+
+            // 추가 쿠폰 등록 여부 유지
+            eventCouponRegistered:
+                currentBenefits.eventCouponRegistered,
+
+            // 추가 쿠폰 사용 여부
+            eventCouponUsed:
+                currentBenefits.eventCouponUsed ||
+                calculation.couponCode ===
+                EVENT_COUPON_CODE,
+
+            // 보안 규칙에서 주문과 혜택 변경을 함께 검증하기 위한 ID
+            lastOrderId: orderId,
+
+        });
 
         // 선물 수령인에게 공개할 상품 정보 저장
         if (recipientEnters && gift) {

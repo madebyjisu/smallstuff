@@ -22,8 +22,13 @@ import { Modal } from '../../components/Modal';
 
 import { useAddressStore, saveAddress, removeAddress, } from '../../store/addressStore';
 
-import type { SavedAddress } from '../../types/checkout';
+import { useBenefitStore } from '../../store/benefitStore';
 
+import { calculateBenefits, DEFAULT_BENEFITS, getMemberCoupons, } from '../../utils/benefitUtils';
+
+import type { CouponCode } from '../../types/benefit';
+
+import type { SavedAddress } from '../../types/checkout';
 
 import type { CheckoutDraft, BuyerInfo, ShippingInfo, PaymentMethod, } from '../../types/checkout';
 
@@ -153,6 +158,40 @@ const CheckoutContent = ({
     const [isPaying, setIsPaying] = useState(false);
     const [paymentError, setPaymentError] = useState('');
     const paymentLock = useRef(false);
+
+    // ========================================
+    // 회원별 쿠폰 및 적립금
+    // ========================================
+
+    const benefitUid = useBenefitStore((state) => state.uid);
+    const benefits = useBenefitStore((state) => state.benefits);
+    const benefitLoading = useBenefitStore((state) => state.loading);
+    const benefitError = useBenefitStore((state) => state.error);
+
+    // 회원 혜택 조회 완료 여부
+    const benefitsReady =
+        benefitUid === draft.uid &&
+        !benefitLoading &&
+        !benefitError;
+
+    // 실제 적용한 쿠폰
+    const [selectedCouponCode, setSelectedCouponCode] =
+        useState<CouponCode | null>(null);
+
+    // 쿠폰 선택 모달
+    const [showCouponModal, setShowCouponModal] =
+        useState(false);
+
+    // 모달에서 임시로 선택한 쿠폰
+    const [draftCouponCode, setDraftCouponCode] =
+        useState<CouponCode | null>(null);
+
+    // 사용할 적립금
+    const [pointAmount, setPointAmount] =
+        useState(0);
+
+    // 주문 저장 연동 전까지 결제 임시 차단
+    const benefitCheckoutReady = true;
 
     // 일반 주문 / 선물 주문 구분
     const isGift = draft.mode === 'gift';
@@ -578,8 +617,75 @@ const CheckoutContent = ({
         checkoutProducts.length
     );
 
-    // 최종 결제금액
-    const finalTotal = totalPrice + shippingFee;
+    // 보유 중인 사용 가능 쿠폰
+    const availableCoupons = benefitsReady
+        ? getMemberCoupons(benefits).filter(
+            (coupon) => !coupon.used
+        )
+        : [];
+
+    // 현재 주문에서 사용할 수 있는 쿠폰
+    const usableCoupons = availableCoupons.filter(
+        (coupon) => totalPrice >= coupon.amount
+    );
+
+    // 쿠폰 및 적립금 적용 금액 계산
+    const benefitCalculation = calculateBenefits(
+        totalPrice,
+        shippingFee,
+        benefitsReady ? benefits : DEFAULT_BENEFITS,
+        {
+            couponCode:
+                benefitsReady ? selectedCouponCode : null,
+
+            usedPoints:
+                benefitsReady ? pointAmount : 0,
+        }
+    );
+
+    const {
+        couponDiscount,
+        maxUsablePoints,
+        usedPoints,
+        earnedPoints,
+        finalTotal,
+    } = benefitCalculation;
+
+    // 현재 적용된 쿠폰 정보
+    const appliedCoupon = usableCoupons.find(
+        (coupon) =>
+            coupon.code === benefitCalculation.couponCode
+    );
+
+    // 쿠폰 선택 모달 열기
+    const handleOpenCouponModal = () => {
+
+        setDraftCouponCode(
+            appliedCoupon?.code ?? null
+        );
+
+        setShowCouponModal(true);
+
+    };
+
+    // 선택한 쿠폰 적용
+    const handleApplyCoupon = () => {
+
+        if (!benefitsReady || isPaying) return;
+
+        if (
+            draftCouponCode !== null &&
+            !usableCoupons.some(
+                (coupon) =>
+                    coupon.code === draftCouponCode
+            )
+        ) return;
+
+        setSelectedCouponCode(draftCouponCode);
+
+        setShowCouponModal(false);
+
+    };
 
     // 배송메모 변경
     const handleMemoChange = (value: string) => {
@@ -655,6 +761,8 @@ const CheckoutContent = ({
     ) => {
 
         e.preventDefault();
+        if (!benefitCheckoutReady) return;
+
         if (paymentLock.current) return;
 
         setError('');
@@ -783,7 +891,13 @@ const CheckoutContent = ({
 
     // 결제 확인 팝업에서 최종 결제를 선택한 경우
     const handleConfirmPayment = async () => {
-        if (!isReady || paymentLock.current) return;
+
+        if (
+            !isReady ||
+            paymentLock.current ||
+            !benefitsReady ||
+            !benefitCheckoutReady
+        ) return;
 
         paymentLock.current = true;
         setIsPaying(true);
@@ -794,18 +908,34 @@ const CheckoutContent = ({
                 orderId,
                 draft,
                 buyer,
+
                 shipping: {
                     ...shipping,
                     recipient,
                     phone: recipientPhone,
                 },
+
                 paymentMethod,
-                saveShippingAddress: !isGift && saveAddressOnOrder,
+
+                saveShippingAddress:
+                    !isGift && saveAddressOnOrder,
+
                 gift: isGift ? {
                     deliveryMethod: giftMethod,
                     message: giftMessage,
-                    token: recipientEnters ? giftToken : null,
+                    token: recipientEnters
+                        ? giftToken
+                        : null,
                 } : undefined,
+
+                // 선택한 쿠폰 및 적립금 정보
+                benefitSelection: {
+                    couponCode: benefitCalculation.couponCode,
+                    usedPoints,
+                },
+
+                // 결제 화면에서 확인한 금액
+                expectedFinalTotal: finalTotal,
             });
 
             // 저장 성공 후 주문 완료 페이지로 이동
@@ -1328,6 +1458,30 @@ const CheckoutContent = ({
 
                                 </div>
 
+                                {/* 쿠폰 할인 */}
+                                <div className="checkout-discount-detail">
+
+                                    <span>쿠폰 할인</span>
+
+                                    <span>
+                                        {couponDiscount > 0 ? '-' : ''}
+                                        {formatCartPrice(couponDiscount)}
+                                    </span>
+
+                                </div>
+
+                                {/* 적립금 사용 */}
+                                <div className="checkout-discount-detail">
+
+                                    <span>적립금 사용</span>
+
+                                    <span>
+                                        {usedPoints > 0 ? '-' : ''}
+                                        {formatCartPrice(usedPoints)}
+                                    </span>
+
+                                </div>
+
                             </div>
 
                             <div className="checkout-total">
@@ -1357,20 +1511,58 @@ const CheckoutContent = ({
 
                                 <Input
                                     variant="checkout"
-                                    placeholder="쿠폰 코드를 입력해 주세요."
-                                    disabled
+                                    placeholder="사용할 쿠폰을 선택해 주세요."
+                                    value={appliedCoupon?.name ?? ''}
+                                    readOnly
                                 />
 
                                 <Button
                                     width={141}
-                                    disabled
+                                    disabled={
+                                        !benefitsReady ||
+                                        availableCoupons.length === 0 ||
+                                        isPaying
+                                    }
+                                    onClick={handleOpenCouponModal}
                                 >
-                                    코드확인
+                                    쿠폰 선택
                                 </Button>
 
                             </div>
 
+                            <p className="checkout-point-notice">
+
+                                {benefitLoading
+                                    ? '쿠폰 정보를 불러오는 중입니다.'
+                                    : !benefitsReady
+                                        ? '쿠폰 정보를 확인해 주세요.'
+                                        : `사용 가능한 쿠폰 ${usableCoupons.length}장`}
+
+                            </p>
+
+                            {appliedCoupon && (
+
+                                <div className="checkout-applied-coupon">
+
+                                    <span>
+                                        {formatCartPrice(couponDiscount)} 할인 적용
+                                    </span>
+
+                                    <button
+                                        type="button"
+                                        disabled={isPaying}
+                                        onClick={() =>
+                                            setSelectedCouponCode(null)
+                                        }
+                                    >
+                                        적용 해제
+                                    </button>
+
+                                </div>
+
+                            )}
                         </section>
+
 
                         {/* 적립금 */}
                         <section className="checkout-panel">
@@ -1380,23 +1572,85 @@ const CheckoutContent = ({
                             <div className="checkout-address-row">
 
                                 <Input
+                                    id="checkout-points"
                                     variant="checkout"
-                                    value={0}
-                                    disabled
+                                    type="number"
+                                    value={usedPoints}
+                                    disabled={
+                                        !benefitsReady ||
+                                        maxUsablePoints === 0 ||
+                                        isPaying
+                                    }
+                                    onChange={(e) => {
+
+                                        const value = Math.floor(
+                                            Number(e.target.value) || 0
+                                        );
+
+                                        setPointAmount(
+                                            Math.max(
+                                                0,
+                                                Math.min(
+                                                    maxUsablePoints,
+                                                    value
+                                                )
+                                            )
+                                        );
+
+                                    }}
                                 />
 
                                 <Button
                                     width={141}
-                                    disabled
+                                    disabled={
+                                        !benefitsReady ||
+                                        maxUsablePoints === 0 ||
+                                        isPaying
+                                    }
+                                    onClick={() =>
+                                        setPointAmount(maxUsablePoints)
+                                    }
                                 >
                                     전액사용
                                 </Button>
 
                             </div>
 
-                            <p className="checkout-point-notice">
-                                현재 사용할 수 있는 적립금이 없습니다.
-                            </p>
+                            {/* 적립금 안내 */}
+                            <div className="checkout-point-summary">
+
+                                <div className="checkout-point-balance">
+
+                                    <span>
+                                        보유{' '}
+                                        <strong>
+                                            {benefitsReady
+                                                ? formatCartPrice(benefits.points)
+                                                : '확인 중'}
+                                        </strong>
+                                    </span>
+
+                                    <span>
+                                        사용 가능{' '}
+                                        <strong>
+                                            {benefitsReady
+                                                ? formatCartPrice(maxUsablePoints)
+                                                : '-'}
+                                        </strong>
+                                    </span>
+
+                                </div>
+
+                                <span className="checkout-point-expected">
+                                    예상 적립금{' '}
+                                    <strong>
+                                        {benefitsReady
+                                            ? formatCartPrice(earnedPoints)
+                                            : '-'}
+                                    </strong>
+                                </span>
+
+                            </div>
 
                         </section>
 
@@ -1489,6 +1743,8 @@ const CheckoutContent = ({
                             type="submit"
                             width="100%"
                             disabled={
+                                !benefitCheckoutReady ||
+                                !benefitsReady ||
                                 !agreed ||
                                 !canPurchase ||
                                 buyerLoading ||
@@ -1516,12 +1772,155 @@ const CheckoutContent = ({
                         buyerName={buyer.name}
                         busy={isPaying}
                         error={paymentError}
+                        couponDiscount={couponDiscount}
+                        usedPoints={usedPoints}
                         onClose={() => {
                             if (!paymentLock.current) setIsReady(false);
                         }}
                         onConfirm={() => void handleConfirmPayment()}
                     />
                 )}
+
+                {/* 쿠폰 선택 팝업 */}
+                <Modal
+                    open={showCouponModal}
+                    title="쿠폰 선택"
+                    width={520}
+                    onClose={() =>
+                        setShowCouponModal(false)
+                    }
+                >
+
+                    <div className="checkout-coupon-modal">
+
+                        <p className="coupon-modal-count">
+                            사용 가능한 쿠폰 {usableCoupons.length}장
+                        </p>
+
+                        {/* 쿠폰 목록 */}
+                        <div className="checkout-coupon-list">
+
+                            {availableCoupons.map((coupon) => {
+
+                                const isDisabled =
+                                    totalPrice < coupon.amount;
+
+                                const isSelected =
+                                    draftCouponCode === coupon.code;
+
+                                return (
+
+                                    <div
+                                        key={coupon.code}
+                                        className={
+                                            `checkout-coupon-option
+                            ${isSelected ? 'selected' : ''}
+                            ${isDisabled ? 'disabled' : ''}`
+                                        }
+                                    >
+
+                                        <label
+                                            className="coupon-option-info"
+                                            htmlFor={`coupon-${coupon.code}`}
+                                        >
+
+                                            <strong>
+                                                {formatCartPrice(coupon.amount)}
+                                                {' '}할인
+                                            </strong>
+
+                                            <span>{coupon.name}</span>
+
+                                            <p>
+                                                {formatCartPrice(coupon.amount)}
+                                                {' '}이상 상품 구매 시
+                                            </p>
+
+                                            {isDisabled && (
+                                                <p>
+                                                    최소 주문금액 미충족
+                                                </p>
+                                            )}
+
+                                        </label>
+
+                                        <Radio
+                                            id={`coupon-${coupon.code}`}
+                                            name="checkout-coupon"
+                                            value={coupon.code}
+                                            checked={isSelected}
+                                            disabled={isDisabled}
+                                            ariaLabel={coupon.name}
+                                            onChange={() =>
+                                                setDraftCouponCode(
+                                                    coupon.code
+                                                )
+                                            }
+                                        />
+
+                                    </div>
+
+                                );
+
+                            })}
+
+                        </div>
+
+                        {availableCoupons.length === 0 && (
+
+                            <p className="coupon-modal-empty">
+                                사용 가능한 쿠폰이 없습니다.
+                            </p>
+
+                        )}
+
+                        {/* 쿠폰 사용하지 않기 */}
+                        <Radio
+                            name="checkout-coupon"
+                            value=""
+                            checked={draftCouponCode === null}
+                            label="쿠폰 사용하지 않기"
+                            onChange={() =>
+                                setDraftCouponCode(null)
+                            }
+                        />
+
+                        {/* 하단 버튼 */}
+                        <div className="coupon-modal-actions">
+
+                            <Button
+                                variant="outline"
+                                width="100%"
+                                onClick={() =>
+                                    setShowCouponModal(false)
+                                }
+                            >
+                                취소
+                            </Button>
+
+                            <Button
+                                width="100%"
+                                disabled={
+                                    !benefitsReady ||
+                                    isPaying ||
+                                    (
+                                        draftCouponCode !== null &&
+                                        !usableCoupons.some(
+                                            (coupon) =>
+                                                coupon.code === draftCouponCode
+                                        )
+                                    )
+                                }
+                                onClick={handleApplyCoupon}
+                            >
+                                적용하기
+                            </Button>
+
+                        </div>
+
+                    </div>
+
+                </Modal>
 
                 {/* 배송지 목록 팝업 */}
                 <Modal

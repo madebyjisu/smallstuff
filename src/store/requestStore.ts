@@ -14,6 +14,10 @@ import { auth, db } from '../firebase/config';
 
 import { getCartDetails } from '../utils/cartUtils';
 
+import {
+    calculateRefundAmount,
+} from '../utils/refundUtils';
+
 import type { OrderRecord } from '../types/order';
 
 import type {
@@ -244,10 +248,14 @@ export const createRequest = async ({
 
         }
 
-        // 반품 신청 상품 금액
+        // 쿠폰 및 적립금을 반영한 반품 금액
         const refundAmount =
             requestType === 'return'
-                ? item.unitPrice * quantity
+                ? calculateRefundAmount(
+                    order,
+                    item,
+                    quantity
+                )
                 : null;
 
         if (auth.currentUser?.uid !== uid) {

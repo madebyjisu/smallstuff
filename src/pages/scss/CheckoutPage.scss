@@ -741,3 +741,214 @@
         }
     }
 }
+
+// ========================================
+// 결제 페이지 쿠폰 선택
+// ========================================
+
+.checkout-applied-coupon {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+
+    @include ds.text-style(body);
+
+    color: ds.$color-muted;
+
+    button {
+        padding: 0;
+        border: none;
+
+        background: transparent;
+        color: ds.$color-muted;
+
+        @include ds.text-style(caption);
+
+        text-decoration: underline;
+        cursor: pointer;
+    }
+}
+
+
+// ========================================
+// 쿠폰 선택 모달
+// ========================================
+
+.checkout-coupon-modal {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    min-width: 0;
+
+    .coupon-modal-count {
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+    }
+
+    .checkout-coupon-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        &:empty {
+            display: none;
+        }
+    }
+
+    // 개별 쿠폰
+    .checkout-coupon-option {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+
+        padding: 20px;
+
+        border: 1px solid ds.$color-field-border;
+
+        transition:
+            border-color 0.2s,
+            background-color 0.2s;
+
+        &.selected {
+            border-color: ds.$color-action;
+        }
+
+        &.disabled {
+            background-color: ds.$color-disabled-surface;
+
+            color: ds.$color-original-price;
+
+            .coupon-option-info {
+                cursor: not-allowed;
+            }
+        }
+
+        .radio-wrap {
+            flex-shrink: 0;
+        }
+    }
+
+    // 쿠폰 상세 정보
+    .coupon-option-info {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+
+        flex: 1;
+        min-width: 0;
+
+        cursor: pointer;
+
+        strong {
+            @include ds.text-style(detail-title-semibold);
+        }
+
+        span {
+            @include ds.text-style(body);
+        }
+
+        p {
+            @include ds.text-style(caption);
+
+            color: ds.$color-muted;
+        }
+    }
+
+    .coupon-modal-empty {
+        padding: 32px 0;
+
+        text-align: center;
+
+        @include ds.text-style(body);
+
+        color: ds.$color-muted;
+    }
+
+    // 하단 버튼
+    .coupon-modal-actions {
+        display: grid;
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 10px;
+
+        margin-top: 8px;
+    }
+
+    // 모바일 반응형
+    @media (max-width: 767px) {
+
+        gap: 20px;
+
+        .checkout-coupon-option {
+            padding: 16px;
+        }
+
+        .coupon-option-info {
+            gap: 6px;
+
+            strong {
+                @include ds.text-style(detail-title-semibold);
+            }
+
+            span {
+                @include ds.text-style(body);
+            }
+        }
+    }
+}
+
+// 적립금 안내
+.checkout-point-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+
+    @include ds.text-style(caption);
+
+    color: ds.$color-muted;
+
+    strong {
+        @include ds.text-style(caption);
+
+        color: ds.$color-action;
+    }
+
+    .checkout-point-balance {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+
+        >span+span {
+            padding-left: 8px;
+
+            border-left:
+                1px solid ds.$color-field-border;
+        }
+    }
+
+    .checkout-point-expected {
+        margin-left: auto;
+
+        white-space: nowrap;
+    }
+}
+
+// 모바일 적립금 안내
+@media (max-width: 767px) {
+
+    .checkout-point-summary {
+        gap: 8px;
+
+        .checkout-point-expected {
+            margin-left: 0;
+        }
+    }
+}

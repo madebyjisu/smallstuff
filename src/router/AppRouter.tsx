@@ -171,6 +171,20 @@ const WithdrawalPage = lazy(() =>
         }))
 );
 
+const CouponsPage = lazy(() =>
+    import('../pages/mypage/CouponsPage')
+        .then(module => ({
+            default: module.CouponsPage,
+        }))
+);
+
+const PointsPage = lazy(() =>
+    import('../pages/mypage/PointsPage')
+        .then(module => ({
+            default: module.PointsPage,
+        }))
+);
+
 
 // ========================================
 // 주문 및 교환·반품
@@ -469,6 +483,16 @@ export default function AppRouter() {
                             <Route
                                 path={paths.withdrawal}
                                 element={renderPage(<WithdrawalPage />)}
+                            />
+
+                            <Route
+                                path={paths.coupons}
+                                element={renderPage(<CouponsPage />)}
+                            />
+
+                            <Route
+                                path={paths.points}
+                                element={renderPage(<PointsPage />)}
                             />
 
                         </Route>

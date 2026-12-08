@@ -47,6 +47,10 @@ import {
   requestCompletePath,
 } from '../../router/paths';
 
+import {
+  calculateRefundAmount,
+} from '../../utils/refundUtils';
+
 import type {
   OrderRecord,
   OrderItem,
@@ -484,9 +488,13 @@ const RequestForm = ({
 
   });
 
-  // 환불 검토 금액
-  const refundAmount =
-    item.unitPrice * quantity;
+  // 쿠폰 및 적립금 사용 내역을 반영한
+  // 반품 환불 검토 금액
+  const refundAmount = calculateRefundAmount(
+    order,
+    item,
+    quantity
+  );
 
 
   // 사진 첨부
@@ -1024,8 +1032,10 @@ const RequestForm = ({
               )}
 
               <p className="request-notice">
-                옵션 변경에 따른 차액 및 배송비는
-                상품 확인 후 안내됩니다.
+                쿠폰 할인 및 적립금 사용 금액을
+                반영한 환불 검토 금액입니다.
+                <br />
+                배송비 및 반품 비용은 포함되지 않습니다.
               </p>
 
             </div>

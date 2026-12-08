@@ -10,6 +10,8 @@ export const MyPageSidebar = () => {
         { name: '위시 리스트', path: paths.myWishlist },
         { name: '배송지 관리', path: paths.addresses },
         { name: 'White (기본등급)', path: null },
+        { name: '쿠폰함', path: paths.coupons },
+        { name: '적립금', path: paths.points },
         { name: '재입고/오픈 알림', path: paths.restock },
         { name: '구매평', path: paths.reviews },
         { name: '1:1 문의', path: paths.inquiries },

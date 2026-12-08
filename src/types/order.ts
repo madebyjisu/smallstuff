@@ -32,17 +32,32 @@ export interface OrderRecord {
     mode: CheckoutMode;
     buyer: BuyerInfo;
     shipping: ShippingInfo;
-    gift?: GiftInfo; // 기존 일반 주문과 호환
+    gift?: GiftInfo;
     items: OrderItem[];
+
+    // 주문 금액
     originalTotal: number;
     totalDiscount: number;
     totalPrice: number;
     shippingFee: number;
+
+    // 쿠폰 및 적립금 사용 정보
+    benefits?: OrderBenefits;
+
     finalTotal: number;
+
     paymentMethod: PaymentMethod;
     isSimulation: true;
     status: 'paid';
     createdAt: Timestamp | null;
+}
+
+// 주문 시 사용한 회원 혜택 정보
+export interface OrderBenefits {
+    couponCode: string | null;
+    couponDiscount: number;
+    usedPoints: number;
+    earnedPoints: number;
 }
 
 export const PAYMENT_LABELS: Record<PaymentMethod, string> = {
