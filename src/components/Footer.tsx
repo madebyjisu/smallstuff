@@ -180,6 +180,11 @@ export const Footer = () => {
                         </p>
                     </div>
 
+                    <p className="project-notice">
+                        본 사이트는 SMALLSTUFF의 리디자인 프로젝트입니다.
+                        실제 결제 및 배송은 이루어지지 않습니다.
+                    </p>
+
                     <p className="copyright">
                         Copyright ⓒ 2026 스몰스터프 small stuff All rights reserved.
                     </p>

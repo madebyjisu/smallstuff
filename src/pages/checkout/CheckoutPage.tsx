@@ -190,7 +190,6 @@ const CheckoutContent = ({
     const [pointAmount, setPointAmount] =
         useState(0);
 
-    // 주문 저장 연동 전까지 결제 임시 차단
     const benefitCheckoutReady = true;
 
     // 일반 주문 / 선물 주문 구분
