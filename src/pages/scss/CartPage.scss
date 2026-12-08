@@ -726,27 +726,63 @@
         .cart-row-price,
         .cart-shipping {
             border-left: none;
-            border-top:
-                1px solid ds.$color-field-border;
-
-            padding: 16px;
+            border-top: 1px solid ds.$color-field-border;
         }
 
+        // 상품 주문금액
         .cart-row-price {
+            flex-direction: row;
+            align-items: center;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+
+            gap: 8px;
+            padding: 12px;
+
+            del {
+                font-size: 12px;
+                line-height: 18px;
+                white-space: nowrap;
+            }
 
             strong {
                 @include ds.text-style(info-semibold);
+                font-size: 16px;
+                white-space: nowrap;
             }
 
             .button {
-                width: 100% !important;
+                width: auto !important;
+                min-width: 88px;
+
+                margin-top: 0;
+                margin-left: auto;
+
+                padding: 0 12px;
+
+                font-size: 14px;
             }
         }
 
+        // 배송 정보
         .cart-shipping {
+            flex-direction: row;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+
+            gap: 8px;
+            padding: 12px;
 
             strong {
                 @include ds.text-style(body-semibold);
+                font-size: 14px;
+                font-weight: 500;
+            }
+
+            span {
+                font-size: 12px;
+                line-height: 18px;
             }
         }
 
@@ -843,69 +879,6 @@
 
         .cart-product-content {
             grid-column: 1 / -1;
-        }
-    }
-}
-
-// 모바일 장바구니 주문금액 및 배송 정보
-@media (max-width: 767px) {
-
-    .cart-page {
-
-        // 상품 주문금액
-        .cart-row-price {
-            flex-direction: row;
-            align-items: center;
-            justify-content: flex-start;
-            flex-wrap: wrap;
-
-            gap: 8px;
-            padding: 12px;
-
-            del {
-                font-size: 12px;
-                line-height: 18px;
-                white-space: nowrap;
-            }
-
-            strong {
-                font-size: 16px;
-                font-weight: 600;
-                white-space: nowrap;
-            }
-
-            .button {
-                width: auto !important;
-                min-width: 88px;
-
-                margin-top: 0;
-                margin-left: auto;
-
-                padding: 0 12px;
-
-                font-size: 14px;
-            }
-        }
-
-        // 배송 정보
-        .cart-shipping {
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-            flex-wrap: wrap;
-
-            gap: 8px;
-            padding: 12px;
-
-            strong {
-                font-size: 14px;
-                font-weight: 500;
-            }
-
-            span {
-                font-size: 12px;
-                line-height: 18px;
-            }
         }
     }
 }

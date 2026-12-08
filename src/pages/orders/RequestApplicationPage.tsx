@@ -18,7 +18,7 @@ import {
 
 import { createRequest, getRequestId, useRequestStore, } from '../../store/requestStore';
 
-import { getGiftAddress } from '../../store/giftService';
+import { subscribeGiftAddress } from '../../store/giftService';
 
 import { getCartDetails, formatCartPrice, } from '../../utils/cartUtils';
 
@@ -371,57 +371,37 @@ const RequestForm = ({
 
   const lock = useRef(false);
 
+  const recipientEnters = order.mode === 'gift' && order.gift?.deliveryMethod === 'recipient';
+  const [giftAddressStatus, setGiftAddressStatus] = useState<
+    'loading' | 'pending' | 'registered' | 'error'
+  >(recipientEnters ? 'loading' : 'registered');
 
-  // 선물 수령인이 별도로 등록한 배송지 확인
+
+  // 수령인 배송지 등록 여부를 서버에서 실시간 확인
   useEffect(() => {
+    if (!recipientEnters) return;
 
-    if (
-      order.gift?.deliveryMethod !==
-      'recipient'
-    ) return;
-
-    let active = true;
-
-    const loadAddress = async () => {
-
-      try {
-
-        const address =
-          await getGiftAddress(order.id);
-
-        if (!active || !address) return;
+    return subscribeGiftAddress(
+      order.uid,
+      order.id,
+      (address) => {
+        if (!address) {
+          setGiftAddressStatus('pending');
+          return;
+        }
 
         setPickup((prev) => ({
-
-          name:
-            prev.name ||
-            address.recipient,
-
-          phone:
-            prev.phone ||
-            address.phone,
-
-          address:
-            prev.address ||
+          name: prev.name || address.recipient,
+          phone: prev.phone || address.phone,
+          address: prev.address ||
             `(${address.postcode}) ${address.address} ${address.detailAddress}`,
-
         }));
 
-      } catch (err) {
-
-        console.error(err);
-
-      }
-
-    };
-
-    void loadAddress();
-
-    return () => {
-      active = false;
-    };
-
-  }, [order.id, order.gift?.deliveryMethod]);
+        setGiftAddressStatus('registered');
+      },
+      () => setGiftAddressStatus('error')
+    );
+  }, [order.uid, order.id, recipientEnters]);
 
 
   // 교환할 상품 정보
@@ -575,7 +555,7 @@ const RequestForm = ({
       return;
     }
 
-    if (!agreed || photoLoading) return;
+    if (!agreed || photoLoading || giftAddressStatus !== 'registered') return;
 
     setShowConfirm(true);
 
@@ -585,7 +565,7 @@ const RequestForm = ({
   // 신청 최종 저장
   const handleConfirm = async () => {
 
-    if (lock.current || !agreed) return;
+    if (lock.current || !agreed || giftAddressStatus !== 'registered') return;
 
     lock.current = true;
 
@@ -652,6 +632,25 @@ const RequestForm = ({
 
   };
 
+
+  // 직접 URL로 접근해도 배송지 미등록 선물은 신청 폼을 표시하지 않음
+  if (giftAddressStatus !== 'registered') {
+    return (
+      <div className="request-page inner">
+        <BackLink
+          to={orderPath(order.id)}
+          label="주문 상세로 돌아가기"
+        />
+        <p role={giftAddressStatus === 'error' ? 'alert' : 'status'}>
+          {giftAddressStatus === 'loading'
+            ? '선물 배송지를 확인하고 있습니다.'
+            : giftAddressStatus === 'pending'
+              ? '받는 분의 배송지 등록 후 교환·반품을 신청할 수 있습니다.'
+              : '배송지 정보를 확인하지 못했습니다. 주문 상세에서 다시 확인해 주세요.'}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="request-page inner">

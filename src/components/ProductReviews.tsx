@@ -45,12 +45,8 @@ export const ProductReviews = ({ productId }: ProductReviewsProps) => {
 
     // 실제 사이트 회원 구매평은 기존 Firebase 구독을 유지
     useEffect(() => {
-        setReviews([]);
-        setLoading(true);
-        setError('');
-        setTab(null);
-
         return subscribeProductReviews(
+            
             productId,
             (data) => {
                 setReviews(data);

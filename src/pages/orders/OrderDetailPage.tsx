@@ -213,13 +213,8 @@ const OrderDetailContent = ({
     const [giftError, setGiftError] =
         useState('');
 
-    // 선물 배송지 정보 불러오기
     // 선물 배송지 정보 실시간 조회
     useEffect(() => {
-
-        setGiftAddress(null);
-        setGiftError('');
-        setGiftLoading(recipientEnters);
 
         if (!recipientEnters) return;
 

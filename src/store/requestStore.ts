@@ -189,6 +189,17 @@ export const createRequest = async ({
             );
         }
 
+        // 수령인이 배송지를 입력하는 선물은 등록 완료 후에만 신청 가능
+        if (order.mode === 'gift' && order.gift?.deliveryMethod === 'recipient') {
+            const addressSnapshot = await transaction.get(
+                doc(orderRef, 'giftDelivery', 'address')
+            );
+
+            if (!addressSnapshot.exists()) {
+                throw new Error('받는 분의 배송지 등록 후 신청할 수 있습니다.');
+            }
+        }
+
         const item = order.items[itemIndex];
 
         if (!item) {

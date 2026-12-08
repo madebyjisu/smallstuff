@@ -21,8 +21,7 @@ const app = initializeApp(firebaseConfig);
 const siteKey =
   import.meta.env.VITE_RECAPTCHA_SITE_KEY;
 
-// 로컬 개발 환경에서만 디버그 모드 활성화
-// 로컬 환경에서만 App Check 디버그 모드 활성화
+// 로컬 개발 환경에서만 App Check 디버그 모드 활성화
 if (
   ['localhost', '127.0.0.1'].includes(
     window.location.hostname
