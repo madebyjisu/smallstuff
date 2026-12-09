@@ -755,3 +755,15 @@
         }
     }
 }
+
+// 반응형 헤더 아이콘 시각적 크기 통일
+@media (max-width: 1279px) {
+    .header {
+        .header-mobile-actions {
+            a:not(.mobile-cart) img {
+                transform: scale(1.6);
+                transform-origin: center;
+            }
+        }
+    }
+}

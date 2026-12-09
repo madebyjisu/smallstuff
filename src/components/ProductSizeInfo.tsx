@@ -52,6 +52,28 @@ interface ProductSizeContentProps
     petError: string;
 }
 
+// 상품별로 크롭한 측정 안내 이미지를 표시합니다.
+const MeasurementGuide = ({ variant, isClothing }: {
+    variant: ProductVariant;
+    isClothing: boolean;
+}) => {
+    const [failed, setFailed] = useState(false);
+    const src = variant.measurementGuideImage || null;
+    const alt = isClothing
+        ? '의류 측정 안내: 목둘레, 가슴둘레, 등길이'
+        : '계단 측정 안내: 한 단 높이, 전체 높이, 폭';
+
+    return (
+        <div className="measurement-guide">
+            {src && !failed ? (
+                <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} />
+            ) : (
+                <p>{alt}</p>
+            )}
+        </div>
+    );
+};
+
 // 상품 실측표 및 반려견 치수 비교
 const ProductSizeContent = ({
     productType,
@@ -405,25 +427,21 @@ const ProductSizeContent = ({
             id="detail-size-section"
         >
 
-            {/* 상품 실측표 */}
-            <SectionTitle
-                title={isClothing ? 'size' : 'size info'}
-            />
-
             <div className="size-info-content">
-
-                {/* 치수 측정 안내 */}
-                <div className="measurement-guide">
-                    <p>
-                        {isClothing
-                            ? '가슴둘레 / 등길이 / 목둘레'
-                            : '한 단 높이 / 전체 높이 / 폭'}
-                    </p>
+                {/* 두 제목과 두 콘텐츠 영역의 시작선을 맞춤 */}
+                <div className="size-guide-title">
+                    <SectionTitle title={isClothing ? 'size' : 'size info'} />
                 </div>
+                <h3 className="size-table-title">상품 실측표</h3>
+
+                <MeasurementGuide
+                    key={selectedVariant.id}
+                    variant={selectedVariant}
+                    isClothing={isClothing}
+                />
 
                 {/* 실측표 영역 */}
                 <div className="size-table-area">
-                    <h3>상품 실측표</h3>
 
                     {/* 이전 구매 상품 참고 사이즈 */}
                     {isClothing && (

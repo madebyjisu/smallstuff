@@ -72,6 +72,7 @@ export interface ProductVariant {
   stairs: StairMeasurements | null
   observedOn: string
   measurementSourceUrl: string | null
+  measurementGuideImage?: string | null
   possibleRelatedSourceIds: string[]
 }
 

@@ -9,14 +9,30 @@
         display: grid;
         grid-template-columns:
             minmax(0, 535fr) minmax(0, 1140fr);
-        gap: 45px;
-
-        margin-top: 22px;
+        grid-template-areas:
+            'guide-title table-title'
+            'guide table';
+        column-gap: 45px;
+        row-gap: 22px;
         align-items: start;
+    }
+
+    .size-guide-title {
+        grid-area: guide-title;
+        align-self: center;
+        min-width: 0;
+    }
+
+    .size-table-title {
+        grid-area: table-title;
+        align-self: center;
+        @include ds.text-style(detail-title-semibold);
+        margin: 0;
     }
 
     // 치수 측정 안내 이미지 영역
     .measurement-guide {
+        grid-area: guide;
         width: 100%;
         aspect-ratio: 535 / 400;
 
@@ -24,10 +40,20 @@
         align-items: center;
         justify-content: center;
 
-        background-color: ds.$color-disabled-surface;
+        background-color: #fff;
         border: 1px solid ds.$color-field-border;
+        overflow: hidden;
+
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
 
         p {
+            padding: 16px;
+            text-align: center;
             @include ds.text-style(detail-title);
             color: ds.$color-muted;
         }
@@ -35,13 +61,8 @@
 
     // 상품 실측표 영역
     .size-table-area {
+        grid-area: table;
         min-width: 0;
-        padding-top: 28px;
-
-        h3 {
-            @include ds.text-style(detail-title-semibold);
-            margin-bottom: 27px;
-        }
     }
 
     // 표 영역이 넘칠 경우 가로 스크롤
@@ -466,9 +487,8 @@
             grid-template-columns:
                 minmax(0, 1fr) minmax(0, 2fr);
 
-            gap: 24px;
-
-            margin-top: 20px;
+            column-gap: 24px;
+            row-gap: 20px;
         }
 
         .measurement-guide {
@@ -478,12 +498,8 @@
             }
         }
 
-        .size-table-area {
-            padding-top: 0;
-
-            h3 {
-                margin-bottom: 20px;
-            }
+        .size-table-title {
+            margin: 0;
         }
 
         // 참고 사이즈
@@ -557,23 +573,21 @@
         // 측정 안내 및 실측표 세로 배치
         .size-info-content {
             grid-template-columns: 1fr;
-
-            gap: 24px;
-
-            margin-top: 16px;
+            grid-template-areas:
+                'guide-title'
+                'guide'
+                'table-title'
+                'table';
+            gap: 16px;
         }
 
         .measurement-guide {
             aspect-ratio: 535 / 400;
         }
 
-        .size-table-area {
-
-            h3 {
-                @include ds.text-style(info-semibold);
-
-                margin-bottom: 16px;
-            }
+        .size-table-title {
+            @include ds.text-style(info-semibold);
+            margin: 0;
         }
 
         // 참고 사이즈
@@ -749,6 +763,11 @@
 
         .size-info-content {
             grid-template-columns: 1fr;
+            grid-template-areas:
+                'guide-title'
+                'guide'
+                'table-title'
+                'table';
         }
 
         .measurement-guide {

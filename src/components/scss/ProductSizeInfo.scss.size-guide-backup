@@ -1,0 +1,760 @@
+@use '../../styles' as ds;
+
+.product-size-info {
+    width: 100%;
+    margin-top: 155px;
+
+    // 실측표 전체 영역
+    .size-info-content {
+        display: grid;
+        grid-template-columns:
+            minmax(0, 535fr) minmax(0, 1140fr);
+        gap: 45px;
+
+        margin-top: 22px;
+        align-items: start;
+    }
+
+    // 치수 측정 안내 이미지 영역
+    .measurement-guide {
+        width: 100%;
+        aspect-ratio: 535 / 400;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+
+        background-color: ds.$color-disabled-surface;
+        border: 1px solid ds.$color-field-border;
+
+        p {
+            @include ds.text-style(detail-title);
+            color: ds.$color-muted;
+        }
+    }
+
+    // 상품 실측표 영역
+    .size-table-area {
+        min-width: 0;
+        padding-top: 28px;
+
+        h3 {
+            @include ds.text-style(detail-title-semibold);
+            margin-bottom: 27px;
+        }
+    }
+
+    // 표 영역이 넘칠 경우 가로 스크롤
+    .table-scroll {
+        width: 100%;
+        overflow-x: auto;
+    }
+
+
+    // ========================================
+    // 참고 사이즈 선택 영역
+    // ========================================
+
+    .reference-size {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+
+        min-width: 0;
+
+        margin-bottom: 24px;
+        padding: 24px;
+
+        background-color: ds.$color-subtle-surface;
+
+        // 참고 사이즈 제목 및 해제 버튼
+        .reference-size-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+
+            h4 {
+                @include ds.text-style(info-semibold);
+            }
+        }
+
+        // 조회 및 빈 상태 안내
+        .reference-size-notice {
+            @include ds.text-style(body);
+            color: ds.$color-muted;
+        }
+
+        select {
+            width: 100%;
+            min-width: 0;
+        }
+    }
+
+    // 선택한 참고 상품
+    .reference-product {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+
+        min-width: 0;
+        padding-top: 4px;
+    }
+
+    // 참고 상품 이미지
+    .reference-product-image {
+        width: 100px;
+        height: 100px;
+
+        flex-shrink: 0;
+        overflow: hidden;
+
+        background-color: ds.$color-image-footer;
+
+        img {
+            display: block;
+
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+        }
+    }
+
+    // 참고 상품 정보
+    .reference-product-info {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        min-width: 0;
+
+        h5 {
+            @include ds.text-style(detail-title);
+            overflow-wrap: anywhere;
+        }
+
+        p {
+            @include ds.text-style(body);
+            color: ds.$color-muted;
+        }
+    }
+
+    // 참고 상품 치수
+    .reference-measurements {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+
+        span {
+            @include ds.text-style(body);
+            color: ds.$color-text;
+        }
+    }
+
+
+    // ========================================
+    // 상품 실측표 및 비교표
+    // ========================================
+
+    // 실측표 및 비교표 공통 스타일
+    .size-table,
+    .compare-table {
+        width: 100%;
+        border-collapse: collapse;
+
+        @include ds.text-style(body);
+
+        th,
+        td {
+            padding: 20px 12px;
+
+            text-align: center;
+            vertical-align: middle;
+
+            border-bottom:
+                1px solid ds.$color-field-border;
+        }
+
+        th {
+            font-weight: 600;
+        }
+
+        thead {
+            background-color:
+                ds.$color-disabled-surface;
+        }
+    }
+
+    // 상품 실측표 전용 스타일
+    .size-table {
+
+        // 참고 상품 실측값 열
+        .reference-column {
+            background-color:
+                ds.$color-subtle-surface;
+
+            font-weight: 600;
+
+            border-left:
+                1px solid ds.$color-field-border;
+
+            border-right:
+                1px solid ds.$color-field-border;
+
+            small {
+                display: block;
+                margin-top: 4px;
+
+                @include ds.text-style(caption);
+                color: ds.$color-muted;
+            }
+        }
+
+        // 현재 선택 또는 추천 사이즈 헤더
+        th.active-size {
+            background-color: ds.$color-action;
+            color: ds.$color-surface;
+
+            font-weight: 600;
+
+            // 선택 및 추천 문구
+            .size-state-label {
+                display: block;
+
+                margin-top: 4px;
+
+                @include ds.text-style(caption);
+                color: ds.$color-surface;
+            }
+        }
+
+        // 참고 사이즈와 가장 가까운 치수
+        td.reference-closest {
+            background-color:
+                ds.$color-image-footer;
+
+            color: ds.$color-action;
+
+            .measurement-value {
+                font-weight: 600;
+
+                text-decoration: underline;
+                text-underline-offset: 4px;
+            }
+        }
+
+        // 참고 상품과의 실측 차이
+        .reference-difference {
+            display: block;
+
+            margin-top: 6px;
+
+            @include ds.text-style(caption);
+            color: ds.$color-muted;
+        }
+    }
+
+    // 계단 실측표 안내
+    .size-notice {
+        margin-top: 12px;
+
+        text-align: right;
+
+        @include ds.text-style(caption);
+        color: ds.$color-muted;
+    }
+
+
+    // ========================================
+    // 사이즈 강조 표시 안내
+    // ========================================
+
+    .reference-legend {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+
+        margin-top: 16px;
+
+        p {
+            @include ds.text-style(caption);
+
+            color: ds.$color-muted;
+            text-align: right;
+        }
+    }
+
+    .reference-legend-items {
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 16px;
+
+        >span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+
+            @include ds.text-style(caption);
+            color: ds.$color-muted;
+        }
+
+        i {
+            display: block;
+
+            width: 12px;
+            height: 12px;
+
+            flex-shrink: 0;
+        }
+
+        // 참고 사이즈와 가장 가까운 치수
+        .legend-reference {
+            background-color:
+                ds.$color-image-footer;
+        }
+
+        // 선택 또는 추천 사이즈
+        .legend-selected {
+            background-color:
+                ds.$color-action;
+        }
+    }
+
+
+    // ========================================
+    // 반려견 실측 비교 영역
+    // ========================================
+
+    .measurement-section {
+        margin-top: 76px;
+
+        .measurement-box {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+
+            margin-top: 22px;
+            padding: 40px 50px;
+
+            background-color:
+                ds.$color-disabled-surface;
+        }
+    }
+
+    // 반려견 정보 및 수정 버튼
+    .measurement-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+
+        .measurement-summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+
+            @include ds.text-style(info);
+        }
+    }
+
+    // 반려견 치수 입력
+    .measurement-form {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 24px;
+    }
+
+    // 치수 입력창 목록
+    .measurement-fields {
+        width: 100%;
+
+        display: grid;
+
+        grid-template-columns:
+            repeat(auto-fit, minmax(180px, 1fr));
+
+        gap: 24px;
+    }
+
+    // 개별 치수 입력창
+    .measurement-field {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        label {
+            @include ds.text-style(body-semibold);
+        }
+    }
+
+    // 치수 입력 및 단위 표시
+    .measurement-input {
+        position: relative;
+
+        input {
+            padding-right: 48px;
+        }
+
+        >span {
+            position: absolute;
+
+            top: 50%;
+            right: 20px;
+
+            transform: translateY(-50%);
+
+            color: ds.$color-muted;
+            pointer-events: none;
+        }
+    }
+
+    // 비교 결과 안내
+    .compare-notice {
+        @include ds.text-style(caption);
+
+        color: ds.$color-muted;
+        text-align: right;
+    }
+
+    // 추천 사이즈 안내
+    .size-recommendation {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+
+        h3 {
+            @include ds.text-style(category-semibold);
+            color: ds.$color-action;
+        }
+
+        p {
+            @include ds.text-style(body);
+            color: ds.$color-muted;
+        }
+
+        .size-sold-out {
+            color: ds.$color-sale;
+        }
+    }
+
+    // 등록된 반려견 정보 안내
+    .pet-load-notice {
+        @include ds.text-style(body);
+        color: ds.$color-muted;
+    }
+
+
+}
+
+
+// ========================================
+// 태블릿 반응형
+// ========================================
+
+@media (max-width: 1279px) {
+
+    .product-size-info {
+        margin-top: 80px;
+
+        .size-info-content {
+            grid-template-columns:
+                minmax(0, 1fr) minmax(0, 2fr);
+
+            gap: 24px;
+
+            margin-top: 20px;
+        }
+
+        .measurement-guide {
+
+            p {
+                @include ds.text-style(body);
+            }
+        }
+
+        .size-table-area {
+            padding-top: 0;
+
+            h3 {
+                margin-bottom: 20px;
+            }
+        }
+
+        // 참고 사이즈
+        .reference-size {
+            padding: 20px;
+            gap: 12px;
+        }
+
+        .reference-product {
+            gap: 16px;
+        }
+
+        // 상품 실측표 및 비교표
+        .table-scroll {
+            min-width: 0;
+            max-width: 100%;
+        }
+
+        .size-table {
+            min-width: 400px;
+        }
+
+        .compare-table {
+            min-width: 350px;
+        }
+
+        .size-table,
+        .compare-table {
+
+            th,
+            td {
+                padding: 16px 10px;
+            }
+        }
+
+        // 반려견 치수 비교
+        .measurement-section {
+            margin-top: 56px;
+
+            .measurement-box {
+                padding: 32px;
+
+                gap: 24px;
+            }
+        }
+
+        .measurement-fields {
+            grid-template-columns:
+                repeat(2, minmax(0, 1fr));
+
+            gap: 20px;
+        }
+    }
+}
+
+
+// ========================================
+// 모바일 반응형
+// ========================================
+
+@media (max-width: 767px) {
+
+    .product-size-info {
+        margin-top: 48px;
+
+        .section-title h2 {
+            font-size: 20px;
+            line-height: 1.4;
+        }
+
+        // 측정 안내 및 실측표 세로 배치
+        .size-info-content {
+            grid-template-columns: 1fr;
+
+            gap: 24px;
+
+            margin-top: 16px;
+        }
+
+        .measurement-guide {
+            aspect-ratio: 535 / 400;
+        }
+
+        .size-table-area {
+
+            h3 {
+                @include ds.text-style(info-semibold);
+
+                margin-bottom: 16px;
+            }
+        }
+
+        // 참고 사이즈
+        .reference-size {
+            padding: 16px;
+
+            margin-bottom: 20px;
+        }
+
+        .reference-size-heading {
+            flex-wrap: wrap;
+        }
+
+        .reference-product {
+            gap: 12px;
+        }
+
+        .reference-product-image {
+            width: 80px;
+            height: 80px;
+        }
+
+        .reference-product-info {
+
+            h5 {
+                @include ds.text-style(info);
+            }
+
+            p {
+                @include ds.text-style(caption);
+            }
+        }
+
+        .reference-measurements {
+            gap: 4px 12px;
+
+            span {
+                @include ds.text-style(caption);
+            }
+        }
+
+        // 실측표 및 비교표
+        .table-scroll {
+            overflow-x: auto;
+
+            overscroll-behavior-inline: contain;
+        }
+
+        .size-table,
+        .compare-table {
+
+            th,
+            td {
+                padding: 14px 10px;
+
+                font-size: 12px;
+                line-height: 1.5;
+
+                white-space: nowrap;
+            }
+        }
+
+        .size-table {
+
+            .reference-column {
+                min-width: 90px;
+            }
+        }
+
+        // 사이즈 강조 표시 안내
+        .reference-legend {
+            gap: 8px;
+
+            p {
+                text-align: left;
+
+                word-break: keep-all;
+            }
+        }
+
+        .reference-legend-items {
+            justify-content: flex-start;
+
+            gap: 12px;
+        }
+
+        .size-notice {
+            text-align: left;
+        }
+
+        // 반려견 치수 비교 영역
+        .measurement-section {
+            margin-top: 40px;
+
+            .measurement-box {
+                padding: 20px 16px;
+
+                margin-top: 16px;
+                gap: 24px;
+            }
+        }
+
+        .measurement-header {
+            flex-direction: column;
+            align-items: stretch;
+
+            gap: 16px;
+
+            .measurement-summary {
+                gap: 8px 16px;
+
+                @include ds.text-style(body);
+            }
+
+            >.button {
+                width: 100% !important;
+            }
+        }
+
+        // 치수 입력창 1열 배치
+        .measurement-fields {
+            grid-template-columns: 1fr;
+
+            gap: 16px;
+        }
+
+        .measurement-form {
+            align-items: stretch;
+
+            gap: 20px;
+
+            >.button {
+                width: 100% !important;
+            }
+        }
+
+        .measurement-input {
+
+            >span {
+                right: 14px;
+            }
+        }
+
+        // 추천 사이즈
+        .size-recommendation {
+
+            h3 {
+                font-size: 20px;
+                line-height: 1.4;
+            }
+
+            p {
+                word-break: keep-all;
+            }
+        }
+
+        .compare-notice {
+            text-align: left;
+
+            word-break: keep-all;
+        }
+    }
+}
+
+
+// ========================================
+// 가로 폭이 좁은 태블릿
+// ========================================
+
+@media (min-width: 768px) and (max-width: 899px) {
+
+    .product-size-info {
+
+        .size-info-content {
+            grid-template-columns: 1fr;
+        }
+
+        .measurement-guide {
+            max-width: 480px;
+
+            margin-inline: auto;
+        }
+    }
+}

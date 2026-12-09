@@ -1,0 +1,190 @@
+[
+  {
+    "image": "size-guide/clothing/quilted-walk-jacket.webp",
+    "source": "06e0bbea5421478e.webp",
+    "variants": 3,
+    "products": [
+      "Quilted walk jacket"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/walk-jacket.webp",
+    "source": "18ea4ad7b6368147.webp",
+    "variants": 13,
+    "products": [
+      "Walk jacket Mustard",
+      "Walk jacket Lavender",
+      "Walk jacket Mint",
+      "Walk jacket Blue",
+      "Walk jacket Gray",
+      "Walk jacket Orange",
+      "Walk jacket Oatmeal",
+      "Walk jacket Pale pink",
+      "Walk jacket Brown",
+      "Cool touch Walk jacket",
+      "Cool touch Walk jacket Pink pop"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/striped-sleeveless.webp",
+    "source": "256e5d7b4bcb82cf.webp",
+    "variants": 3,
+    "products": [
+      "Striped sleeveless"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/hooded-anorak-gray-beige.webp",
+    "source": "2c39684bd2bb0efc.webp",
+    "variants": 1,
+    "products": [
+      "Hooded anorak Gray beige"
+    ]
+  },
+  {
+    "image": "size-guide/stairs/dig-step.webp",
+    "source": "3ec660f2313d4121.webp",
+    "variants": 8,
+    "products": [
+      "Dig step",
+      "Dig step vegan leather"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/lambswool-sweater.webp",
+    "source": "5125743e3d1bc8c1.webp",
+    "variants": 2,
+    "products": [
+      "Lambswool sweater Lemon",
+      "Lambswool sweater Pale blue"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/striped-tshirt.webp",
+    "source": "74857547b2c1e8e1.webp",
+    "variants": 9,
+    "products": [
+      "Striped t-shirt Candy pink",
+      "Striped t-shirt"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/pajama-shirt.webp",
+    "source": "7ab1a93fa44771cf.webp",
+    "variants": 4,
+    "products": [
+      "Check Cotton Pajama Shirt",
+      "Candy stripe pajama shirts"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/hooded-shell-jacket.webp",
+    "source": "7e93a41de5a1ff24.webp",
+    "variants": 4,
+    "products": [
+      "Hooded Shell Jacket Red",
+      "Hooded anorak"
+    ]
+  },
+  {
+    "image": "size-guide/stairs/dig-step-boucle.webp",
+    "source": "93f3b287aa137273.webp",
+    "variants": 3,
+    "products": [
+      "Dig step boucle"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/adventure-poncho.webp",
+    "source": "9546e59fc285a56b.webp",
+    "variants": 2,
+    "products": [
+      "Adventure poncho raincoat Pink",
+      "Adventure poncho raincoat Navy"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/aerocool-vest.webp",
+    "source": "a71d14b12e14627f.webp",
+    "variants": 1,
+    "products": [
+      "Aerocool vest Lavender"
+    ]
+  },
+  {
+    "image": "size-guide/stairs/dig-step-3.webp",
+    "source": "b8cd24a8dcf1807a.webp",
+    "variants": 4,
+    "products": [
+      "Dig step 3"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/city-walk-rain-poncho.webp",
+    "source": "be53a9fd3bb0d0f0.webp",
+    "variants": 3,
+    "products": [
+      "City Walk Rain Poncho"
+    ]
+  },
+  {
+    "image": "size-guide/stairs/extended-step.webp",
+    "source": "c901442233a7e463.jpg",
+    "variants": 8,
+    "products": [
+      "Extended step",
+      "Extended step Vegan leather"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/fleece-all-in-one.webp",
+    "source": "c99e0095f9235b42.webp",
+    "variants": 3,
+    "products": [
+      "Fleece all-in-one"
+    ]
+  },
+  {
+    "image": "size-guide/stairs/plump-step.webp",
+    "source": "caf02e78b676c733.webp",
+    "variants": 7,
+    "products": [
+      "Plump step",
+      "Plump step fur"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/terry-bath-robe.webp",
+    "source": "d2c540bf54d97b80.webp",
+    "variants": 1,
+    "products": [
+      "Terry bath robe"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/fleece-all-in-one-pink.webp",
+    "source": "e92904fe7b0ded2c.webp",
+    "variants": 1,
+    "products": [
+      "Fleece all-in-one Pink lavender"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/heat-layer-all-in-one.webp",
+    "source": "ee4b2d15a0fc562c.webp",
+    "variants": 5,
+    "products": [
+      "Heat Layer All-in-One"
+    ]
+  },
+  {
+    "image": "size-guide/clothing/wellon-puffer-vest.webp",
+    "source": "fc0d4493eecb2abd.webp",
+    "variants": 3,
+    "products": [
+      "Wellon down puffer vest Pale blue",
+      "Wellon down puffer vest Black",
+      "Wellon down puffer vest Burgundy"
+    ]
+  }
+]
