@@ -10,7 +10,7 @@ export const WELCOME_COUPON_CODE = 'WELCOME2000';
 export const WELCOME_COUPON_AMOUNT = 2000;
 
 export const EVENT_COUPON_CODE = 'THANKYOU1000';
-export const EVENT_COUPON_AMOUNT = 1000;
+export const EVENT_COUPON_AMOUNT = 30000;
 
 // 기본등급 적립률
 export const POINT_EARN_RATE = 0.01;
@@ -26,9 +26,9 @@ export const COUPONS = [
     },
     {
         code: EVENT_COUPON_CODE,
-        name: '추가 할인 쿠폰',
+        name: '선물 할인 쿠폰 (시연용)',
         amount: EVENT_COUPON_AMOUNT,
-        description: '회원당 1회 사용 가능',
+        description: '회원당 1회 사용 · 남은 금액은 결제 후 적립금으로 지급',
     },
 ] as const;
 
@@ -64,6 +64,10 @@ export const getMemberCoupons = (
 };
 
 
+// 선물 쿠폰만 상품금액 미만 주문에도 사용 가능 (배송비 제외).
+export const canUseCoupon = (coupon: { code: CouponCode; amount: number }, totalPrice: number) =>
+    coupon.code === EVENT_COUPON_CODE ? totalPrice > 0 : totalPrice >= coupon.amount;
+
 // 쿠폰 및 적립금 계산
 export const calculateBenefits = (
     totalPrice: number,
@@ -86,11 +90,12 @@ export const calculateBenefits = (
     ).find((coupon) =>
         coupon.code === selectedCode &&
         !coupon.used &&
-        totalPrice >= coupon.amount
+        canUseCoupon(coupon, totalPrice)
     );
 
-    const couponDiscount =
-        selectedCoupon?.amount ?? 0;
+    const couponDiscount = selectedCoupon ? Math.min(totalPrice, selectedCoupon.amount) : 0;
+    const couponRemainderPoints = selectedCoupon?.code === EVENT_COUPON_CODE
+        ? selectedCoupon.amount - couponDiscount : 0;
 
     // 쿠폰 할인 후 상품 금액
     const discountedPrice =
@@ -133,6 +138,7 @@ export const calculateBenefits = (
     return {
         couponCode: selectedCoupon?.code ?? null,
         couponDiscount,
+        couponRemainderPoints,
         maxUsablePoints,
         usedPoints,
         merchandiseTotal,
@@ -141,3 +147,6 @@ export const calculateBenefits = (
     };
 
 };
+// SMALLSTUFF_FEEDBACK_V2_20261211
+
+// SMALLSTUFF_FEEDBACK_V3_20261211

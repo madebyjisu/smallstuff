@@ -47,7 +47,6 @@ const secondaryMenus = [
 // PC 메뉴
 const desktopMenus = [
     ...primaryMenus,
-    { name: 'White (기본등급)', path: null },
     ...secondaryMenus,
 ];
 
@@ -112,23 +111,17 @@ export const MyPageSidebar = () => {
                 <ul>
                     {desktopMenus.map((item) => (
                         <li key={item.name}>
-
-                            {item.path ? (
-                                <NavLink
-                                    to={item.path}
-                                    end
-                                    className={
-                                        isCurrentMenu(item.path)
-                                            ? 'active'
-                                            : ''
-                                    }
-                                >
-                                    {item.name}
-                                </NavLink>
-                            ) : (
-                                <span>{item.name}</span>
-                            )}
-
+                            <NavLink
+                                to={item.path}
+                                end
+                                className={
+                                    isCurrentMenu(item.path)
+                                        ? 'active'
+                                        : ''
+                                }
+                            >
+                                {item.name}
+                            </NavLink>
                         </li>
                     ))}
                 </ul>
@@ -253,3 +246,4 @@ export const MyPageSidebar = () => {
         </aside>
     );
 };
+// SMALLSTUFF_FEEDBACK_V2_20261211

@@ -464,7 +464,6 @@ const CartContent = () => {
                             <div className="cart-list-header">
                                 <span>상품 정보</span>
                                 <span>주문금액</span>
-                                <span>배송 정보</span>
                             </div>
 
                             <div className="cart-items">
@@ -694,7 +693,6 @@ const CartRow = ({
         discount,
         isSoldOut,
         canPurchase,
-        shipping,
     } = details;
 
     const detailPath =
@@ -880,19 +878,6 @@ const CartRow = ({
 
             </div>
 
-            {/* 배송 정보 */}
-            <div className="cart-shipping">
-
-                <strong>택배</strong>
-
-                {shipping?.label && (
-                    <span>{shipping.label}</span>
-                )}
-
-                <span>70,000원 이상 무료 배송</span>
-
-            </div>
-
         </article>
     );
 };
@@ -990,3 +975,4 @@ const CartWishlist = () => {
         </section>
     );
 };
+// SMALLSTUFF_FEEDBACK_20261211

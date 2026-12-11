@@ -1,4 +1,9 @@
 import { Link, useNavigate } from 'react-router-dom';
+import { Swiper, SwiperSlide } from 'swiper/react';
+import { A11y, Navigation, Pagination } from 'swiper/modules';
+import 'swiper/css';
+import 'swiper/css/navigation';
+import 'swiper/css/pagination';
 import { Button } from '../../components/Button';
 import { SectionTitle } from '../../components/SectionTitle';
 import { ProductCard } from '../../components/ProductCard';
@@ -81,6 +86,8 @@ export const HomePage = () => {
         <div className="home-page">
 
             {/* 메인 비주얼 */}
+            <Swiper className="home-banner-slider" modules={[A11y, Navigation, Pagination]} navigation pagination={{ clickable: true }} speed={550} aria-label="메인 배너">
+                <SwiperSlide>
             <section className="home-visual">
                 <div className="inner">
                     <div className="visual-content">
@@ -97,6 +104,23 @@ export const HomePage = () => {
                     </div>
                 </div>
             </section>
+                </SwiperSlide>
+                {[
+                    { id: 'clothing', title: '매일을 함께하는 편안한 옷', label: 'Clothing', image: '/images/home/category-clothing.jpg' },
+                    { id: 'home', title: '반려견과 함께하는 편안한 공간', label: 'Living', image: '/images/home/category-home.png' },
+                ].map((banner) => (
+                    <SwiperSlide key={banner.id}>
+                        <section className="home-visual home-visual-category">
+                            <div className="banner-category-content">
+                                <p>{banner.label}</p>
+                                <h2>{banner.title}</h2>
+                                <Button width={240} onClick={() => navigate(categoryPath(banner.id))}>상품 보러가기</Button>
+                            </div>
+                            <img className="banner-category-image" src={banner.image} alt={banner.label} loading="lazy" />
+                        </section>
+                    </SwiperSlide>
+                ))}
+            </Swiper>
 
             <div className="inner home-content">
 
@@ -176,3 +200,4 @@ export const HomePage = () => {
         </div>
     );
 };
+// SMALLSTUFF_FEEDBACK_20261211

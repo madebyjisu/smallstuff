@@ -55,7 +55,7 @@ export const PointsPage = () => {
     // 총 적립 및 사용 금액
     const totalEarned = orders.reduce(
         (sum, order) =>
-            sum + (order.benefits?.earnedPoints ?? 0),
+            sum + (order.benefits?.earnedPoints ?? 0) + (order.benefits?.couponRemainderPoints ?? 0),
         0
     );
 
@@ -81,6 +81,7 @@ export const PointsPage = () => {
 
         const used =
             order.benefits.usedPoints;
+        const remainder = order.benefits.couponRemainderPoints ?? 0;
 
         return [
 
@@ -90,6 +91,14 @@ export const PointsPage = () => {
                 date,
                 description: '상품 구매 적립',
                 amount: earned,
+            }] : []),
+
+            ...(remainder > 0 ? [{
+                id: `${order.id}-coupon-remainder`,
+                type: 'earn' as const,
+                date,
+                description: '선물 쿠폰 잔액 적립',
+                amount: remainder,
             }] : []),
 
             ...(used > 0 ? [{
@@ -270,3 +279,4 @@ export const PointsPage = () => {
     );
 
 };
+// SMALLSTUFF_FEEDBACK_V3_20261211

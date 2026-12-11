@@ -1,4 +1,5 @@
 import type { ChangeEvent } from 'react';
+import { formatPhone, phoneDigits } from '../utils/phone';
 
 interface InputProps {
   type?: 'text' | 'password' | 'email' | 'number' | 'tel' | 'search';
@@ -41,13 +42,31 @@ export const Input = ({
       id={id}
       name={name}
       type={type}
-      value={value}
+      value={type === 'tel' && value !== undefined ? formatPhone(value) : value}
+      inputMode={type === 'tel' ? 'numeric' : undefined}
+      maxLength={type === 'tel' ? 13 : undefined}
+      autoComplete={type === 'tel' ? 'tel' : undefined}
       placeholder={placeholder}
       style={{ width: width }}
       disabled={disabled}
       readOnly={readOnly}
       required={required}
-      onChange={onChange}
+      onChange={type === 'tel' ? (e) => {
+        const input = e.currentTarget;
+        const before = value === undefined ? '' : phoneDigits(value);
+        let digits = phoneDigits(input.value);
+        // A backspace on a separator should delete the adjacent digit, not restore the separator forever.
+        const inputType = (e.nativeEvent as InputEvent).inputType;
+        if (digits === before && inputType === 'deleteContentBackward' && input.value.length < formatPhone(before).length) {
+          const at = phoneDigits(input.value.slice(0, input.selectionStart ?? input.value.length)).length;
+          if (at > 0) digits = digits.slice(0, at - 1) + digits.slice(at);
+        }
+        input.value = digits;
+        onChange?.(e);
+        // React restores the controlled formatted value; also support unchanged state/extra-digit attempts.
+        input.value = formatPhone(digits);
+      } : onChange}
     />
   );
 };
+// SMALLSTUFF_FEEDBACK_V2_20261211

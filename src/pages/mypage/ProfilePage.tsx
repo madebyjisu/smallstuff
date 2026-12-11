@@ -21,6 +21,8 @@ import { auth, db } from '../../firebase/config';
 import { Button } from '../../components/Button';
 import { Input } from '../../components/Input';
 import { MemberProfile } from '../../components/MemberProfile';
+import { DeliveryAddressFields } from '../../components/DeliveryAddressFields';
+import { emptyDelivery, readDelivery, cleanDelivery, validDelivery } from '../../utils/defaultDelivery';
 
 import type { BuyerInfo } from '../../types/checkout';
 
@@ -92,6 +94,8 @@ const ProfileContent = ({
             email: user.email || '',
 
         });
+
+    const [defaultDelivery, setDefaultDelivery] = useState(emptyDelivery);
 
     // 주문자 정보 조회 상태
     const [buyerLoading, setBuyerLoading] =
@@ -165,6 +169,7 @@ const ProfileContent = ({
                 if (snapshot.exists()) {
 
                     const data = snapshot.data();
+                    setDefaultDelivery(readDelivery(data.defaultAddress));
 
                     setBuyer({
 
@@ -357,6 +362,12 @@ const ProfileContent = ({
 
         };
 
+        const delivery = cleanDelivery(defaultDelivery);
+        if (!validDelivery(delivery)) {
+            setFeedback({ action: 'buyer', message: '기본 배송지의 우편번호, 주소, 상세주소를 확인해 주세요.', error: true });
+            return;
+        }
+
         // 입력 정보 확인
         if (
             !data.name ||
@@ -389,13 +400,13 @@ const ProfileContent = ({
                     'buyer'
                 );
 
-                await setDoc(buyerRef, data);
+                await setDoc(buyerRef, { ...data, defaultAddress: delivery }, { merge: true });
 
                 setBuyer(data);
 
             },
 
-            '주문자 정보가 저장되었습니다.',
+            '기본 주문자 정보와 배송지가 저장되었습니다.',
 
             '주문자 정보를 저장하지 못했습니다.'
 
@@ -688,6 +699,11 @@ const ProfileContent = ({
 
                             </div>
 
+                            <div className="profile-default-delivery">
+                                <h3>기본 배송지</h3>
+                                <p className="profile-notice">이름·연락처·이메일과 함께 저장됩니다. 일반 주문서에 자동 입력되며 선물 주문에는 적용되지 않습니다.</p>
+                                <DeliveryAddressFields prefix="profile-default" value={defaultDelivery} disabled={!!busy} onChange={value => { setDefaultDelivery(value); setFeedback(null); }} />
+                            </div>
                             {renderFeedback('buyer')}
 
                             <div className="profile-actions">
@@ -763,3 +779,6 @@ const ProfileContent = ({
         </div>
     );
 };
+// SMALLSTUFF_FEEDBACK_20261211
+
+// SMALLSTUFF_FEEDBACK_V2_20261211

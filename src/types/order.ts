@@ -58,6 +58,8 @@ export interface OrderBenefits {
     couponDiscount: number;
     usedPoints: number;
     earnedPoints: number;
+    // 선물 쿠폰의 미사용 잔액 (기존 주문에는 없음)
+    couponRemainderPoints?: number;
 }
 
 export const PAYMENT_LABELS: Record<PaymentMethod, string> = {
@@ -65,3 +67,5 @@ export const PAYMENT_LABELS: Record<PaymentMethod, string> = {
     bank: '무통장입금',
     naverPay: 'Npay',
 };
+
+// SMALLSTUFF_FEEDBACK_V3_20261211

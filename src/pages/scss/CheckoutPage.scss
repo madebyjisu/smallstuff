@@ -942,3 +942,15 @@
         }
     }
 }
+.checkout-default-delivery { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.checkout-default-delivery p { font-size: 14px; }
+
+// SMALLSTUFF_FEEDBACK_20261211
+
+.checkout-default-delivery-hint { color: #666; font-size: 14px; line-height: 1.5; }
+
+// SMALLSTUFF_FEEDBACK_V2_20261211
+
+.coupon-remainder-notice { display: block; margin-top: 6px; color: #555; font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
+
+// SMALLSTUFF_FEEDBACK_V3_20261211

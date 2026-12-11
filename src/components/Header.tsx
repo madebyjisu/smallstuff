@@ -514,11 +514,9 @@ const HeaderMain = ({
                             Mypage
                         </Link>
 
-                        <Link to={paths.cart}>
+                        <Link to={paths.cart} aria-label={`장바구니 ${cartCount}개`}>
                             Cart
-                            <span className="cart-count">
-                                {cartCount}
-                            </span>
+                            {cartCount > 0 && <span className="cart-count">{cartCount > 99 ? '99+' : cartCount}</span>}
                         </Link>
 
                         <HeaderMenu label="KR">
@@ -844,3 +842,4 @@ export const Header = () => {
         </header>
     );
 };
+// SMALLSTUFF_FEEDBACK_20261211

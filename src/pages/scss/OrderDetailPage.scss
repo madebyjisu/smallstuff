@@ -640,3 +640,44 @@
         }
     }
 }
+.order-detail-page {
+ .detail-order-product { grid-template-columns: minmax(0,277px) minmax(0,1fr); }
+ .order-shipping-editor { display: grid; gap: 12px; width: 100%; }
+ .order-shipping-editor form { display: grid; gap: 10px; max-width: 640px; }
+ .order-shipping-editor form input { width: 100%; }
+ .order-shipping-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+}
+@media(max-width:1279px) { .order-detail-page .detail-order-product { grid-template-columns: minmax(0,180px) minmax(0,1fr); } }
+@media(max-width:767px) { .order-detail-page .detail-order-product { grid-template-columns: 100px minmax(0,1fr); } }
+@media(max-width:400px) { .order-detail-page .detail-order-product { grid-template-columns: 80px minmax(0,1fr); } }
+
+// SMALLSTUFF_FEEDBACK_20261211
+
+.order-detail-page {
+  .detail-shipping-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 160px;
+    align-items: start; gap: 24px 36px;
+  }
+  .detail-shipping-panel .detail-info-list > div { grid-template-columns: minmax(76px, 112px) minmax(0, 1fr); gap: 12px; }
+  .detail-shipping-panel .detail-shipping-status { border-left: 1px solid ds.$color-field-border; padding-left: 24px; }
+  .detail-shipping-panel .order-shipping-editor { grid-column: 3; grid-row: 1; justify-items: end; }
+  .detail-shipping-panel:has(.order-shipping-editor form) .order-shipping-editor { grid-column: 1 / -1; grid-row: 2; justify-items: stretch; border-top: 1px solid ds.$color-field-border; padding-top: 24px; }
+  .detail-shipping-panel .order-shipping-editor form { width: 100%; max-width: 100%; }
+  .detail-shipping-panel .order-shipping-actions { justify-content: flex-end; }
+  .detail-shipping-panel .order-shipping-editor > p { font-size: 14px; overflow-wrap: anywhere; }
+}
+@media(max-width:1279px) {
+  .order-detail-page .detail-shipping-panel { grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 24px; }
+  .order-detail-page .detail-shipping-panel .order-shipping-editor { grid-column: 1 / -1; grid-row: auto; justify-items: end; }
+  .order-detail-page .detail-shipping-panel:has(.order-shipping-editor form) .order-shipping-editor { grid-row: auto; justify-items: stretch; }
+}
+@media(max-width:767px) {
+  .order-detail-page .detail-shipping-panel { grid-template-columns: minmax(0,1fr); gap: 20px; }
+  .order-detail-page .detail-shipping-panel .detail-shipping-status { border-left: 0; padding-left: 0; border-top: 1px solid ds.$color-field-border; padding-top: 20px; }
+  .order-detail-page .detail-shipping-panel .order-shipping-editor { justify-items: stretch; }
+  .order-detail-page .detail-shipping-panel .order-shipping-editor > .button { width: 100% !important; }
+  .order-detail-page .detail-shipping-panel .order-shipping-actions .button { flex: 1; min-width: 0; }
+}
+
+// SMALLSTUFF_FEEDBACK_V2_20261211

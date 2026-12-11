@@ -767,3 +767,13 @@
         }
     }
 }
+@media (min-width: 1280px) {
+  .header .header-right .cart-count {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; height: 20px; padding: 0 4px;
+    border-radius: 999px; background: ds.$color-action; color: ds.$color-surface;
+    font-size: 12px; line-height: 1; font-weight: 600; margin-left: 3px;
+  }
+}
+
+// SMALLSTUFF_FEEDBACK_20261211

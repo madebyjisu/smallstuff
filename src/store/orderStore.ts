@@ -250,6 +250,7 @@ export const createOrder = async ({
                 couponDiscount: calculation.couponDiscount,
                 usedPoints: calculation.usedPoints,
                 earnedPoints: calculation.earnedPoints,
+                couponRemainderPoints: calculation.couponRemainderPoints,
             },
 
             finalTotal: calculation.finalTotal,
@@ -270,7 +271,8 @@ export const createOrder = async ({
             points:
                 currentBenefits.points -
                 calculation.usedPoints +
-                calculation.earnedPoints,
+                calculation.earnedPoints +
+                calculation.couponRemainderPoints,
 
             // 신규 회원 쿠폰 사용 여부
             welcomeCouponUsed:
@@ -333,3 +335,5 @@ export const getOrder = async (orderId: string): Promise<OrderRecord | null> => 
     if (!snapshot.exists() || auth.currentUser?.uid !== uid) return null;
     return { ...snapshot.data(), id: snapshot.id } as OrderRecord;
 };
+
+// SMALLSTUFF_FEEDBACK_V3_20261211

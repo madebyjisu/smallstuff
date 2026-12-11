@@ -10,7 +10,7 @@ import {
     registerCoupon,
 } from '../../store/benefitStore';
 
-import { getMemberCoupons } from '../../utils/benefitUtils';
+import { getMemberCoupons, EVENT_COUPON_CODE } from '../../utils/benefitUtils';
 import { formatCartPrice } from '../../utils/cartUtils';
 
 import '../scss/MyPage.scss';
@@ -252,7 +252,7 @@ export const CouponsPage = () => {
                                 >
 
                                     <span className="coupon-code">
-                                        {coupon.code}
+                                        {coupon.code === EVENT_COUPON_CODE ? '1234567' : coupon.code}
                                     </span>
 
                                     <strong>
@@ -266,8 +266,9 @@ export const CouponsPage = () => {
                                     <div className="coupon-card-bottom">
 
                                         <span>
-                                            {formatCartPrice(coupon.amount)}
-                                            {' '}이상 상품 구매 시
+                                            {coupon.code === EVENT_COUPON_CODE
+                                                ? '상품금액에 사용 · 잔액은 적립금으로 지급'
+                                                : `${formatCartPrice(coupon.amount)} 이상 상품 구매 시`}
                                         </span>
 
                                         <span>
@@ -302,3 +303,6 @@ export const CouponsPage = () => {
     );
 
 };
+// SMALLSTUFF_FEEDBACK_V2_20261211
+
+// SMALLSTUFF_FEEDBACK_V3_20261211

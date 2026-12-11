@@ -14,7 +14,7 @@ import { useOrderHistoryStore } from '../store/orderHistoryStore';
 
 import { formatCartPrice, } from '../utils/cartUtils';
 
-import { paths, productPath, orderPath, } from '../router/paths';
+import { paths, productPath, orderPath, requestApplicationPath, requestCompletePath, } from '../router/paths';
 
 import { PAYMENT_LABELS, } from '../types/order';
 
@@ -640,7 +640,6 @@ const OrderHistoryCard = ({
                                     item.lineTotal
                                 )}
                             </strong>
-
                             {/* 여러 상품 또는 일부 수량 신청 시에만 표시 */}
                             {orderRequests
                                 .filter(
@@ -663,6 +662,17 @@ const OrderHistoryCard = ({
                                 ))}
 
                         </div>
+
+                        <div className="history-request-actions">
+                                {orderRequests.some(request => request.itemIndex === index) ? (
+                                    <Button variant="outline" width="100%" onClick={() => { const request = orderRequests.find(entry => entry.itemIndex === index); if (request) navigate(requestCompletePath(request.id)); }}>신청 내역 확인</Button>
+                                ) : (
+                                    <>
+                                        <Button variant="outline" width="100%" disabled={!requestsReady || order.status !== 'paid' || (needsGiftAddress(order) && giftAddressStatus !== 'registered')} onClick={() => navigate(requestApplicationPath(order.id, 'exchange', index))}>교환 신청</Button>
+                                        <Button variant="outline" width="100%" disabled={!requestsReady || order.status !== 'paid' || (needsGiftAddress(order) && giftAddressStatus !== 'registered')} onClick={() => navigate(requestApplicationPath(order.id, 'return', index))}>반품 신청</Button>
+                                    </>
+                                )}
+                            </div>
 
                     </div>
 
@@ -702,11 +712,8 @@ const OrderHistoryCard = ({
                 </div>
 
                 <Button
-                    variant="outline"
-                    width={141}
-                    onClick={() =>
-                        navigate(orderPath(order.id))
-                    }
+                    width={180}
+                    onClick={() => navigate(orderPath(order.id))}
                 >
                     주문 상세보기
                 </Button>
@@ -716,3 +723,8 @@ const OrderHistoryCard = ({
         </article>
     );
 };
+// SMALLSTUFF_FEEDBACK_20261211
+
+// SMALLSTUFF_FEEDBACK_V2_20261211
+
+// SMALLSTUFF_FEEDBACK_V3_20261211

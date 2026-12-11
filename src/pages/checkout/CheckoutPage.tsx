@@ -1,3 +1,4 @@
+import { readDelivery, cleanDelivery, validDelivery } from '../../utils/defaultDelivery';
 import { useState, useEffect, useRef } from 'react';
 import type { FormEvent } from 'react';
 
@@ -24,7 +25,7 @@ import { useAddressStore, saveAddress, removeAddress, } from '../../store/addres
 
 import { useBenefitStore } from '../../store/benefitStore';
 
-import { calculateBenefits, DEFAULT_BENEFITS, getMemberCoupons, } from '../../utils/benefitUtils';
+import { calculateBenefits, DEFAULT_BENEFITS, getMemberCoupons, canUseCoupon, EVENT_COUPON_CODE, } from '../../utils/benefitUtils';
 
 import { BackLink } from '../../components/BackLink';
 
@@ -261,6 +262,12 @@ const CheckoutContent = ({
             memo: '',
         });
 
+    const shippingTouched = useRef(false);
+    const [savedDefaultAddress, setSavedDefaultAddress] = useState(() => readDelivery(null));
+    const [defaultDeliveryNotice, setDefaultDeliveryNotice] = useState('');
+    const [savingDefaultDelivery, setSavingDefaultDelivery] = useState(false);
+    const defaultDeliveryLock = useRef(false);
+
     // 저장된 배송지 정보
     const addresses = useAddressStore(
         (state) => state.addresses
@@ -347,6 +354,11 @@ const CheckoutContent = ({
                     };
 
                     setBuyer(savedBuyer);
+                    const defaultAddress = cleanDelivery(readDelivery(data.defaultAddress));
+                    setSavedDefaultAddress(defaultAddress);
+                    if (!isGift && !shippingTouched.current && validDelivery(defaultAddress)) {
+                        setShipping(prev => ({ ...prev, ...defaultAddress }));
+                    }
 
                     setIsBuyerEditing(
                         !savedBuyer.name ||
@@ -382,7 +394,7 @@ const CheckoutContent = ({
             active = false;
         };
 
-    }, [draft.uid]);
+    }, [draft.uid, isGift]);
 
     // 주문자 정보 입력
     const handleBuyerChange = (
@@ -442,7 +454,7 @@ const CheckoutContent = ({
             );
 
             // 주문자 정보 저장
-            await setDoc(buyerRef, data);
+            await setDoc(buyerRef, data, { merge: true });
 
             setBuyer(data);
             setIsBuyerEditing(false);
@@ -464,12 +476,29 @@ const CheckoutContent = ({
 
     };
 
+    const saveDefaultDelivery = async () => {
+        if (isGift || buyerLoading || defaultDeliveryLock.current || auth.currentUser?.uid !== draft.uid) return;
+        const address = cleanDelivery(shipping);
+        const cleanBuyer = { name: buyer.name.trim(), phone: buyer.phone.replace(/[\s-]/g, ''), email: buyer.email.trim() };
+        if (!sameAsBuyer || !validDelivery(address) || !cleanBuyer.name || !/^\d{9,11}$/.test(cleanBuyer.phone) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanBuyer.email)) {
+            setDefaultDeliveryNotice('주문자 정보와 동일한 배송지를 모두 입력해 주세요.'); return;
+        }
+        defaultDeliveryLock.current = true; setSavingDefaultDelivery(true); setDefaultDeliveryNotice('');
+        try {
+            await setDoc(doc(db, 'users', draft.uid, 'checkoutProfile', 'buyer'), { ...cleanBuyer, defaultAddress: address }, { merge: true });
+            setSavedDefaultAddress(address);
+            setDefaultDeliveryNotice('기본 배송지가 저장되었습니다.');
+        } catch (err) { console.error(err); setDefaultDeliveryNotice('기본 배송지를 저장하지 못했습니다. 다시 시도해 주세요.'); }
+        finally { defaultDeliveryLock.current = false; setSavingDefaultDelivery(false); }
+    };
+
     // 배송 정보 입력
     const handleShippingChange = (
         key: keyof ShippingInfo,
         value: string
     ) => {
 
+        shippingTouched.current = true;
         setShipping((prev) => ({
             ...prev,
             [key]: value,
@@ -492,6 +521,7 @@ const CheckoutContent = ({
         item: SavedAddress
     ) => {
 
+        shippingTouched.current = true;
         // 저장된 수령인 정보 사용
         setSameAsBuyer(false);
 
@@ -646,7 +676,7 @@ const CheckoutContent = ({
 
     // 현재 주문에서 사용할 수 있는 쿠폰
     const usableCoupons = availableCoupons.filter(
-        (coupon) => totalPrice >= coupon.amount
+        (coupon) => canUseCoupon(coupon, totalPrice)
     );
 
     // 쿠폰 및 적립금 적용 금액 계산
@@ -665,6 +695,7 @@ const CheckoutContent = ({
 
     const {
         couponDiscount,
+        couponRemainderPoints,
         maxUsablePoints,
         usedPoints,
         earnedPoints,
@@ -745,6 +776,7 @@ const CheckoutContent = ({
 
                 oncomplete: (data) => {
 
+                    shippingTouched.current = true;
                     // 선택한 주소 자동 입력
                     setShipping((prev) => ({
                         ...prev,
@@ -1236,9 +1268,14 @@ const CheckoutContent = ({
                                         value="same"
                                         label="주문자 정보와 동일"
                                         checked={sameAsBuyer}
-                                        onChange={() =>
-                                            setSameAsBuyer(true)
-                                        }
+                                        onChange={() => {
+                                            shippingTouched.current = true;
+                                            setSameAsBuyer(true);
+                                            if (validDelivery(savedDefaultAddress)) {
+                                                setShipping(prev => ({ ...prev, ...savedDefaultAddress }));
+                                            }
+                                            setIsReady(false);
+                                        }}
                                     />
 
                                     <Radio
@@ -1246,9 +1283,12 @@ const CheckoutContent = ({
                                         value="different"
                                         label="직접 입력"
                                         checked={!sameAsBuyer}
-                                        onChange={() =>
-                                            setSameAsBuyer(false)
-                                        }
+                                        onChange={() => {
+                                            shippingTouched.current = true;
+                                            setSameAsBuyer(false);
+                                            setShipping(prev => ({ ...prev, recipient: buyer.name, phone: buyer.phone }));
+                                            setIsReady(false);
+                                        }}
                                     />
 
                                 </div>
@@ -1367,6 +1407,15 @@ const CheckoutContent = ({
                                 )}
                             </div>
 
+                            {!isGift && sameAsBuyer && (
+                                <div className="checkout-default-delivery">
+                                    <Button variant="outline" width={180} disabled={buyerLoading || savingDefaultDelivery || isPaying} onClick={() => void saveDefaultDelivery()}>기본 배송지로 저장</Button>
+                                    {defaultDeliveryNotice && <p role="status">{defaultDeliveryNotice}</p>}
+                                </div>
+                            )}
+                            {!isGift && !buyerLoading && sameAsBuyer && !validDelivery(savedDefaultAddress) && (
+                                <p className="checkout-default-delivery-hint">마이페이지의 정보 수정에서 기본 배송지를 등록하면 다음 주문 시 자동으로 입력됩니다.</p>
+                            )}
                             {/* 배송지 저장은 이후 연동 */}
                             {!isGift && (
                                 <Checkbox
@@ -1572,6 +1621,9 @@ const CheckoutContent = ({
 
                                     <span>
                                         {formatCartPrice(couponDiscount)} 할인 적용
+                                        {couponRemainderPoints > 0 && (
+                                            <small className="coupon-remainder-notice">결제 후 잔액 {formatCartPrice(couponRemainderPoints)} 적립</small>
+                                        )}
                                     </span>
 
                                     <button
@@ -1671,7 +1723,7 @@ const CheckoutContent = ({
                                     예상 적립금{' '}
                                     <strong>
                                         {benefitsReady
-                                            ? formatCartPrice(earnedPoints)
+                                            ? formatCartPrice(earnedPoints + couponRemainderPoints)
                                             : '-'}
                                     </strong>
                                 </span>
@@ -1829,7 +1881,7 @@ const CheckoutContent = ({
                             {availableCoupons.map((coupon) => {
 
                                 const isDisabled =
-                                    totalPrice < coupon.amount;
+                                    !canUseCoupon(coupon, totalPrice);
 
                                 const isSelected =
                                     draftCouponCode === coupon.code;
@@ -1858,8 +1910,9 @@ const CheckoutContent = ({
                                             <span>{coupon.name}</span>
 
                                             <p>
-                                                {formatCartPrice(coupon.amount)}
-                                                {' '}이상 상품 구매 시
+                                                {coupon.code === EVENT_COUPON_CODE
+                                                    ? '남은 금액은 결제 후 적립금으로 지급'
+                                                    : `${formatCartPrice(coupon.amount)} 이상 상품 구매 시`}
                                             </p>
 
                                             {isDisabled && (
@@ -2083,3 +2136,8 @@ const CheckoutContent = ({
         </div>
     );
 };
+// SMALLSTUFF_FEEDBACK_20261211
+
+// SMALLSTUFF_FEEDBACK_V2_20261211
+
+// SMALLSTUFF_FEEDBACK_V3_20261211

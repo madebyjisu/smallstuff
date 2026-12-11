@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate, useParams, } from 'react-router-dom';
 
 import { Button } from '../../components/Button';
+import { OrderShippingEditor } from '../../components/OrderShippingEditor';
 
 import { auth } from '../../firebase/config';
 
@@ -23,7 +24,7 @@ import { useRequestStore, } from '../../store/requestStore';
 
 import { REQUEST_LABELS, REQUEST_STATUS_LABELS, } from '../../types/request';
 
-import { requestApplicationPath, requestCompletePath, } from '../../router/paths';
+import { requestCompletePath, } from '../../router/paths';
 
 import '../scss/OrderDetailPage.scss';
 
@@ -345,12 +346,6 @@ const OrderDetailContent = ({
                         )
                         }`;
 
-                    // 해당 상품의 기존 신청 내역
-                    const existingRequest = orderRequests.find(
-                        (request) =>
-                            request.itemIndex === index
-                    );
-
                     return (
                         <article
                             className="detail-order-product"
@@ -408,100 +403,7 @@ const OrderDetailContent = ({
                                 )}
 
                             </div>
-
-                            {/* 교환 및 반품 신청 */}
-                            <div className="detail-request-actions">
-
-                                {existingRequest ? (
-
-                                    <>
-
-                                        <p className="detail-request-status">
-
-                                            {REQUEST_LABELS[
-                                                existingRequest.requestType
-                                            ]}
-
-                                            {' '}
-
-                                            {REQUEST_STATUS_LABELS[
-                                                existingRequest.status
-                                            ]}
-
-                                        </p>
-
-                                        <Button
-                                            variant="outline"
-                                            width="100%"
-                                            onClick={() =>
-                                                navigate(
-                                                    requestCompletePath(
-                                                        existingRequest.id
-                                                    )
-                                                )
-                                            }
-                                        >
-                                            신청 내역 확인
-                                        </Button>
-
-                                    </>
-
-                                ) : (
-
-                                    <>
-
-                                        <Button
-                                            variant="outline"
-                                            width="100%"
-                                            disabled={
-                                                !requestsReady ||
-                                                order.status !== 'paid' ||
-                                                giftLoading ||
-                                                !!giftError ||
-                                                waitingForAddress
-                                            }
-                                            onClick={() =>
-                                                navigate(
-                                                    requestApplicationPath(
-                                                        order.id,
-                                                        'exchange',
-                                                        index
-                                                    )
-                                                )
-                                            }
-                                        >
-                                            교환 신청
-                                        </Button>
-
-                                        <Button
-                                            width="100%"
-                                            disabled={
-                                                !requestsReady ||
-                                                order.status !== 'paid' ||
-                                                giftLoading ||
-                                                !!giftError ||
-                                                waitingForAddress
-                                            }
-                                            onClick={() =>
-                                                navigate(
-                                                    requestApplicationPath(
-                                                        order.id,
-                                                        'return',
-                                                        index
-                                                    )
-                                                )
-                                            }
-                                        >
-                                            반품 신청
-                                        </Button>
-
-                                    </>
-
-                                )}
-
-                            </div>
-
-                        </article>
+</article>
                     );
                 })}
 
@@ -547,9 +449,9 @@ const OrderDetailContent = ({
 
                 <h2>배송 정보</h2>
 
-                <div className="detail-order-panel">
+                <div className="detail-order-panel detail-shipping-panel">
 
-                    <dl className="detail-info-list">
+                    <dl className="detail-info-list detail-shipping-address">
 
                         <div>
                             <dt>받는 분</dt>
@@ -579,7 +481,8 @@ const OrderDetailContent = ({
                                     '배송메모 없음'}
                             </dd>
                         </div>
-
+                    </dl>
+                    <dl className="detail-info-list detail-shipping-status">
                         <div>
                             <dt>배송 상태</dt>
 
@@ -599,6 +502,9 @@ const OrderDetailContent = ({
                         </div>
 
                     </dl>
+
+                    {order.items.length > 10 && (!isGift || order.gift?.deliveryMethod === 'direct') && <p role="status">상품 종류가 10개를 초과하는 주문은 배송지 변경이 제한됩니다.</p>}
+                    <OrderShippingEditor orderId={order.id} shipping={shipping} allowed={requestsReady && order.items.length <= 10 && orderRequests.length === 0 && order.status === 'paid' && order.isSimulation === true && (!isGift || order.gift?.deliveryMethod === 'direct')} />
 
                 </div>
 
@@ -933,3 +839,8 @@ const OrderDetailContent = ({
         </div>
     );
 };
+// SMALLSTUFF_FEEDBACK_20261211
+
+// SMALLSTUFF_FEEDBACK_V2_20261211
+
+// SMALLSTUFF_FEEDBACK_V3_20261211
