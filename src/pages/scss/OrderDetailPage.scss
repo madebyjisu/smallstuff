@@ -116,7 +116,7 @@
         display: grid;
 
         grid-template-columns:
-            minmax(0, 277px) minmax(0, 1fr) minmax(0, 340px);
+            minmax(0, 277px) minmax(0, 1fr);
 
         gap: 36px;
         align-items: start;
@@ -196,18 +196,6 @@
 
             color: ds.$color-muted;
         }
-    }
-
-    // 교환 및 반품 버튼
-    .detail-request-actions {
-        display: flex;
-        flex-direction: column;
-        gap: 8px;
-
-        align-self: center;
-
-        width: 100%;
-        max-width: 340px;
     }
 
     // 공통 정보 영역
@@ -381,7 +369,7 @@
 
         .detail-order-product {
             grid-template-columns:
-                minmax(0, 180px) minmax(0, 1fr) minmax(0, 200px);
+                minmax(0, 180px) minmax(0, 1fr);
 
             min-height: auto;
 
@@ -468,14 +456,6 @@
             }
         }
 
-        .detail-request-actions {
-            grid-column: 1 / -1;
-
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-
-            max-width: none;
-        }
 
         .detail-order-section {
             gap: 16px;
@@ -607,22 +587,9 @@
         }
 
         .detail-order-product {
-            grid-template-columns:
-                80px minmax(0, 1fr);
-
             gap: 12px;
         }
 
-        .detail-request-actions {
-            grid-column: 1 / -1;
-
-            .button {
-                min-width: 0;
-
-                font-size: 13px;
-                padding: 0 6px;
-            }
-        }
 
         .detail-order-panel {
             padding: 20px 16px;
@@ -641,14 +608,11 @@
     }
 }
 .order-detail-page {
- .detail-order-product { grid-template-columns: minmax(0,277px) minmax(0,1fr); }
  .order-shipping-editor { display: grid; gap: 12px; width: 100%; }
  .order-shipping-editor form { display: grid; gap: 10px; max-width: 640px; }
  .order-shipping-editor form input { width: 100%; }
  .order-shipping-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 }
-@media(max-width:1279px) { .order-detail-page .detail-order-product { grid-template-columns: minmax(0,180px) minmax(0,1fr); } }
-@media(max-width:767px) { .order-detail-page .detail-order-product { grid-template-columns: 100px minmax(0,1fr); } }
 @media(max-width:400px) { .order-detail-page .detail-order-product { grid-template-columns: 80px minmax(0,1fr); } }
 
 // SMALLSTUFF_FEEDBACK_20261211
@@ -681,3 +645,5 @@
 }
 
 // SMALLSTUFF_FEEDBACK_V2_20261211
+
+// 주문 상품 2열 레이아웃 정리 완료

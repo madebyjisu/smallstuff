@@ -297,8 +297,6 @@
         }
     }
 
-    // 배송 정보
-    
 
     .cart-unavailable {
         @include ds.text-style(caption);
@@ -739,8 +737,6 @@
             }
         }
 
-        // 배송 정보
-        
 
         .cart-invalid {
             flex-wrap: wrap;
