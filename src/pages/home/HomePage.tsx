@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { Swiper, SwiperSlide } from 'swiper/react';
-import { A11y, Navigation, Pagination } from 'swiper/modules';
+import { A11y, Navigation, Pagination, Autoplay } from 'swiper/modules';
 import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
@@ -86,7 +86,10 @@ export const HomePage = () => {
         <div className="home-page">
 
             {/* 메인 비주얼 */}
-            <Swiper className="home-banner-slider" modules={[A11y, Navigation, Pagination]} navigation pagination={{ clickable: true }} speed={550} aria-label="메인 배너">
+            <Swiper className="home-banner-slider" modules={[A11y, Navigation, Pagination, Autoplay]}
+                loop
+                autoplay={{ delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true }}
+                navigation pagination={{ clickable: true }} speed={650} aria-label="메인 배너">
                 <SwiperSlide>
             <section className="home-visual">
                 <div className="inner">
@@ -106,17 +109,25 @@ export const HomePage = () => {
             </section>
                 </SwiperSlide>
                 {[
-                    { id: 'clothing', title: '매일을 함께하는 편안한 옷', label: 'Clothing', image: '/images/home/category-clothing.jpg' },
-                    { id: 'home', title: '반려견과 함께하는 편안한 공간', label: 'Living', image: '/images/home/category-home.png' },
+                    { id: 'clothing', label: 'Clothing', title: '매일을 함께하는 편안한 옷', image: '/images/home/main-banner-2.png' },
+                    { id: 'bag', label: 'Bag', title: '함께하는 외출을 더 편안하게', image: '/images/home/main-banner-3.png' },
+                    { id: 'home', label: 'Living', title: '반려견과 함께하는 편안한 공간', image: '/images/home/main-banner-4.png' },
+                    { id: 'walk', label: 'Walk', title: '함께 걷는 모든 순간을 소중하게', image: '/images/home/main-banner-5.png' },
                 ].map((banner) => (
                     <SwiperSlide key={banner.id}>
-                        <section className="home-visual home-visual-category">
-                            <div className="banner-category-content">
-                                <p>{banner.label}</p>
-                                <h2>{banner.title}</h2>
-                                <Button width={240} onClick={() => navigate(categoryPath(banner.id))}>상품 보러가기</Button>
+                        <section
+                            className="home-visual home-visual-full"
+                            style={{ backgroundImage: `url(${banner.image})` }}
+                        >
+                            <div className="inner">
+                                <div className="visual-content">
+                                    <p className="banner-label">{banner.label}</p>
+                                    <h2>{banner.title}</h2>
+                                    <Button width={240} onClick={() => navigate(categoryPath(banner.id))}>
+                                        상품 보러가기
+                                    </Button>
+                                </div>
                             </div>
-                            <img className="banner-category-image" src={banner.image} alt={banner.label} loading="lazy" />
                         </section>
                     </SwiperSlide>
                 ))}
